@@ -78,10 +78,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid #FFD400; outline-offs
    over the inline styles and the layout GSAP sets inline.)
    ------------------------------------------------------------------------ */
 @media (max-width: 899px) and (min-height: 500px) {
-  /* pinned scenes fill the visible screen, browser toolbars included */
+  /* Pinned scenes always fill the visible screen. dvh follows the mobile
+     browser bar as it hides and shows, so no gap opens under the scene. */
   [data-a="hero"], [data-a="manifesto"], [data-a="hwrap"], [data-a="closing"],
   [data-a="ab-stage"], [data-a="sv-stage"], [data-a="gp-stage"], [data-a="cl-stage"], [data-a="why"] {
-    height: 100svh !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: none !important; /* ScrollTrigger caps pinned scenes at the height it measured */
   }
 
   /* Manifesto, act 2: three principle cards stacked */
