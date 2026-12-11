@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/sticky-idea-design-system-6d559871-eba1-440a-8bb6-c9e1b1783ed8/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/sticky-idea-design-system-6d559871-eba1-440a-8bb6-c9e1b1783ed8/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/sticky-idea-design-system-6d559871-eba1-440a-8bb6-c9e1b1783ed8/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/sticky-idea-design-system-6d559871-eba1-440a-8bb6-c9e1b1783ed8/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/sticky-idea-design-system-6d559871-eba1-440a-8bb6-c9e1b1783ed8/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/sticky-idea-design-system-6d559871-eba1-440a-8bb6-c9e1b1783ed8/tokens/base.css">
+  <link rel="stylesheet" href="_ds/sticky-idea-design-system-6d559871-eba1-440a-8bb6-c9e1b1783ed8/styles.css">
+  <script src="_ds/sticky-idea-design-system-6d559871-eba1-440a-8bb6-c9e1b1783ed8/_ds_bundle.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <style>
+    html{scroll-behavior:auto !important}
+    html.lenis,html.lenis body{height:auto}
+    .lenis.lenis-smooth{scroll-behavior:auto !important}
+    body{margin:0;background:#1A1712;color:#F2F0E8;overflow-x:hidden;font-family:'Space Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
+    *{box-sizing:border-box}
+    a{color:#FFD400;text-decoration:none}
+    a:hover{color:#C9A900}
+    ::selection{background:#FFD400;color:#1A1712}
+    input::placeholder,textarea::placeholder{color:#8A8370}
+  </style>
+</helmet>
+
+<div ref="{{ root }}" style="position:relative;overflow-x:clip">
+
+  <div data-a="progress" style="position:fixed;left:0;top:0;right:0;height:3px;background:#FFD400;transform-origin:0 50%;transform:scaleX(0);z-index:200"></div>
+
+  <header data-a="header" style="position:fixed;left:0;right:0;top:0;z-index:150;padding:14px clamp(12px,3vw,28px)">
+    <div style="max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 12px 10px 18px;background:rgba(26,23,18,0.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(242,240,232,0.08);border-radius:12px">
+      <a href="#top" style="display:flex;align-items:center;gap:8px;color:#F2F0E8;font-weight:700;font-size:19px;white-space:nowrap">
+        <img src="assets/logo-mark.svg" alt="" style="height:28px;width:auto;display:block">
+        <span>Sticky Idea</span>
+      </a>
+      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+        <nav style="display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500">
+          <a href="#about" style="color:#D8D4C6" style-hover="color:#FFD400">About</a>
+          <a href="#services" style="color:#D8D4C6" style-hover="color:#FFD400">Services</a>
+          <a href="#work" style="color:#D8D4C6" style-hover="color:#FFD400">Work</a>
+          <a href="#story" style="color:#D8D4C6" style-hover="color:#FFD400">Story</a>
+          <a href="#contact" style="color:#D8D4C6" style-hover="color:#FFD400">Contact</a>
+          <a href="#contact" style="background:#FFD400;color:#1A1712;padding:10px 20px;border-radius:4px;font-size:14px;font-weight:700" style-hover="opacity:0.85;color:#1A1712">Let's talk</a>
+        </nav>
+      </sc-if>
+      <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ toggleMenu }}" aria-label="Menu" style="background:none;border:none;color:#F2F0E8;font-size:26px;cursor:pointer;min-width:44px;min-height:44px">&#9776;</button>
+      </sc-if>
+    </div>
+    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+      <nav style="max-width:1180px;margin:8px auto 0;display:flex;flex-direction:column;gap:4px;padding:14px 18px;background:rgba(26,23,18,0.96);border:1px solid rgba(242,240,232,0.08);border-radius:12px;font-size:18px;font-weight:500">
+        <a href="#about" style="color:#F2F0E8;padding:10px 0">About</a>
+        <a href="#services" style="color:#F2F0E8;padding:10px 0">Services</a>
+        <a href="#work" style="color:#F2F0E8;padding:10px 0">Work</a>
+        <a href="#story" style="color:#F2F0E8;padding:10px 0">Story</a>
+        <a href="#contact" style="color:#FFD400;padding:10px 0;font-weight:700">Let's talk</a>
+      </nav>
+    </sc-if>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" data-a="hero" data-screen-label="01 Hero" style="position:relative;height:100vh;min-height:620px;overflow:hidden;background:#1A1712;color:#F2F0E8">
+    <sc-if value="{{ glow }}" hint-placeholder-val="{{ true }}">
+      <div data-a="glow" style="position:absolute;left:50%;top:48%;width:110vmax;height:110vmax;margin:-55vmax 0 0 -55vmax;border-radius:50%;background:radial-gradient(circle, rgba(255,212,0,0.16) 0%, rgba(255,212,0,0.05) 32%, rgba(255,212,0,0) 60%);pointer-events:none"></div>
+    </sc-if>
+    <div style="position:relative;height:100%;max-width:1180px;margin:0 auto;padding:clamp(96px,14vh,130px) clamp(20px,4vw,40px) clamp(56px,9vh,90px);display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.6vh,28px)">
+      <div data-a="hero-copy">
+        <div data-a="hero-fade" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8A8370">AI-powered integrated marketing agency — Portfolio 2026</div>
+      </div>
+      <div style="perspective:1100px;display:flex;flex-direction:column;gap:clamp(10px,2vh,18px)">
+        <div style="display:flex;flex-wrap:wrap;gap:clamp(10px,1.6vw,20px);align-items:flex-start">
+          <span data-a="note-o" style="display:inline-block"><span data-a="note" style="position:relative;display:inline-block;background:#FFD400;color:#1A1712;font-weight:700;font-size:clamp(34px,min(7.2vw,10.5vh),118px);line-height:1;padding:0.16em 0.28em 0.2em;box-shadow:0 18px 40px rgba(0,0,0,0.35);transform:rotate(-3deg)">MAKE<span style="position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 0.16em 0.16em;border-color:transparent transparent #C9A900 transparent"></span></span></span>
+          <span data-a="note-o" style="display:inline-block"><span data-a="note" style="position:relative;display:inline-block;background:#FFFFFF;color:#1A1712;font-weight:700;font-size:clamp(34px,min(7.2vw,10.5vh),118px);line-height:1;padding:0.16em 0.28em 0.2em;box-shadow:0 18px 40px rgba(0,0,0,0.35);transform:rotate(2deg)">YOUR<span style="position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 0.16em 0.16em;border-color:transparent transparent #CFCBBC transparent"></span></span></span>
+          <span data-a="note-o" style="display:inline-block"><span data-a="note" style="position:relative;display:inline-block;background:#FFD400;color:#1A1712;font-weight:700;font-size:clamp(34px,min(7.2vw,10.5vh),118px);line-height:1;padding:0.16em 0.28em 0.2em;box-shadow:0 18px 40px rgba(0,0,0,0.35);transform:rotate(-1.5deg)">BRAND<span style="position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 0.16em 0.16em;border-color:transparent transparent #C9A900 transparent"></span></span></span>
+        </div>
+        <div style="display:flex;padding-left:clamp(20px,8vw,120px)">
+          <span data-a="note-o" style="display:inline-block"><span data-a="note" style="position:relative;display:inline-block;background:#FFFFFF;color:#1A1712;font-weight:700;font-size:clamp(34px,min(7.2vw,10.5vh),118px);line-height:1;padding:0.16em 0.28em 0.2em;box-shadow:0 18px 40px rgba(0,0,0,0.35);transform:rotate(3deg)">STICK.<span style="position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 0.16em 0.16em;border-color:transparent transparent #CFCBBC transparent"></span></span></span>
+        </div>
+      </div>
+      <div data-a="hero-copy" style="display:flex;flex-direction:column;gap:clamp(10px,2vh,16px);max-width:600px">
+        <div data-a="hero-fade" style="font-family:'Caveat',cursive;font-size:clamp(22px,2.4vw,28px);color:#FFD400">— an idea worth pinning up —</div>
+        <p data-a="hero-fade" style="margin:0;font-size:clamp(15px,1.3vw,17px);line-height:1.65;color:#D8D4C6;text-wrap:pretty">Sticky Idea is an AI-powered integrated marketing agency that helps businesses build strong brands, connect with the right audience, and achieve sustainable growth.</p>
+        <div data-a="hero-fade" style="display:flex;flex-wrap:wrap;gap:12px">
+          <x-import component-from-global-scope="StickyIdeaDesignSystem_6d5598.Button" variant="accent" href="#contact" hint-size="160px,50px">Start a project</x-import>
+          <a href="#work" style="display:inline-block;padding:12px 26px;border:2px solid #F2F0E8;border-radius:4px;color:#F2F0E8;font-weight:700;font-size:15px" style-hover="opacity:0.85;color:#F2F0E8">See our work</a>
+        </div>
+      </div>
+    </div>
+    <div data-a="scroll-ind" style="position:absolute;right:clamp(20px,4vw,40px);bottom:24px;display:flex;flex-direction:column;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#8A8370">
+      <span>Scroll</span>
+      <span style="position:relative;width:1px;height:46px;background:rgba(242,240,232,0.15);overflow:hidden"><span data-a="scroll-line" style="position:absolute;left:0;top:0;width:1px;height:100%;background:#FFD400"></span></span>
+    </div>
+    <div data-a="zoom" style="position:absolute;left:50%;top:50%;width:26vmin;height:26vmin;margin:-13vmin 0 0 -13vmin;background:#FFD400;opacity:0;transform:scale(0.15);pointer-events:none;box-shadow:0 18px 40px rgba(0,0,0,0.35)"></div>
+  </section>
+
+  <!-- MANIFESTO -->
+  <section data-a="manifesto" data-screen-label="02 Our belief" style="position:relative;height:100vh;min-height:620px;overflow:hidden;background:#FFD400;color:#1A1712;perspective:1200px">
+    <div data-a="m-ghost" aria-hidden="true" style="position:absolute;left:0;top:50%;margin-top:-0.5em;font-weight:700;font-size:clamp(200px,34vw,520px);line-height:1;letter-spacing:-0.05em;color:#C9A900;white-space:nowrap;pointer-events:none;opacity:0.3">STICK. STICK. STICK.</div>
+    <div data-a="m-sq" style="position:absolute;right:9%;top:16%;width:clamp(50px,6vw,84px);height:clamp(50px,6vw,84px);background:#1A1712;transform:rotate(8deg);box-shadow:0 12px 26px rgba(0,0,0,0.2)"></div>
+    <div data-a="m-sq" style="position:absolute;left:4%;bottom:10%;width:clamp(34px,3.6vw,52px);height:clamp(34px,3.6vw,52px);background:#FFFFFF;transform:rotate(-10deg);box-shadow:0 8px 16px rgba(0,0,0,0.1)"></div>
+    <div data-a="m-sq" style="position:absolute;left:58%;top:30%;width:clamp(22px,2.2vw,32px);height:clamp(22px,2.2vw,32px);background:#1A1712;transform:rotate(18deg)"></div>
+
+    <div style="position:absolute;left:0;right:0;top:clamp(88px,12vh,110px);z-index:2">
+      <div style="max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);display:flex;align-items:center;gap:16px">
+        <span data-a="m-top" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase">Our belief</span>
+        <span style="flex:1;max-width:320px;height:2px;background:rgba(26,23,18,0.2);position:relative;overflow:hidden"><span data-a="m-rule" style="position:absolute;inset:0;background:#1A1712;transform-origin:0 50%;transform:scaleX(0)"></span></span>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:12px;display:flex;gap:2px"><span data-a="m-count">01</span><span>/ 03</span></span>
+      </div>
+    </div>
+
+    <div data-a="m-act1" style="position:absolute;inset:0;display:flex;align-items:center;transform-style:preserve-3d">
+      <div style="width:100%;max-width:1180px;margin:0 auto;padding:clamp(130px,18vh,160px) clamp(20px,4vw,40px) clamp(40px,7vh,70px);display:flex;flex-direction:column;gap:clamp(18px,3.6vh,40px)">
+        <h2 style="margin:0;font-weight:700;font-size:clamp(40px,min(8.6vw,12vh),132px);line-height:1;letter-spacing:-0.03em;display:flex;flex-direction:column;gap:0.06em">
+          <span style="display:block;overflow:hidden;padding-bottom:0.06em"><span data-a="m-line" style="display:block">Every idea.</span></span>
+          <span style="display:block;overflow:hidden;padding-bottom:0.06em;padding-left:clamp(0px,6vw,90px)"><span data-a="m-line" style="display:block">Every message,</span></span>
+          <span style="display:block;padding-top:0.08em"><span data-a="m-stick" style="position:relative;display:inline-block;background:#1A1712;color:#FFD400;padding:0.08em 0.22em 0.14em;box-shadow:0 22px 44px rgba(0,0,0,0.28);transform:rotate(-2deg)">made to stick.<span style="position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 0.22em 0.22em;border-color:transparent transparent #FFD400 transparent"></span></span></span>
+        </h2>
+        <div data-a="m-hand" style="font-family:'Caveat',cursive;font-size:clamp(24px,2.6vw,32px);padding-left:clamp(0px,6vw,90px)">— an idea worth pinning up —</div>
+      </div>
+    </div>
+
+    <div data-a="m-act2" style="position:absolute;inset:0;display:flex;align-items:center;visibility:hidden">
+      <div style="width:100%;max-width:1180px;margin:0 auto;padding:clamp(130px,18vh,160px) clamp(20px,4vw,40px) clamp(30px,6vh,60px);display:flex;flex-direction:column;gap:clamp(20px,4vh,40px)">
+        <h3 data-a="m-h3" style="margin:0;font-weight:700;font-size:clamp(28px,min(4.2vw,6.4vh),58px);line-height:1.1;letter-spacing:-0.015em;max-width:820px">Three things we never compromise on.</h3>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,28px)">
+          <div data-a="m-card" data-r="-2" style="position:relative;background:#FFFFFF;color:#1A1712;padding:clamp(18px,2.2vw,28px);border-radius:2px;box-shadow:0 18px 40px rgba(0,0,0,0.18);transform:rotate(-2deg);display:flex;flex-direction:column;gap:clamp(10px,1.6vh,16px);min-height:clamp(170px,30vh,260px)">
+            <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6B6455">01 / 03</span><span style="width:12px;height:12px;border-radius:50%;background:#1A1712;box-shadow:0 2px 4px rgba(0,0,0,0.3)"></span></div>
+            <div style="font-weight:700;font-size:clamp(14px,2.4vw,32px);line-height:1.05;letter-spacing:-0.01em;overflow-wrap:anywhere">AI-POWERED</div>
+            <div style="font-family:'Caveat',cursive;font-size:clamp(20px,2vw,24px);color:#C9A900;margin-top:auto">smarter, faster</div>
+            <div style="font-size:clamp(12px,1.2vw,14px);line-height:1.55;color:#4A4640;text-wrap:pretty">Understand market trends, analyse customer behaviour, and optimise campaign performance.</div>
+            <span style="position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 16px 16px;border-color:transparent transparent #CFCBBC transparent"></span>
+          </div>
+          <div data-a="m-card" data-r="1.4" style="position:relative;background:#1A1712;color:#F2F0E8;padding:clamp(18px,2.2vw,28px);border-radius:2px;box-shadow:0 18px 40px rgba(0,0,0,0.18);transform:rotate(1.4deg);display:flex;flex-direction:column;gap:clamp(10px,1.6vh,16px);min-height:clamp(170px,30vh,260px)">
+            <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#D8D4C6">02 / 03</span><span style="width:12px;height:12px;border-radius:50%;background:#FFD400;box-shadow:0 2px 4px rgba(0,0,0,0.3)"></span></div>
+            <div style="font-weight:700;font-size:clamp(14px,2.4vw,32px);line-height:1.05;letter-spacing:-0.01em;overflow-wrap:anywhere">CREATIVITY-LED</div>
+            <div style="font-family:'Caveat',cursive;font-size:clamp(20px,2vw,24px);color:#C9A900;margin-top:auto">ideas that inspire</div>
+            <div style="font-size:clamp(12px,1.2vw,14px);line-height:1.55;color:#D8D4C6;text-wrap:pretty">Your story told in a way that inspires, connects, and drives results.</div>
+            <span style="position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 16px 16px;border-color:transparent transparent #FFD400 transparent"></span>
+          </div>
+          <div data-a="m-card" data-r="-1" style="position:relative;background:#FFFFFF;color:#1A1712;padding:clamp(18px,2.2vw,28px);border-radius:2px;box-shadow:0 18px 40px rgba(0,0,0,0.18);transform:rotate(-1deg);display:flex;flex-direction:column;gap:clamp(10px,1.6vh,16px);min-height:clamp(170px,30vh,260px)">
+            <div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6B6455">03 / 03</span><span style="width:12px;height:12px;border-radius:50%;background:#1A1712;box-shadow:0 2px 4px rgba(0,0,0,0.3)"></span></div>
+            <div style="font-weight:700;font-size:clamp(14px,2.4vw,32px);line-height:1.05;letter-spacing:-0.01em;overflow-wrap:anywhere">RESULTS-DRIVEN</div>
+            <div style="font-family:'Caveat',cursive;font-size:clamp(20px,2vw,24px);color:#C9A900;margin-top:auto">growth, measured</div>
+            <div style="font-size:clamp(12px,1.2vw,14px);line-height:1.55;color:#4A4640;text-wrap:pretty">We measure success by your growth, not just deliverables.</div>
+            <span style="position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 16px 16px;border-color:transparent transparent #CFCBBC transparent"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-a="m-act3" style="position:absolute;inset:0;display:flex;align-items:center;visibility:hidden">
+      <div style="width:100%;max-width:1180px;margin:0 auto;padding:clamp(130px,18vh,160px) clamp(20px,4vw,40px) clamp(40px,7vh,70px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(24px,4vw,60px);align-items:center">
+        <div data-a="m-big" style="font-weight:700;font-size:clamp(36px,min(5.6vw,9vh),84px);line-height:1.02;letter-spacing:-0.025em">One integrated team. <span style="background:#1A1712;color:#FFD400;padding:0 0.12em">Measurable</span> impact.</div>
+        <div data-a="m-body" style="position:relative;background:#FFFFFF;color:#1A1712;padding:clamp(20px,2.4vw,30px);border-radius:2px;box-shadow:0 18px 40px rgba(0,0,0,0.16);transform:rotate(1.5deg)">
+          <p style="margin:0;font-size:clamp(15px,1.3vw,17px);line-height:1.7;color:#4A4640;text-wrap:pretty">Sticky Idea is an AI-powered integrated marketing agency that helps businesses build strong brands, connect with the right audience, and achieve sustainable growth. We combine creativity, strategy, artificial intelligence, and data-driven insight to deliver marketing that creates measurable business impact.</p>
+          <div style="margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0.1em;text-transform:uppercase;color:#8A8370">AI-Powered. Creativity-Led. Results-Driven.</div>
+          <span style="position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 18px 18px;border-color:transparent transparent #CFCBBC transparent"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" data-bgfrom="#FFD400" data-bgto="#F2F0E8" data-screen-label="03 About" style="position:relative;background:#F2F0E8;color:#1A1712;overflow:hidden">
+    <div data-a="ab-stage" style="position:relative;overflow:hidden">
+      <div aria-hidden="true" data-a="ab-ghost" style="position:absolute;left:0;bottom:-0.14em;font-weight:700;font-size:clamp(140px,24vw,380px);line-height:1;letter-spacing:-0.05em;color:#E4E0D2;white-space:nowrap;pointer-events:none">About. About. About.</div>
+      <div data-a="ab-sq" style="position:absolute;right:6%;top:22%;width:clamp(40px,4.4vw,64px);height:clamp(40px,4.4vw,64px);background:#FFD400;transform:rotate(8deg);box-shadow:0 8px 16px rgba(0,0,0,0.14)"></div>
+      <div data-a="ab-sq" style="position:absolute;left:46%;top:14%;width:clamp(20px,2vw,28px);height:clamp(20px,2vw,28px);background:#1A1712;transform:rotate(-12deg)"></div>
+
+      <div data-a="ab-bar" style="position:relative;z-index:3;padding-top:clamp(84px,12vh,110px)">
+        <div style="max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);display:flex;align-items:center;gap:clamp(12px,2vw,22px);flex-wrap:wrap">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8A8370;display:inline-flex;line-height:1.25"><span style="display:inline-block;overflow:hidden"><span data-a="ab-let" style="display:inline-block">A</span></span><span style="display:inline-block;overflow:hidden"><span data-a="ab-let" style="display:inline-block">b</span></span><span style="display:inline-block;overflow:hidden"><span data-a="ab-let" style="display:inline-block">o</span></span><span style="display:inline-block;overflow:hidden"><span data-a="ab-let" style="display:inline-block">u</span></span><span style="display:inline-block;overflow:hidden"><span data-a="ab-let" style="display:inline-block">t</span></span><span style="display:inline-block;width:0.5em"></span><span style="display:inline-block;overflow:hidden"><span data-a="ab-let" style="display:inline-block">u</span></span><span style="display:inline-block;overflow:hidden"><span data-a="ab-let" style="display:inline-block">s</span></span></span>
+          <span data-a="ab-segs" style="flex:1;min-width:120px;max-width:320px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+            <span style="height:3px;background:rgba(26,23,18,0.12);position:relative;overflow:hidden"><span data-a="ab-seg" style="position:absolute;inset:0;background:#1A1712;transform-origin:0 50%"></span></span>
+            <span style="height:3px;background:rgba(26,23,18,0.12);position:relative;overflow:hidden"><span data-a="ab-seg" style="position:absolute;inset:0;background:#1A1712;transform-origin:0 50%"></span></span>
+            <span style="height:3px;background:rgba(26,23,18,0.12);position:relative;overflow:hidden"><span data-a="ab-seg" style="position:absolute;inset:0;background:#1A1712;transform-origin:0 50%"></span></span>
+          </span>
+          <span data-a="ab-meta" style="display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:#1A1712">
+            <span style="display:inline-flex;align-items:center;gap:4px;background:#FFD400;padding:4px 8px;border-radius:4px;font-weight:700"><span style="display:inline-block;height:1.25em;line-height:1.25em;overflow:hidden;vertical-align:top"><span data-a="ab-roll" style="display:flex;flex-direction:column"><span style="display:block;height:1.25em">01</span><span style="display:block;height:1.25em">02</span><span style="display:block;height:1.25em">03</span></span></span><span>/ 03</span></span>
+            <span style="color:#6B6455"><span style="display:inline-block;height:1.25em;line-height:1.25em;overflow:hidden;vertical-align:top"><span data-a="ab-roll2" style="display:flex;flex-direction:column"><span style="display:block;height:1.25em">— who we are</span><span style="display:block;height:1.25em">— our story</span><span style="display:block;height:1.25em">— in numbers</span></span></span></span>
+          </span>
+        </div>
+      </div>
+
+      <div data-a="ab-lb" aria-hidden="true" style="position:absolute;left:0;right:0;top:0;height:0;z-index:7;background:#1A1712;pointer-events:none"></div>
+      <div data-a="ab-lb" aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:0;z-index:7;background:#1A1712;pointer-events:none"></div>
+      <div data-a="ab-wipe" aria-hidden="true" style="position:absolute;left:-30%;right:-30%;top:-30%;bottom:-30%;z-index:6;display:none;background:#FFD400;box-shadow:0 0 80px rgba(0,0,0,0.25);pointer-events:none">
+        <div style="position:absolute;left:30%;right:30%;top:30%;bottom:30%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transform:rotate(6deg)">
+          <div data-a="ab-wnum" style="font-weight:700;font-size:clamp(140px,min(26vw,42vh),380px);line-height:0.85;letter-spacing:-0.05em;color:#1A1712">02</div>
+          <div data-a="ab-wlab" style="font-family:'Caveat',cursive;font-size:clamp(28px,3vw,40px);color:#1A1712">— our story</div>
+        </div>
+      </div>
+
+      <div data-a="ab-acts" style="position:relative;z-index:2;perspective:1600px">
+
+        <div data-a="ab-act" style="display:flex;align-items:center;padding:clamp(40px,7vh,70px) 0">
+          <div style="width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);display:flex;flex-direction:column;gap:clamp(20px,4vh,36px)">
+            <h2 style="margin:0;font-weight:700;font-size:clamp(42px,min(7.6vw,12vh),124px);line-height:1;letter-spacing:-0.03em">
+              <span style="display:block;overflow:hidden;padding-bottom:0.07em"><span data-a="ab-line" style="display:block">Making brands</span></span>
+              <span style="display:block;overflow:hidden;padding-bottom:0.07em;padding-left:clamp(0px,5vw,80px)"><span data-a="ab-line" style="display:block"><span style="position:relative;display:inline-block;isolation:isolate;padding:0 0.1em"><span data-a="ab-hlbg" style="position:absolute;inset:0.04em 0 0;background:#FFD400;transform-origin:0 50%;z-index:-1"></span>unforgettable,</span></span></span>
+              <span style="display:block;overflow:hidden;padding-bottom:0.07em"><span data-a="ab-line" style="display:block">one idea at a time.</span></span>
+            </h2>
+            <p style="margin:0;max-width:640px;font-size:clamp(17px,1.7vw,22px);line-height:1.6;color:#1A1712;font-weight:500"><span data-a="ab-w1" style="display:inline-block;margin-right:0.26em">We</span><span data-a="ab-w1" style="display:inline-block;margin-right:0.26em">combine</span><span data-a="ab-w1" style="display:inline-block;margin-right:0.26em">creativity,</span><span data-a="ab-w1" style="display:inline-block;margin-right:0.26em">strategy,</span><span data-a="ab-w1" style="display:inline-block;margin-right:0.26em">artificial</span><span data-a="ab-w1" style="display:inline-block;margin-right:0.26em">intelligence,</span><span data-a="ab-w1" style="display:inline-block;margin-right:0.26em">and</span><span data-a="ab-w1" style="display:inline-block;margin-right:0.26em">data-driven</span><span data-a="ab-w1" style="display:inline-block;margin-right:0.26em">insight</span><span data-a="ab-w1" style="display:inline-block;margin-right:0.26em">to</span><span data-a="ab-w1" style="display:inline-block;margin-right:0.26em">deliver</span><span data-a="ab-w1" style="display:inline-block;margin-right:0.26em">marketing</span><span data-a="ab-w1" style="display:inline-block;margin-right:0.26em">that</span><span data-a="ab-w1" style="display:inline-block;margin-right:0.26em">creates</span><span data-a="ab-w1" style="display:inline-block;margin-right:0.26em">measurable</span><span data-a="ab-w1" style="display:inline-block;margin-right:0.26em">business</span><span data-a="ab-w1" style="display:inline-block;margin-right:0.26em">impact.</span></p>
+          </div>
+        </div>
+
+        <div data-a="ab-act" style="display:flex;align-items:center;padding:clamp(40px,7vh,70px) 0">
+          <div style="width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(40px,6vw,90px);align-items:center" data-a="ab-grid2">
+            <div style="display:flex;flex-direction:column;gap:20px">
+              <div data-a="ab-hand" style="font-family:'Caveat',cursive;font-size:clamp(24px,2.6vw,32px);color:#C9A900">our story —</div>
+              <p style="margin:0;font-size:clamp(20px,min(2.3vw,3.8vh),32px);line-height:1.4;letter-spacing:-0.01em;color:#1A1712;font-weight:500"><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">Every</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">successful</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">brand</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">starts</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">with</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">an</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">idea.</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">We</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">were</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">founded</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">on</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">a</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">simple</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">vision</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">—</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">to</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">help</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">businesses</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">tell</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">their</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">story</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">in</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">a</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">way</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">that</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">inspires,</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">connects,</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">and</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">drives</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">results,</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">by</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">pairing</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">human</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">creativity</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">with</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">the</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">power</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">of</span><span data-a="ab-w2" style="display:inline-block;margin-right:0.26em">AI.</span></p>
+            </div>
+            <div data-a="ab-frame" style="position:relative;display:grid;max-width:min(440px,max(260px,52vh));width:100%;justify-self:center;padding:20px 10px">
+            <figure data-a="ab-photo" data-r="-6" style="grid-area:1 / 1;margin:0;background:#FFFFFF;padding:clamp(10px,1.2vw,14px) clamp(10px,1.2vw,14px) clamp(36px,4vh,46px);border-radius:2px;box-shadow:0 18px 40px rgba(0,0,0,0.16);transform:rotate(-6deg);position:relative">
+              <div style="aspect-ratio:4/3;background:#E4E0D2;overflow:hidden;border-radius:2px"><img src="assets/pd-logos.jpg" alt="Balle Balle and Chinese Toss logos" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+              <figcaption style="position:absolute;left:clamp(12px,1.4vw,16px);bottom:clamp(8px,1.2vh,12px);font-family:'Caveat',cursive;font-size:clamp(18px,1.8vw,22px);color:#4A4640">dual logo system</figcaption>
+              <span style="position:absolute;left:50%;top:-10px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#FFD400;box-shadow:0 3px 6px rgba(0,0,0,0.3)"></span>
+            </figure>
+            <figure data-a="ab-photo" data-r="4" style="grid-area:1 / 1;margin:0;background:#FFFFFF;padding:clamp(10px,1.2vw,14px) clamp(10px,1.2vw,14px) clamp(36px,4vh,46px);border-radius:2px;box-shadow:0 18px 40px rgba(0,0,0,0.16);transform:rotate(4deg);position:relative">
+              <div style="aspect-ratio:4/3;background:#E4E0D2;overflow:hidden;border-radius:2px"><img src="assets/pd-card-back.jpg" alt="Business card design" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+              <figcaption style="position:absolute;left:clamp(12px,1.4vw,16px);bottom:clamp(8px,1.2vh,12px);font-family:'Caveat',cursive;font-size:clamp(18px,1.8vw,22px);color:#4A4640">the business card</figcaption>
+              <span style="position:absolute;left:50%;top:-10px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#FFD400;box-shadow:0 3px 6px rgba(0,0,0,0.3)"></span>
+            </figure>
+            <figure data-a="ab-photo" data-r="-2" style="grid-area:1 / 1;margin:0;background:#FFFFFF;padding:clamp(10px,1.2vw,14px) clamp(10px,1.2vw,14px) clamp(36px,4vh,46px);border-radius:2px;box-shadow:0 18px 40px rgba(0,0,0,0.16);transform:rotate(-2deg);position:relative">
+              <div style="aspect-ratio:4/3;background:#E4E0D2;overflow:hidden;border-radius:2px"><img src="assets/pd-tabletop-veg.jpg" alt="Table top menu design" style="width:100%;height:100%;object-fit:contain;display:block"></div>
+              <figcaption style="position:absolute;left:clamp(12px,1.4vw,16px);bottom:clamp(8px,1.2vh,12px);font-family:'Caveat',cursive;font-size:clamp(18px,1.8vw,22px);color:#4A4640">menus, on-brand</figcaption>
+              <span style="position:absolute;left:50%;top:-10px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#FFD400;box-shadow:0 3px 6px rgba(0,0,0,0.3)"></span>
+            </figure>
+              <div data-a="ab-tag" style="position:absolute;right:clamp(-28px,-2vw,-12px);top:clamp(-64px,-6vh,-48px);z-index:5;background:#FFD400;padding:12px 16px;transform:rotate(4deg);box-shadow:0 8px 16px rgba(0,0,0,0.14);font-family:'Caveat',cursive;font-size:clamp(20px,2vw,24px);color:#1A1712">pinned up in the studio —</div>
+            </div>
+          </div>
+        </div>
+
+        <div data-a="ab-act" style="display:flex;align-items:center;padding:clamp(40px,7vh,70px) 0 clamp(70px,10vh,100px)">
+          <div style="width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);display:flex;flex-direction:column;gap:clamp(22px,4vh,40px)">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px">
+              <h3 style="margin:0;font-weight:700;font-size:clamp(32px,min(4.6vw,7vh),60px);line-height:1.05;letter-spacing:-0.02em">
+                <span style="display:block;overflow:hidden;padding-bottom:0.06em"><span data-a="ab-line3" style="display:block">By the numbers.</span></span>
+              </h3>
+              <div data-a="ab-hand3" style="font-family:'Caveat',cursive;font-size:clamp(22px,2.4vw,28px);color:#C9A900">— and counting.</div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat({{ statCols }},minmax(0,1fr));gap:clamp(14px,2vw,26px)">
+            <div data-a="ab-stat" data-r="-1.5" style="position:relative;background:#FFD400;color:#1A1712;padding:clamp(16px,2vw,26px);border-radius:2px;box-shadow:0 12px 26px rgba(0,0,0,0.14);transform:rotate(-1.5deg);display:flex;flex-direction:column;gap:10px">
+              <div data-num="8" style="font-weight:700;font-size:clamp(40px,min(6vw,10vh),88px);line-height:0.9;letter-spacing:-0.04em">08</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#4A4640">Core capabilities</div>
+              <span style="position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 16px 16px;border-color:transparent transparent #C9A900 transparent"></span>
+            </div>
+            <div data-a="ab-stat" data-r="1.2" style="position:relative;background:#FFFFFF;color:#1A1712;padding:clamp(16px,2vw,26px);border-radius:2px;box-shadow:0 12px 26px rgba(0,0,0,0.14);transform:rotate(1.2deg);display:flex;flex-direction:column;gap:10px">
+              <div data-num="15" style="font-weight:700;font-size:clamp(40px,min(6vw,10vh),88px);line-height:0.9;letter-spacing:-0.04em">15</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#4A4640">Specialist services</div>
+              <span style="position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 16px 16px;border-color:transparent transparent #CFCBBC transparent"></span>
+            </div>
+            <div data-a="ab-stat" data-r="-0.8" style="position:relative;background:#FFD400;color:#1A1712;padding:clamp(16px,2vw,26px);border-radius:2px;box-shadow:0 12px 26px rgba(0,0,0,0.14);transform:rotate(-0.8deg);display:flex;flex-direction:column;gap:10px">
+              <div data-num="7" style="font-weight:700;font-size:clamp(40px,min(6vw,10vh),88px);line-height:0.9;letter-spacing:-0.04em">07</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#4A4640">Brands on the board</div>
+              <span style="position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 16px 16px;border-color:transparent transparent #C9A900 transparent"></span>
+            </div>
+            <div data-a="ab-stat" data-r="1.6" style="position:relative;background:#FFFFFF;color:#1A1712;padding:clamp(16px,2vw,26px);border-radius:2px;box-shadow:0 12px 26px rgba(0,0,0,0.14);transform:rotate(1.6deg);display:flex;flex-direction:column;gap:10px">
+              <div data-num="1" style="font-weight:700;font-size:clamp(40px,min(6vw,10vh),88px);line-height:0.9;letter-spacing:-0.04em">01</div>
+              <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#4A4640">Team, under one roof</div>
+              <span style="position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 16px 16px;border-color:transparent transparent #CFCBBC transparent"></span>
+            </div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,20px)">
+              <div data-a="ab-pill" style="border-top:3px solid #1A1712;padding-top:12px"><div style="font-weight:700;font-size:clamp(13px,1.2vw,15px)">FULL-SERVICE</div><div style="font-size:13px;color:#6B6455;margin-top:5px;line-height:1.45">Branding to promotion, under one roof</div></div>
+              <div data-a="ab-pill" style="border-top:3px solid #1A1712;padding-top:12px"><div style="font-weight:700;font-size:clamp(13px,1.2vw,15px)">AI-POWERED</div><div style="font-size:13px;color:#6B6455;margin-top:5px;line-height:1.45">Smarter, faster, more effective campaigns</div></div>
+              <div data-a="ab-pill" style="border-top:3px solid #1A1712;padding-top:12px"><div style="font-weight:700;font-size:clamp(13px,1.2vw,15px)">CHENNAI → GLOBAL</div><div style="font-size:13px;color:#6B6455;margin-top:5px;line-height:1.45">We promote your brand wherever you want</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" data-bgfrom="#1A1712" data-bgto="#1A1712" data-screen-label="04 Services" style="position:relative;background:#1A1712;color:#F2F0E8;padding:clamp(90px,14vh,150px) 0 clamp(80px,12vh,120px);overflow:hidden">
+    <div style="max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px)">
+      <div data-a="sv-stage" style="position:relative;display:flex;flex-direction:column;gap:clamp(30px,5vh,56px);padding:clamp(20px,4vh,40px) 0">
+      <div data-a="sv-intro" style="position:relative;z-index:2;display:flex;flex-direction:column;gap:18px;max-width:900px">
+        <div data-a="sv-eye" style="display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8A8370"><span>What we do</span><span data-a="sv-eyerule" style="width:48px;height:2px;background:#FFD400;transform-origin:0 50%"></span></div>
+        <h2 style="margin:0;font-weight:700;font-size:clamp(34px,min(5.6vw,9vh),78px);line-height:1.08;letter-spacing:-0.02em">
+          <span data-a="sv-l1" style="display:block"><span data-a="sv-scr" style="display:inline-block">Everything a brand needs,</span></span>
+          <span data-a="sv-l2" style="display:block;color:#FFD400"><span data-a="sv-scr" style="display:inline-block">under one roof.</span></span>
+        </h2>
+        <p data-a="sv-lead" style="margin:0;max-width:640px;font-size:17px;line-height:1.75;color:#D8D4C6;text-wrap:pretty">End-to-end marketing solutions designed to strengthen brands and accelerate growth — integrating creativity, technology, and AI-powered insight into every campaign.</p>
+      </div>
+
+      <div data-a="sv-deck" style="display:none;position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;overflow:hidden;background:#1A1712">
+        <div style="position:absolute;left:0;right:0;top:clamp(84px,12vh,110px);z-index:4">
+          <div style="max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px)"><div style="display:flex;align-items:center;gap:clamp(12px,2vw,22px);background:rgba(26,23,18,0.92);border:1px solid rgba(242,240,232,0.08);border-radius:10px;padding:10px 14px">
+            <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#D8D4C6;display:inline-flex;line-height:1.25"><span style="display:inline-block;overflow:hidden"><span data-a="sh-let" style="display:inline-block">W</span></span><span style="display:inline-block;overflow:hidden"><span data-a="sh-let" style="display:inline-block">h</span></span><span style="display:inline-block;overflow:hidden"><span data-a="sh-let" style="display:inline-block">a</span></span><span style="display:inline-block;overflow:hidden"><span data-a="sh-let" style="display:inline-block">t</span></span><span style="display:inline-block;width:0.5em"></span><span style="display:inline-block;overflow:hidden"><span data-a="sh-let" style="display:inline-block">w</span></span><span style="display:inline-block;overflow:hidden"><span data-a="sh-let" style="display:inline-block">e</span></span><span style="display:inline-block;width:0.5em"></span><span style="display:inline-block;overflow:hidden"><span data-a="sh-let" style="display:inline-block">d</span></span><span style="display:inline-block;overflow:hidden"><span data-a="sh-let" style="display:inline-block">o</span></span></span>
+            <span data-a="sh-segs" style="flex:1;max-width:320px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px">
+              <span style="height:3px;background:rgba(242,240,232,0.15);position:relative;overflow:hidden"><span data-a="sh-seg" style="position:absolute;inset:0;background:#FFD400;transform-origin:0 50%;transform:scaleX(0)"></span></span>
+              <span style="height:3px;background:rgba(242,240,232,0.15);position:relative;overflow:hidden"><span data-a="sh-seg" style="position:absolute;inset:0;background:#FFD400;transform-origin:0 50%;transform:scaleX(0)"></span></span>
+              <span style="height:3px;background:rgba(242,240,232,0.15);position:relative;overflow:hidden"><span data-a="sh-seg" style="position:absolute;inset:0;background:#FFD400;transform-origin:0 50%;transform:scaleX(0)"></span></span>
+              <span style="height:3px;background:rgba(242,240,232,0.15);position:relative;overflow:hidden"><span data-a="sh-seg" style="position:absolute;inset:0;background:#FFD400;transform-origin:0 50%;transform:scaleX(0)"></span></span>
+            </span>
+            <span data-a="sh-meta" style="display:inline-flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:13px">
+              <span style="display:inline-flex;align-items:center;gap:4px;background:#FFD400;color:#1A1712;padding:4px 8px;border-radius:4px;font-weight:700"><span style="display:inline-block;height:1.25em;line-height:1.25em;overflow:hidden;vertical-align:top"><span data-a="sh-roll" style="display:flex;flex-direction:column"><span style="display:block;height:1.25em;white-space:nowrap">01</span><span style="display:block;height:1.25em;white-space:nowrap">02</span><span style="display:block;height:1.25em;white-space:nowrap">03</span><span style="display:block;height:1.25em;white-space:nowrap">04</span></span></span><span>/ 04</span></span>
+              <span style="color:#D8D4C6"><span style="display:inline-block;height:1.25em;line-height:1.25em;overflow:hidden;vertical-align:top"><span data-a="sh-roll2" style="display:flex;flex-direction:column"><span style="display:block;height:1.25em;white-space:nowrap">— brand &amp; creative</span><span style="display:block;height:1.25em;white-space:nowrap">— production</span><span style="display:block;height:1.25em;white-space:nowrap">— digital &amp; performance</span><span style="display:block;height:1.25em;white-space:nowrap">— PR &amp; traditional media</span></span></span></span>
+            </span>
+          </div></div>
+        </div>
+
+        <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+          <div data-a="sh-ch" style="position:absolute;inset:0;visibility:hidden;display:flex;align-items:center;background:{{ g.bg }};padding:clamp(120px,17vh,150px) 0 clamp(24px,5vh,50px)">
+            <div data-a="sh-ghost" aria-hidden="true" style="position:absolute;right:-2vw;bottom:-0.16em;font-weight:700;font-size:clamp(260px,min(62vh,46vw),720px);line-height:1;letter-spacing:-0.07em;color:transparent;-webkit-text-stroke:1.5px {{ g.ghost }};pointer-events:none">{{ g.n }}</div>
+            <div data-a="sh-in" style="width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:clamp(30px,5vw,70px);align-items:center">
+              <div style="display:flex;flex-direction:column;gap:clamp(10px,2vh,18px);min-width:0">
+                <div data-a="sh-num" style="font-weight:700;font-size:clamp(90px,min(13vw,24vh),220px);line-height:0.8;letter-spacing:-0.02em;color:{{ g.num }}">{{ g.n }}</div>
+                <div style="overflow:hidden;padding-bottom:0.08em"><div data-a="sh-title" style="font-weight:700;font-size:clamp(32px,min(4.4vw,7.4vh),66px);line-height:1.02;letter-spacing:-0.025em;color:{{ g.fg }}">{{ g.t }}</div></div>
+                <div data-a="sh-hand" style="font-family:'Caveat',cursive;font-size:clamp(22px,2.4vw,30px);color:{{ g.handc }}">{{ g.hand }}</div>
+                <div data-a="sh-count" style="display:flex;align-items:center;gap:12px;margin-top:clamp(4px,1vh,10px);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:{{ g.countc }}"><span style="width:36px;height:2px;background:{{ g.rule }}"></span><span>{{ g.count }}</span></div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat({{ g.cols }},minmax(0,1fr));gap:clamp(20px,3.6vh,34px) clamp(14px,1.8vw,22px);perspective:1200px;align-content:center">
+                <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+                  <div data-a="sh-note" data-lift="1" data-r="{{ it.r }}" style="position:relative;width:{{ it.mw }};justify-self:{{ it.js }};background:{{ it.bg }};color:#1A1712;border-radius:2px;padding:clamp(14px,2.4vh,22px) clamp(16px,1.8vw,24px);box-shadow:0 14px 28px rgba(0,0,0,0.35);transform:rotate({{ it.r }}deg);min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(12px,1.4vw,18px);align-items:baseline">
+                    <span style="position:absolute;left:50%;top:-7px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#1A1712;box-shadow:0 2px 4px rgba(0,0,0,0.35);border:2px solid {{ it.pin }}"></span>
+                    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6B6455">{{ it.k }}</div>
+                    <div style="min-width:0">
+                      <div style="font-weight:700;font-size:clamp(16px,min(1.7vw,3vh),22px);line-height:1.2">{{ it.t }}</div>
+                      <div style="font-size:clamp(13px,1.1vw,14.5px);color:#4A4640;margin-top:4px;line-height:1.45">{{ it.s }}</div>
+                    </div>
+                    <span style="position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 14px 14px;border-color:transparent transparent {{ it.fold }} transparent"></span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+
+        <div data-a="sh-blinds" aria-hidden="true" style="position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;pointer-events:none"><div data-a="sh-strip" style="flex:1;background:#FFD400;transform:scaleY(0);transform-origin:50% 0%"></div><div data-a="sh-strip" style="flex:1;background:#FFD400;transform:scaleY(0);transform-origin:50% 0%"></div><div data-a="sh-strip" style="flex:1;background:#FFD400;transform:scaleY(0);transform-origin:50% 0%"></div><div data-a="sh-strip" style="flex:1;background:#FFD400;transform:scaleY(0);transform-origin:50% 0%"></div><div data-a="sh-strip" style="flex:1;background:#FFD400;transform:scaleY(0);transform-origin:50% 0%"></div><div data-a="sh-strip" style="flex:1;background:#FFD400;transform:scaleY(0);transform-origin:50% 0%"></div><div data-a="sh-strip" style="flex:1;background:#FFD400;transform:scaleY(0);transform-origin:50% 0%"></div></div>
+      </div>
+
+      <div data-a="sv-boardwrap" style="perspective:1400px">
+        <div data-a="board" style="background:#E4E0D2;border-radius:12px;padding:clamp(20px,3vw,36px);transform-origin:50% 100%">
+          <div style="display:grid;grid-template-columns:repeat({{ statCols }},minmax(0,1fr));gap:clamp(12px,2vw,24px);transform-style:preserve-3d">
+            <sc-for list="{{ pins }}" as="p" hint-placeholder-count="8">
+              <div data-a="pin">
+                <div data-lift="1" data-r="{{ p.r }}" style="background:{{ p.bg }};color:#1A1712;padding:22px 20px;border-radius:2px;box-shadow:0 4px 10px rgba(0,0,0,0.08);transform:rotate({{ p.r }}deg);min-height:118px;cursor:default">
+                  <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#6B6455;margin-bottom:12px">{{ p.n }}</div>
+                  <div style="font-weight:700;font-size:16px;margin-bottom:6px">{{ p.t }}</div>
+                  <div style="font-size:13.5px;color:#4A4640;line-height:1.5">{{ p.s }}</div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <div data-a="gp-stage" style="margin-top:clamp(90px,14vh,140px);display:flex;flex-direction:column;gap:clamp(24px,4vh,40px)">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 50px">
+          <h3 style="margin:0;font-weight:700;font-size:clamp(28px,min(3.6vw,6vh),48px);line-height:1.1;letter-spacing:-0.015em">
+            <span style="display:block;overflow:hidden;padding-bottom:0.06em"><span data-a="gp-h" style="display:block">End-to-end marketing,</span></span>
+            <span style="display:block;overflow:hidden;padding-bottom:0.06em"><span data-a="gp-h" style="display:block;color:#FFD400">pinned to one board.</span></span>
+          </h3>
+          <p data-a="gp-p" style="margin:0;max-width:460px;font-size:15px;line-height:1.7;color:#D8D4C6;text-wrap:pretty">We provide everything a brand needs under one roof — from identity and content to performance marketing and traditional advertising — integrated with AI-powered insight.</p>
+        </div>
+        <div data-a="cv" aria-hidden="true" style="display:none;position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;overflow:hidden;pointer-events:none;z-index:3">
+          <div data-a="cv-mq" aria-hidden="true" style="position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;gap:0.35em;white-space:nowrap;font-weight:700;font-size:clamp(120px,22vh,240px);line-height:1;letter-spacing:-0.04em;color:transparent;-webkit-text-stroke:1.5px rgba(242,240,232,0.12);opacity:0"><span>One team</span><span style="color:#FFD400;-webkit-text-stroke:0">—</span><span>one plan</span><span style="color:#FFD400;-webkit-text-stroke:0">—</span><span>One team</span><span style="color:#FFD400;-webkit-text-stroke:0">—</span><span>one plan</span><span style="color:#FFD400;-webkit-text-stroke:0">—</span><span>One team</span><span style="color:#FFD400;-webkit-text-stroke:0">—</span><span>one plan</span><span style="color:#FFD400;-webkit-text-stroke:0">—</span><span>One team</span><span style="color:#FFD400;-webkit-text-stroke:0">—</span><span>one plan</span><span style="color:#FFD400;-webkit-text-stroke:0">—</span></div>
+          <div data-a="cv-persp" style="position:absolute;inset:0;perspective:1300px">
+          <div data-a="cv-note" style="position:absolute;left:50%;top:50%;width:min(460px,58vw);aspect-ratio:4 / 3;transform-style:preserve-3d;visibility:hidden">
+            <div data-a="cv-front" style="position:absolute;inset:0;background:#FFD400;color:#1A1712;border-radius:2px;box-shadow:0 30px 60px rgba(0,0,0,0.45);backface-visibility:hidden;-webkit-backface-visibility:hidden">
+              <div data-a="cv-nt" style="position:absolute;inset:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;justify-content:space-between">
+                <span data-a="cv-nk" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase">01 — 04, together</span>
+                <div>
+                  <div style="font-weight:700;font-size:clamp(30px,3.2vw,46px);line-height:1.05;letter-spacing:-0.02em">
+                    <span style="display:block;overflow:hidden;padding-bottom:0.06em"><span data-a="cv-nl" style="display:block">One team.</span></span>
+                    <span style="display:block;overflow:hidden;padding-bottom:0.06em"><span data-a="cv-nl" style="display:block">One plan.</span></span>
+                  </div>
+                  <div data-a="cv-nh" style="font-family:'Caveat',cursive;font-size:clamp(22px,2.2vw,30px);margin-top:8px;clip-path:inset(0 100% 0 0)">— complete brand solutions</div>
+                </div>
+              </div>
+              <span style="position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 22px 22px;border-color:transparent transparent #C9A900 transparent"></span>
+              <div data-a="cv-mini" data-r="-6" style="position:absolute;left:6%;top:24%;width:19%;aspect-ratio:1 / 1;background:#FFFFFF;color:#1A1712;border-radius:2px;box-shadow:0 8px 16px rgba(0,0,0,0.22);transform:rotate(-6deg);padding:8px;display:flex;flex-direction:column;justify-content:space-between"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6B6455">01</span><span style="font-weight:700;font-size:clamp(10px,1vw,13px);line-height:1.1">Brand &amp; creative</span></div>
+              <div data-a="cv-mini" data-r="4" style="position:absolute;left:29%;top:24%;width:19%;aspect-ratio:1 / 1;background:#1A1712;color:#F2F0E8;border-radius:2px;box-shadow:0 8px 16px rgba(0,0,0,0.22);transform:rotate(4deg);padding:8px;display:flex;flex-direction:column;justify-content:space-between"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#FFD400">02</span><span style="font-weight:700;font-size:clamp(10px,1vw,13px);line-height:1.1">Production</span></div>
+              <div data-a="cv-mini" data-r="-3" style="position:absolute;left:52%;top:24%;width:19%;aspect-ratio:1 / 1;background:#FFFFFF;color:#1A1712;border-radius:2px;box-shadow:0 8px 16px rgba(0,0,0,0.22);transform:rotate(-3deg);padding:8px;display:flex;flex-direction:column;justify-content:space-between"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#6B6455">03</span><span style="font-weight:700;font-size:clamp(10px,1vw,13px);line-height:1.1">Digital &amp; performance</span></div>
+              <div data-a="cv-mini" data-r="5" style="position:absolute;left:75%;top:24%;width:19%;aspect-ratio:1 / 1;background:#1A1712;color:#F2F0E8;border-radius:2px;box-shadow:0 8px 16px rgba(0,0,0,0.22);transform:rotate(5deg);padding:8px;display:flex;flex-direction:column;justify-content:space-between"><span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:#FFD400">04</span><span style="font-weight:700;font-size:clamp(10px,1vw,13px);line-height:1.1">PR &amp; media</span></div>
+              <span data-a="cv-pin" style="position:absolute;left:50%;top:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#1A1712;border:3px solid #F2F0E8;box-shadow:0 3px 6px rgba(0,0,0,0.4)"></span>
+            </div>
+            <div data-a="cv-back" style="position:absolute;inset:0;background:#FFD400;color:#1A1712;border-radius:2px;transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center">
+              <span data-a="cv-bk" style="font-weight:700;font-size:clamp(64px,8vw,120px);line-height:0.85;letter-spacing:-0.04em">01—04</span>
+            </div>
+          </div>
+          </div>
+          <div data-a="cv-final" style="position:absolute;inset:0;display:flex;align-items:center;visibility:hidden;color:#1A1712;overflow:hidden">
+            <div data-a="cv-fghost" aria-hidden="true" style="position:absolute;right:-3vw;top:50%;transform:translateY(-50%);font-weight:700;font-size:clamp(240px,48vh,520px);line-height:0.8;letter-spacing:-0.06em;color:transparent;-webkit-text-stroke:2px rgba(26,23,18,0.12);white-space:nowrap;pointer-events:none">01—04</div>
+            <div style="position:relative;width:100%;max-width:1180px;margin:0 auto;padding:clamp(80px,12vh,110px) clamp(20px,4vw,40px) clamp(30px,6vh,60px);display:flex;flex-direction:column;gap:clamp(22px,4.4vh,44px)">
+              <div data-a="cv-fk" style="display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase"><span style="width:40px;height:2px;background:#1A1712"></span><span>Under one roof</span></div>
+              <div style="font-weight:700;font-size:clamp(40px,min(6.6vw,10.6vh),112px);line-height:1;letter-spacing:-0.035em">
+                <span style="display:block;overflow:hidden;padding-bottom:0.06em"><span data-a="cv-fl" style="display:block">One team. One plan.</span></span>
+                <span style="display:block;padding-top:0.06em"><span data-a="cv-fstick" style="position:relative;display:inline-block;background:#1A1712;color:#FFD400;padding:0.06em 0.2em 0.12em;transform:rotate(-1.5deg);box-shadow:0 20px 40px rgba(0,0,0,0.25)">Complete brand solutions.<span style="position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 0.22em 0.22em;border-color:transparent transparent #FFD400 transparent"></span></span></span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px);perspective:1200px">
+                <div data-a="cv-b" data-lift="1" data-r="-2.5" style="position:relative;background:#1A1712;color:#F2F0E8;border-radius:2px;padding:clamp(14px,1.8vw,22px);box-shadow:0 14px 28px rgba(0,0,0,0.2);transform:rotate(-2.5deg);display:flex;flex-direction:column;gap:clamp(10px,2vh,18px)">
+                  <span style="font-weight:700;font-size:clamp(34px,min(3.6vw,6vh),56px);line-height:0.85;letter-spacing:-0.03em;color:#FFD400">01</span>
+                  <div><div style="font-weight:700;font-size:clamp(15px,1.5vw,20px);letter-spacing:0.04em">CREATIVE</div><div style="font-family:'Caveat',cursive;font-size:clamp(22px,2.2vw,28px);margin-top:2px;color:#FFD400">— ideas</div></div>
+                  <span style="position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 16px 16px;border-color:transparent transparent #FFD400 transparent"></span>
+                </div>
+                <div data-a="cv-b" data-lift="1" data-r="1.8" style="position:relative;background:#FFFFFF;color:#1A1712;border-radius:2px;padding:clamp(14px,1.8vw,22px);box-shadow:0 14px 28px rgba(0,0,0,0.2);transform:rotate(1.8deg);display:flex;flex-direction:column;gap:clamp(10px,2vh,18px)">
+                  <span style="font-weight:700;font-size:clamp(34px,min(3.6vw,6vh),56px);line-height:0.85;letter-spacing:-0.03em;color:#1A1712">02</span>
+                  <div><div style="font-weight:700;font-size:clamp(15px,1.5vw,20px);letter-spacing:0.04em">STRATEGIC</div><div style="font-family:'Caveat',cursive;font-size:clamp(22px,2.2vw,28px);margin-top:2px;color:#C9A900">— plans</div></div>
+                  <span style="position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 16px 16px;border-color:transparent transparent #CFCBBC transparent"></span>
+                </div>
+                <div data-a="cv-b" data-lift="1" data-r="-1.2" style="position:relative;background:#1A1712;color:#F2F0E8;border-radius:2px;padding:clamp(14px,1.8vw,22px);box-shadow:0 14px 28px rgba(0,0,0,0.2);transform:rotate(-1.2deg);display:flex;flex-direction:column;gap:clamp(10px,2vh,18px)">
+                  <span style="font-weight:700;font-size:clamp(34px,min(3.6vw,6vh),56px);line-height:0.85;letter-spacing:-0.03em;color:#FFD400">03</span>
+                  <div><div style="font-weight:700;font-size:clamp(15px,1.5vw,20px);letter-spacing:0.04em">POWERFUL</div><div style="font-family:'Caveat',cursive;font-size:clamp(22px,2.2vw,28px);margin-top:2px;color:#FFD400">— results</div></div>
+                  <span style="position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 16px 16px;border-color:transparent transparent #FFD400 transparent"></span>
+                </div>
+                <div data-a="cv-b" data-lift="1" data-r="2.4" style="position:relative;background:#FFFFFF;color:#1A1712;border-radius:2px;padding:clamp(14px,1.8vw,22px);box-shadow:0 14px 28px rgba(0,0,0,0.2);transform:rotate(2.4deg);display:flex;flex-direction:column;gap:clamp(10px,2vh,18px)">
+                  <span style="font-weight:700;font-size:clamp(34px,min(3.6vw,6vh),56px);line-height:0.85;letter-spacing:-0.03em;color:#1A1712">04</span>
+                  <div><div style="font-weight:700;font-size:clamp(15px,1.5vw,20px);letter-spacing:0.04em">GROWING</div><div style="font-family:'Caveat',cursive;font-size:clamp(22px,2.2vw,28px);margin-top:2px;color:#C9A900">— brands</div></div>
+                  <span style="position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 16px 16px;border-color:transparent transparent #CFCBBC transparent"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div data-a="gp-row" style="display:flex;flex-direction:column;gap:clamp(10px,1.2vw,16px)">
+          <sc-for list="{{ groups }}" as="g" hint-placeholder-count="4">
+            <div data-a="gp" style="position:relative;overflow:hidden;min-width:0;border:1px solid rgba(242,240,232,0.14);border-radius:12px;background:#1A1712;color:#F2F0E8;padding:clamp(20px,2.2vw,30px)">
+              <div data-a="gp-mini" style="position:absolute;inset:clamp(20px,2.2vw,30px);display:none;flex-direction:column;justify-content:space-between;align-items:flex-start;pointer-events:none">
+                <span style="font-weight:700;font-size:clamp(40px,4vw,64px);line-height:0.85;letter-spacing:-0.04em;color:#FFD400">{{ g.n }}</span>
+                <span style="writing-mode:vertical-rl;transform:rotate(180deg);font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;color:#F2F0E8;white-space:nowrap">{{ g.t }}</span>
+              </div>
+              <div data-a="gp-full" style="display:flex;flex-direction:column;gap:clamp(16px,3vh,28px)">
+                <div style="display:flex;align-items:baseline;gap:16px">
+                  <span style="font-weight:700;font-size:clamp(40px,min(5vw,9vh),80px);line-height:0.85;letter-spacing:-0.04em">{{ g.n }}</span>
+                  <span style="font-weight:700;font-size:clamp(22px,min(2.6vw,4.4vh),38px);line-height:1.1;letter-spacing:-0.01em">{{ g.t }}</span>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:clamp(10px,2vh,18px) 24px">
+                  <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="3">
+                    <div data-a="gp-item" style="border-top:2px solid currentColor;padding-top:10px">
+                      <div style="font-weight:700;font-size:clamp(15px,1.3vw,17px)">{{ it.t }}</div>
+                      <div style="font-size:13.5px;opacity:0.75;margin-top:4px;line-height:1.45">{{ it.s }}</div>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div data-a="sv-band" style="margin-top:50px;background:#FFD400;color:#1A1712;border-radius:16px;padding:clamp(26px,4vw,44px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px">
+        <div style="font-weight:700;font-size:clamp(22px,2.6vw,32px);line-height:1.2">One team. One plan.<br>Complete brand solutions.</div>
+        <div style="display:flex;flex-wrap:wrap;gap:clamp(18px,3vw,40px)">
+          <div><div style="font-weight:700;font-size:14px;letter-spacing:0.04em">CREATIVE</div><div style="font-family:'Caveat',cursive;font-size:20px">ideas</div></div>
+          <div><div style="font-weight:700;font-size:14px;letter-spacing:0.04em">STRATEGIC</div><div style="font-family:'Caveat',cursive;font-size:20px">plans</div></div>
+          <div><div style="font-weight:700;font-size:14px;letter-spacing:0.04em">POWERFUL</div><div style="font-family:'Caveat',cursive;font-size:20px">results</div></div>
+          <div><div style="font-weight:700;font-size:14px;letter-spacing:0.04em">GROWING</div><div style="font-family:'Caveat',cursive;font-size:20px">brands</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" data-screen-label="05 Work" style="position:relative;background:#1A1712;color:#F2F0E8">
+    <div data-a="wk-head" style="position:relative;max-width:1180px;margin:0 auto;padding:clamp(80px,12vh,130px) clamp(20px,4vw,40px) clamp(30px,5vh,50px)">
+      <div data-a="wk-ghost" aria-hidden="true" style="position:absolute;right:-2vw;top:clamp(40px,8vh,90px);font-weight:700;font-size:clamp(140px,22vw,340px);line-height:0.8;letter-spacing:-0.05em;color:transparent;-webkit-text-stroke:1.5px rgba(242,240,232,0.08);pointer-events:none;white-space:nowrap">2026</div>
+      <div style="position:relative;display:flex;flex-direction:column;gap:clamp(18px,3vh,28px)">
+        <div data-a="wk-eye" style="display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#D8D4C6"><span data-a="wk-rule" style="width:40px;height:2px;background:#FFD400;transform-origin:0 50%"></span><span>Portfolio 2026</span></div>
+        <h2 data-a="work-title" style="margin:0;font-weight:700;font-size:clamp(44px,8vw,120px);line-height:0.98;letter-spacing:-0.03em">
+          <span style="display:block;overflow:hidden;padding-bottom:0.08em"><span data-a="wk-l" style="display:block">Brands we've</span></span>
+          <span style="display:block;padding-top:0.04em"><span data-a="wk-stick" style="position:relative;display:inline-block;background:#FFD400;color:#1A1712;padding:0.04em 0.18em 0.1em;transform:rotate(-1.5deg);box-shadow:0 20px 40px rgba(0,0,0,0.35)">helped stick.<span style="position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 0.2em 0.2em;border-color:transparent transparent #C9A900 transparent"></span></span></span>
+        </h2>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px">
+          <p data-a="wk-p" style="margin:0;max-width:460px;font-size:clamp(15px,1.3vw,17px);line-height:1.75;color:#D8D4C6;text-wrap:pretty">A look at complete brand identities we've built — logo, business card, social, print and more, all working as one system.</p>
+          <div data-a="wk-hand" style="font-family:'Caveat',cursive;font-size:clamp(22px,2.4vw,30px);color:#FFD400">— keep scrolling, the case study slides sideways</div>
+        </div>
+      </div>
+    </div>
+
+    <div data-a="hwrap" style="position:relative;height:100vh;min-height:560px;overflow:hidden;background:#1A1712">
+      <div data-a="cs-intro" style="position:absolute;inset:0;display:flex;align-items:center;z-index:2">
+        <div style="width:100%;max-width:1180px;margin:0 auto;padding:clamp(80px,12vh,110px) clamp(20px,4vw,40px) clamp(110px,18vh,160px);display:flex;flex-direction:column;gap:clamp(14px,2.6vh,22px)">
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+            <span data-a="cs-rule" style="width:40px;height:2px;background:#FFD400;transform-origin:0 50%"></span>
+            <span data-a="cs-eye" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#D8D4C6">Selected work — Case study</span>
+            <span data-a="cs-chip" style="font-family:'JetBrains Mono',monospace;font-size:11.5px;background:#FFD400;color:#1A1712;padding:6px 12px;border-radius:4px">Restaurant branding</span>
+          </div>
+          <div data-a="cs-num" style="position:relative;align-self:flex-start;font-weight:700;font-size:clamp(120px,min(20vw,28vh),260px);line-height:0.8;letter-spacing:-0.02em">
+            <span style="display:block;color:transparent;-webkit-text-stroke:2px #FFD400">01</span>
+            <span data-a="cs-fill" style="position:absolute;inset:0;display:block;color:#FFD400;clip-path:inset(100% 0 0 0)">01</span>
+          </div>
+          <h3 style="margin:0;font-weight:700;font-size:clamp(30px,min(4.6vw,7.6vh),64px);line-height:1.05;letter-spacing:-0.02em">
+            <span style="display:block;overflow:hidden;padding-bottom:0.06em"><span data-a="cs-t" style="display:block">Balle Balle Punjabi Dhaba</span></span>
+            <span style="display:block;overflow:hidden;padding-bottom:0.06em"><span data-a="cs-t" style="display:block;color:#FFD400">× Chinese Toss</span></span>
+          </h3>
+          <p data-a="cs-p" style="margin:0;max-width:560px;font-size:clamp(15px,1.3vw,17px);line-height:1.7;color:#D8D4C6;text-wrap:pretty">A full-service identity built end to end for a Chennai dhaba and its Chinese counter — dual logo systems, print collateral, in-store standees and a complete menu suite, all speaking one confident voice.</p>
+        </div>
+      </div>
+      <div data-a="cf" style="position:absolute;inset:0;visibility:hidden;display:grid;grid-template-columns:{{ cfCols }};align-items:center;max-width:1280px;margin:0 auto;padding:clamp(80px,12vh,110px) clamp(20px,4vw,40px) clamp(60px,10vh,90px);gap:clamp(16px,3vw,40px)">
+        <div data-a="cf-txt" style="position:relative;z-index:2;display:flex;flex-direction:column;gap:clamp(10px,2vh,18px);min-width:0">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8A8370;display:flex;gap:10px;align-items:center"><span style="width:30px;height:2px;background:#FFD400"></span>Case 01 — Balle Balle × Chinese Toss</div>
+          <div style="font-weight:700;font-size:clamp(90px,min(13vw,22vh),200px);line-height:1;letter-spacing:-0.03em;color:#FFD400;display:flex;align-items:flex-end;gap:0.08em"><span style="display:block;overflow:hidden;height:1.15em;line-height:1.15em"><span data-a="cf-rn" style="display:flex;flex-direction:column;"><span style="display:block;height:1.15em;white-space:nowrap">01</span><span style="display:block;height:1.15em;white-space:nowrap">02</span><span style="display:block;height:1.15em;white-space:nowrap">03</span><span style="display:block;height:1.15em;white-space:nowrap">04</span><span style="display:block;height:1.15em;white-space:nowrap">05</span><span style="display:block;height:1.15em;white-space:nowrap">06</span><span style="display:block;height:1.15em;white-space:nowrap">07</span></span></span><span style="font-size:0.22em;color:#8A8370;padding-bottom:0.3em">/ 07</span></div>
+          <div style="font-weight:700;font-size:clamp(24px,min(2.8vw,4.6vh),40px);letter-spacing:-0.015em;color:#F2F0E8"><span style="display:block;overflow:hidden;height:1.15em;line-height:1.15em"><span data-a="cf-rt" style="display:flex;flex-direction:column;"><span style="display:block;height:1.15em;white-space:nowrap">Dual logo system</span><span style="display:block;height:1.15em;white-space:nowrap">Business card</span><span style="display:block;height:1.15em;white-space:nowrap">In-store standee</span><span style="display:block;height:1.15em;white-space:nowrap">Table top — Veg</span><span style="display:block;height:1.15em;white-space:nowrap">Table top — Non-Veg</span><span style="display:block;height:1.15em;white-space:nowrap">Chinese Toss — Veg</span><span style="display:block;height:1.15em;white-space:nowrap">Chinese Toss — Non-Veg</span></span></span></div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase"><span style="display:inline-block;background:#FFD400;color:#1A1712;padding:4px 10px;border-radius:4px"><span style="display:block;overflow:hidden;height:1.15em;line-height:1.15em"><span data-a="cf-rc" style="display:flex;flex-direction:column;"><span style="display:block;height:1.15em;white-space:nowrap">Identity</span><span style="display:block;height:1.15em;white-space:nowrap">Print</span><span style="display:block;height:1.15em;white-space:nowrap">In-store</span><span style="display:block;height:1.15em;white-space:nowrap">Menu</span><span style="display:block;height:1.15em;white-space:nowrap">Menu</span><span style="display:block;height:1.15em;white-space:nowrap">Menu</span><span style="display:block;height:1.15em;white-space:nowrap">Menu</span></span></span></span></div>
+          <div style="display:flex;gap:6px;margin-top:clamp(6px,2vh,16px);max-width:320px">
+            <span style="flex:1;height:3px;background:rgba(242,240,232,0.15);position:relative;overflow:hidden"><span data-a="cf-seg" style="position:absolute;inset:0;background:#FFD400;transform-origin:0 50%;transform:scaleX(0)"></span></span>
+            <span style="flex:1;height:3px;background:rgba(242,240,232,0.15);position:relative;overflow:hidden"><span data-a="cf-seg" style="position:absolute;inset:0;background:#FFD400;transform-origin:0 50%;transform:scaleX(0)"></span></span>
+            <span style="flex:1;height:3px;background:rgba(242,240,232,0.15);position:relative;overflow:hidden"><span data-a="cf-seg" style="position:absolute;inset:0;background:#FFD400;transform-origin:0 50%;transform:scaleX(0)"></span></span>
+            <span style="flex:1;height:3px;background:rgba(242,240,232,0.15);position:relative;overflow:hidden"><span data-a="cf-seg" style="position:absolute;inset:0;background:#FFD400;transform-origin:0 50%;transform:scaleX(0)"></span></span>
+            <span style="flex:1;height:3px;background:rgba(242,240,232,0.15);position:relative;overflow:hidden"><span data-a="cf-seg" style="position:absolute;inset:0;background:#FFD400;transform-origin:0 50%;transform:scaleX(0)"></span></span>
+            <span style="flex:1;height:3px;background:rgba(242,240,232,0.15);position:relative;overflow:hidden"><span data-a="cf-seg" style="position:absolute;inset:0;background:#FFD400;transform-origin:0 50%;transform:scaleX(0)"></span></span>
+            <span style="flex:1;height:3px;background:rgba(242,240,232,0.15);position:relative;overflow:hidden"><span data-a="cf-seg" style="position:absolute;inset:0;background:#FFD400;transform-origin:0 50%;transform:scaleX(0)"></span></span>
+          </div>
+        </div>
+        <div data-a="cf-stage" style="position:relative;height:min(68vh,620px);perspective:1600px">
+          <div aria-hidden="true" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-weight:700;font-size:clamp(240px,min(40vw,62vh),620px);line-height:1;letter-spacing:-0.05em;color:transparent;-webkit-text-stroke:1.5px rgba(242,240,232,0.07);pointer-events:none;overflow:hidden;height:1em"><span data-a="cf-gn" style="display:flex;flex-direction:column"><span style="height:1em;display:block">01</span><span style="height:1em;display:block">02</span><span style="height:1em;display:block">03</span><span style="height:1em;display:block">04</span><span style="height:1em;display:block">05</span><span style="height:1em;display:block">06</span><span style="height:1em;display:block">07</span></span></div>
+          <div aria-hidden="true" data-a="cf-glow" style="position:absolute;left:50%;top:55%;width:70%;height:60%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side, rgba(255,212,0,0.16), rgba(255,212,0,0));pointer-events:none"></div>
+          <div data-a="cf-rig" style="position:absolute;inset:0;transform-style:preserve-3d">
+          <figure data-a="cf-item" style="position:absolute;left:50%;top:50%;margin:0;height:{{ cfH }};transform-style:preserve-3d">
+            <img src="assets/pd-logos.jpg" alt="Dual logo system" style="height:100%;width:auto;max-width:none;display:block;border-radius:8px;box-shadow:0 40px 80px rgba(0,0,0,0.55);background:#F2F0E8;-webkit-box-reflect:below 10px linear-gradient(transparent 72%, rgba(255,255,255,0.18))">
+            <span style="position:absolute;inset:0;border-radius:8px;overflow:hidden;pointer-events:none"><span data-a="cf-shine" style="position:absolute;top:-20%;bottom:-20%;left:0;width:22%;background:rgba(255,255,255,0.35);transform:translateX(-200%) skewX(-18deg);mix-blend-mode:soft-light"></span></span>
+            <span data-a="cf-shade" style="position:absolute;inset:0;border-radius:8px;background:#1A1712;opacity:0;pointer-events:none"></span>
+          </figure>
+          <figure data-a="cf-item" style="position:absolute;left:50%;top:50%;margin:0;height:{{ cfH }};transform-style:preserve-3d">
+            <img src="assets/pd-card-back.jpg" alt="Business card" style="height:100%;width:auto;max-width:none;display:block;border-radius:8px;box-shadow:0 40px 80px rgba(0,0,0,0.55);background:#F2F0E8;-webkit-box-reflect:below 10px linear-gradient(transparent 72%, rgba(255,255,255,0.18))">
+            <span style="position:absolute;inset:0;border-radius:8px;overflow:hidden;pointer-events:none"><span data-a="cf-shine" style="position:absolute;top:-20%;bottom:-20%;left:0;width:22%;background:rgba(255,255,255,0.35);transform:translateX(-200%) skewX(-18deg);mix-blend-mode:soft-light"></span></span>
+            <span data-a="cf-shade" style="position:absolute;inset:0;border-radius:8px;background:#1A1712;opacity:0;pointer-events:none"></span>
+          </figure>
+          <figure data-a="cf-item" style="position:absolute;left:50%;top:50%;margin:0;height:{{ cfH }};transform-style:preserve-3d">
+            <img src="assets/pd-standee.jpg" alt="In-store standee" style="height:100%;width:auto;max-width:none;display:block;border-radius:8px;box-shadow:0 40px 80px rgba(0,0,0,0.55);background:#F2F0E8;-webkit-box-reflect:below 10px linear-gradient(transparent 72%, rgba(255,255,255,0.18))">
+            <span style="position:absolute;inset:0;border-radius:8px;overflow:hidden;pointer-events:none"><span data-a="cf-shine" style="position:absolute;top:-20%;bottom:-20%;left:0;width:22%;background:rgba(255,255,255,0.35);transform:translateX(-200%) skewX(-18deg);mix-blend-mode:soft-light"></span></span>
+            <span data-a="cf-shade" style="position:absolute;inset:0;border-radius:8px;background:#1A1712;opacity:0;pointer-events:none"></span>
+          </figure>
+          <figure data-a="cf-item" style="position:absolute;left:50%;top:50%;margin:0;height:{{ cfH }};transform-style:preserve-3d">
+            <img src="assets/pd-tabletop-veg.jpg" alt="Table top — Veg" style="height:100%;width:auto;max-width:none;display:block;border-radius:8px;box-shadow:0 40px 80px rgba(0,0,0,0.55);background:#F2F0E8;-webkit-box-reflect:below 10px linear-gradient(transparent 72%, rgba(255,255,255,0.18))">
+            <span style="position:absolute;inset:0;border-radius:8px;overflow:hidden;pointer-events:none"><span data-a="cf-shine" style="position:absolute;top:-20%;bottom:-20%;left:0;width:22%;background:rgba(255,255,255,0.35);transform:translateX(-200%) skewX(-18deg);mix-blend-mode:soft-light"></span></span>
+            <span data-a="cf-shade" style="position:absolute;inset:0;border-radius:8px;background:#1A1712;opacity:0;pointer-events:none"></span>
+          </figure>
+          <figure data-a="cf-item" style="position:absolute;left:50%;top:50%;margin:0;height:{{ cfH }};transform-style:preserve-3d">
+            <img src="assets/pd-tabletop-nveg.jpg" alt="Table top — Non-Veg" style="height:100%;width:auto;max-width:none;display:block;border-radius:8px;box-shadow:0 40px 80px rgba(0,0,0,0.55);background:#F2F0E8;-webkit-box-reflect:below 10px linear-gradient(transparent 72%, rgba(255,255,255,0.18))">
+            <span style="position:absolute;inset:0;border-radius:8px;overflow:hidden;pointer-events:none"><span data-a="cf-shine" style="position:absolute;top:-20%;bottom:-20%;left:0;width:22%;background:rgba(255,255,255,0.35);transform:translateX(-200%) skewX(-18deg);mix-blend-mode:soft-light"></span></span>
+            <span data-a="cf-shade" style="position:absolute;inset:0;border-radius:8px;background:#1A1712;opacity:0;pointer-events:none"></span>
+          </figure>
+          <figure data-a="cf-item" style="position:absolute;left:50%;top:50%;margin:0;height:{{ cfH }};transform-style:preserve-3d">
+            <img src="assets/pd-menu-veg.jpg" alt="Chinese Toss — Veg" style="height:100%;width:auto;max-width:none;display:block;border-radius:8px;box-shadow:0 40px 80px rgba(0,0,0,0.55);background:#F2F0E8;-webkit-box-reflect:below 10px linear-gradient(transparent 72%, rgba(255,255,255,0.18))">
+            <span style="position:absolute;inset:0;border-radius:8px;overflow:hidden;pointer-events:none"><span data-a="cf-shine" style="position:absolute;top:-20%;bottom:-20%;left:0;width:22%;background:rgba(255,255,255,0.35);transform:translateX(-200%) skewX(-18deg);mix-blend-mode:soft-light"></span></span>
+            <span data-a="cf-shade" style="position:absolute;inset:0;border-radius:8px;background:#1A1712;opacity:0;pointer-events:none"></span>
+          </figure>
+          <figure data-a="cf-item" style="position:absolute;left:50%;top:50%;margin:0;height:{{ cfH }};transform-style:preserve-3d">
+            <img src="assets/pd-menu-nveg.jpg" alt="Chinese Toss — Non-Veg" style="height:100%;width:auto;max-width:none;display:block;border-radius:8px;box-shadow:0 40px 80px rgba(0,0,0,0.55);background:#F2F0E8;-webkit-box-reflect:below 10px linear-gradient(transparent 72%, rgba(255,255,255,0.18))">
+            <span style="position:absolute;inset:0;border-radius:8px;overflow:hidden;pointer-events:none"><span data-a="cf-shine" style="position:absolute;top:-20%;bottom:-20%;left:0;width:22%;background:rgba(255,255,255,0.35);transform:translateX(-200%) skewX(-18deg);mix-blend-mode:soft-light"></span></span>
+            <span data-a="cf-shade" style="position:absolute;inset:0;border-radius:8px;background:#1A1712;opacity:0;pointer-events:none"></span>
+          </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-a="cl-stage" style="position:relative;max-width:1180px;margin:0 auto;padding:clamp(70px,12vh,130px) clamp(20px,4vw,40px) clamp(80px,12vh,130px)">
+      <div data-a="cl-names" aria-hidden="true" style="display:none;position:absolute;left:0;right:0;top:50%;height:1.1em;margin-top:-0.75em;overflow:hidden;font-weight:700;font-size:clamp(26px,min(3.4vw,5.6vh),50px);line-height:1.1;letter-spacing:-0.02em;text-align:center;color:#F2F0E8;pointer-events:none;white-space:nowrap;z-index:4"><div data-a="cl-roll" style="display:flex;flex-direction:column"><span style="display:block;height:1.1em">Balle Balle Punjabi Dhaba</span><span style="display:block;height:1.1em">Chinese Toss</span><span style="display:block;height:1.1em">Magizhchi Events</span><span style="display:block;height:1.1em">Prathap Palace</span><span style="display:block;height:1.1em">Shanthi Ma&#39;s Pharmacy</span><span style="display:block;height:1.1em">Urban Foodtopia</span><span style="display:block;height:1.1em">VEP</span></div></div>
+      <div data-a="cl-head" style="position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(40px,6vh,60px)">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div data-a="cl-eye" style="display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#D8D4C6"><span style="width:40px;height:2px;background:#FFD400"></span><span>Clients</span><span style="color:#FFD400;display:inline-block;height:1.3em;line-height:1.3em;overflow:hidden;vertical-align:top"><span data-a="cl-cnt" style="display:flex;flex-direction:column"><span style="height:1.3em">01 / 07</span><span style="height:1.3em">02 / 07</span><span style="height:1.3em">03 / 07</span><span style="height:1.3em">04 / 07</span><span style="height:1.3em">05 / 07</span><span style="height:1.3em">06 / 07</span><span style="height:1.3em">07 / 07</span></span></span></div>
+          <h3 style="margin:0;font-weight:700;font-size:clamp(30px,4.4vw,54px);line-height:1.1">
+            <span style="display:block;overflow:hidden;padding-bottom:0.06em"><span data-a="cl-t" style="display:block">Seven brands,</span></span>
+            <span style="display:block;overflow:hidden;padding-bottom:0.06em"><span data-a="cl-t" style="display:block">one standard.</span></span>
+          </h3>
+        </div>
+        <div data-a="cl-hand" style="font-family:'Caveat',cursive;font-size:26px;color:#FFD400">pinned to the board, one by one —</div>
+      </div>
+      <div data-a="cl-cf" style="display:none;position:relative;height:min(70vh,620px);perspective:1500px">
+        <div data-a="cl-glow" aria-hidden="true" style="position:absolute;left:50%;top:50%;width:70%;height:60%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side, rgba(255,212,0,0.14), rgba(255,212,0,0));pointer-events:none"></div>
+        <div data-a="cl-rig" style="position:absolute;inset:0;transform-style:preserve-3d">
+          <div data-a="cl-ring" aria-hidden="true" style="position:absolute;left:50%;top:46%;width:calc(min(50vh,420px) + 56px);height:calc(min(50vh,420px) + 56px);border:1.5px solid rgba(255,212,0,0.4);border-radius:50%;z-index:1"><span style="position:absolute;left:50%;top:-7px;width:13px;height:13px;margin-left:-6.5px;background:#FFD400;border-radius:50%;box-shadow:0 0 18px rgba(255,212,0,0.8)"></span></div>
+          <div data-a="cl-it" style="position:absolute;left:50%;top:46%;width:min(50vh,420px);height:min(50vh,420px);border-radius:50%;background:#FFFFFF;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center"><img data-a="cl-img" src="assets/clients/balle-balle.png" alt="Balle Balle Punjabi Dhaba logo" style="width:70%;height:70%;object-fit:contain;display:block"></div>
+          <div data-a="cl-it" style="position:absolute;left:50%;top:46%;width:min(50vh,420px);height:min(50vh,420px);border-radius:50%;background:#FFFFFF;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center"><img data-a="cl-img" src="assets/clients/chinese-toss.png" alt="Chinese Toss logo" style="width:70%;height:70%;object-fit:contain;display:block"></div>
+          <div data-a="cl-it" style="position:absolute;left:50%;top:46%;width:min(50vh,420px);height:min(50vh,420px);border-radius:50%;background:#FFFFFF;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center"><img data-a="cl-img" src="assets/clients/magizhchi.png" alt="Magizhchi Events logo" style="width:70%;height:70%;object-fit:contain;display:block"></div>
+          <div data-a="cl-it" style="position:absolute;left:50%;top:46%;width:min(50vh,420px);height:min(50vh,420px);border-radius:50%;background:#FFFFFF;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center"><img data-a="cl-img" src="assets/clients/prathap-palace.png" alt="Prathap Palace logo" style="width:70%;height:70%;object-fit:contain;display:block"></div>
+          <div data-a="cl-it" style="position:absolute;left:50%;top:46%;width:min(50vh,420px);height:min(50vh,420px);border-radius:50%;background:#FFFFFF;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center"><img data-a="cl-img" src="assets/clients/shanthi-mas.png" alt="Shanthi Ma&#39;s Pharmacy logo" style="width:70%;height:70%;object-fit:contain;display:block"></div>
+          <div data-a="cl-it" style="position:absolute;left:50%;top:46%;width:min(50vh,420px);height:min(50vh,420px);border-radius:50%;background:#FFFFFF;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center"><img data-a="cl-img" src="assets/clients/urban-foodtopia.png" alt="Urban Foodtopia logo" style="width:70%;height:70%;object-fit:contain;display:block"></div>
+          <div data-a="cl-it" style="position:absolute;left:50%;top:46%;width:min(50vh,420px);height:min(50vh,420px);border-radius:50%;background:#FFFFFF;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center"><img data-a="cl-img" src="assets/clients/vep.png" alt="VEP logo" style="width:70%;height:70%;object-fit:contain;display:block"></div>
+        </div>
+        <div style="position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center"><div style="display:flex;gap:6px;width:min(320px,60%)">
+          <span style="flex:1;height:3px;background:rgba(242,240,232,0.15);position:relative;overflow:hidden"><span data-a="cl-seg" style="position:absolute;inset:0;background:#FFD400;transform-origin:0 50%;transform:scaleX(0)"></span></span>
+          <span style="flex:1;height:3px;background:rgba(242,240,232,0.15);position:relative;overflow:hidden"><span data-a="cl-seg" style="position:absolute;inset:0;background:#FFD400;transform-origin:0 50%;transform:scaleX(0)"></span></span>
+          <span style="flex:1;height:3px;background:rgba(242,240,232,0.15);position:relative;overflow:hidden"><span data-a="cl-seg" style="position:absolute;inset:0;background:#FFD400;transform-origin:0 50%;transform:scaleX(0)"></span></span>
+          <span style="flex:1;height:3px;background:rgba(242,240,232,0.15);position:relative;overflow:hidden"><span data-a="cl-seg" style="position:absolute;inset:0;background:#FFD400;transform-origin:0 50%;transform:scaleX(0)"></span></span>
+          <span style="flex:1;height:3px;background:rgba(242,240,232,0.15);position:relative;overflow:hidden"><span data-a="cl-seg" style="position:absolute;inset:0;background:#FFD400;transform-origin:0 50%;transform:scaleX(0)"></span></span>
+          <span style="flex:1;height:3px;background:rgba(242,240,232,0.15);position:relative;overflow:hidden"><span data-a="cl-seg" style="position:absolute;inset:0;background:#FFD400;transform-origin:0 50%;transform:scaleX(0)"></span></span>
+          <span style="flex:1;height:3px;background:rgba(242,240,232,0.15);position:relative;overflow:hidden"><span data-a="cl-seg" style="position:absolute;inset:0;background:#FFD400;transform-origin:0 50%;transform:scaleX(0)"></span></span>
+        </div></div>
+      </div>
+      <div data-a="cl-grid" style="position:relative;z-index:3;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:clamp(18px,2.4vw,30px)">
+        
+          <div data-a="client" style="perspective:900px">
+            <div data-tilt="1" style="background:#FFFFFF;color:#1A1712;border-radius:2px;padding:18px;box-shadow:0 10px 24px rgba(0,0,0,0.3);transform:rotate(-1.4deg);cursor:default">
+              <div style="aspect-ratio:4/3;background:#F2F0E8;border-radius:2px;display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden">
+                <img src="assets/clients/balle-balle.png" alt="Balle Balle Punjabi Dhaba logo" style="max-width:100%;max-height:100%;object-fit:contain;display:block">
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px">
+                <span style="font-weight:700;font-size:15px">Balle Balle Punjabi Dhaba</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#8A8370">01</span>
+              </div>
+            </div>
+          </div>
+        
+          <div data-a="client" style="perspective:900px">
+            <div data-tilt="1" style="background:#FFFFFF;color:#1A1712;border-radius:2px;padding:18px;box-shadow:0 10px 24px rgba(0,0,0,0.3);transform:rotate(1.1deg);cursor:default">
+              <div style="aspect-ratio:4/3;background:#F2F0E8;border-radius:2px;display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden">
+                <img src="assets/clients/chinese-toss.png" alt="Chinese Toss logo" style="max-width:100%;max-height:100%;object-fit:contain;display:block">
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px">
+                <span style="font-weight:700;font-size:15px">Chinese Toss</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#8A8370">02</span>
+              </div>
+            </div>
+          </div>
+        
+          <div data-a="client" style="perspective:900px">
+            <div data-tilt="1" style="background:#FFFFFF;color:#1A1712;border-radius:2px;padding:18px;box-shadow:0 10px 24px rgba(0,0,0,0.3);transform:rotate(-0.8deg);cursor:default">
+              <div style="aspect-ratio:4/3;background:#FFFFFF;border-radius:2px;display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden">
+                <img src="assets/clients/magizhchi.png" alt="Magizhchi Events logo" style="max-width:100%;max-height:100%;object-fit:contain;display:block">
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px">
+                <span style="font-weight:700;font-size:15px">Magizhchi Events</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#8A8370">03</span>
+              </div>
+            </div>
+          </div>
+        
+          <div data-a="client" style="perspective:900px">
+            <div data-tilt="1" style="background:#FFFFFF;color:#1A1712;border-radius:2px;padding:18px;box-shadow:0 10px 24px rgba(0,0,0,0.3);transform:rotate(1.5deg);cursor:default">
+              <div style="aspect-ratio:4/3;background:#1A1712;border-radius:2px;display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden">
+                <img src="assets/clients/prathap-palace.png" alt="Prathap Palace logo" style="max-width:100%;max-height:100%;object-fit:contain;display:block">
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px">
+                <span style="font-weight:700;font-size:15px">Prathap Palace</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#8A8370">04</span>
+              </div>
+            </div>
+          </div>
+        
+          <div data-a="client" style="perspective:900px">
+            <div data-tilt="1" style="background:#FFFFFF;color:#1A1712;border-radius:2px;padding:18px;box-shadow:0 10px 24px rgba(0,0,0,0.3);transform:rotate(-1.2deg);cursor:default">
+              <div style="aspect-ratio:4/3;background:#FFFFFF;border-radius:2px;display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden">
+                <img src="assets/clients/shanthi-mas.png" alt="Shanthi Ma's Pharmacy logo" style="max-width:100%;max-height:100%;object-fit:contain;display:block">
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px">
+                <span style="font-weight:700;font-size:15px">Shanthi Ma's Pharmacy</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#8A8370">05</span>
+              </div>
+            </div>
+          </div>
+        
+          <div data-a="client" style="perspective:900px">
+            <div data-tilt="1" style="background:#FFFFFF;color:#1A1712;border-radius:2px;padding:18px;box-shadow:0 10px 24px rgba(0,0,0,0.3);transform:rotate(0.9deg);cursor:default">
+              <div style="aspect-ratio:4/3;background:#F2F0E8;border-radius:2px;display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden">
+                <img src="assets/clients/urban-foodtopia.png" alt="Urban Foodtopia logo" style="max-width:100%;max-height:100%;object-fit:contain;display:block">
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px">
+                <span style="font-weight:700;font-size:15px">Urban Foodtopia</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#8A8370">06</span>
+              </div>
+            </div>
+          </div>
+        
+          <div data-a="client" style="perspective:900px">
+            <div data-tilt="1" style="background:#FFFFFF;color:#1A1712;border-radius:2px;padding:18px;box-shadow:0 10px 24px rgba(0,0,0,0.3);transform:rotate(-1deg);cursor:default">
+              <div style="aspect-ratio:4/3;background:#FFFFFF;border-radius:2px;display:flex;align-items:center;justify-content:center;padding:14px;overflow:hidden">
+                <img src="assets/clients/vep.png" alt="VEP logo" style="max-width:100%;max-height:100%;object-fit:contain;display:block">
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px">
+                <span style="font-weight:700;font-size:15px">VEP</span>
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#8A8370">07</span>
+              </div>
+            </div>
+          </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section data-bgfrom="#1A1712" data-bgto="#F2F0E8" data-screen-label="06 Why us" style="position:relative;background:#F2F0E8;color:#1A1712">
+    <div data-a="why" style="position:relative;min-height:100vh;overflow:hidden;background:#F2F0E8">
+      <div data-a="why-ghost" aria-hidden="true" style="position:absolute;left:0;top:56%;transform:translateY(-50%);white-space:nowrap;font-weight:700;font-size:clamp(160px,24vw,360px);line-height:1;letter-spacing:-0.05em;color:transparent;-webkit-text-stroke:2px rgba(138,131,112,0.16);pointer-events:none">more than awareness — more than awareness —</div>
+      <div data-a="why-bar" style="position:relative;z-index:3;max-width:1180px;margin:0 auto;padding:clamp(90px,13vh,110px) clamp(20px,4vw,40px) 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px">
+        <div style="display:flex;flex-direction:column;gap:12px;max-width:640px">
+          <div style="display:flex;align-items:center;gap:12px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:inherit;opacity:0.7"><span data-a="why-rule" style="width:36px;height:2px;background:#1A1712;transform-origin:0 50%"></span><span>Why choose us</span></div>
+          <h2 style="margin:0;font-weight:700;font-size:clamp(26px,3.2vw,42px);line-height:1.12;letter-spacing:-0.015em">
+            <span style="display:block;overflow:hidden;padding-bottom:0.06em"><span data-a="why-hl" style="display:block">Marketing that does more</span></span>
+            <span style="display:block;overflow:hidden;padding-bottom:0.06em"><span data-a="why-hl" style="display:block">than create awareness.</span></span>
+          </h2>
+        </div>
+        <div data-a="why-prog" style="display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;color:inherit">
+          <div style="display:flex;gap:6px;align-items:center"><div style="height:1.2em;line-height:1.2;overflow:hidden;color:inherit"><div data-a="why-cnt"><span style="display:block">01</span><span style="display:block">02</span><span style="display:block">03</span><span style="display:block">04</span></div></div><span>/ 04</span></div>
+          <div style="display:flex;gap:6px;width:160px"><span style="flex:1;height:3px;background:rgba(138,131,112,0.3);position:relative;overflow:hidden"><span data-a="why-seg" style="position:absolute;inset:0;background:#1A1712;transform-origin:0 50%;transform:scaleX(0)"></span></span><span style="flex:1;height:3px;background:rgba(138,131,112,0.3);position:relative;overflow:hidden"><span data-a="why-seg" style="position:absolute;inset:0;background:#1A1712;transform-origin:0 50%;transform:scaleX(0)"></span></span><span style="flex:1;height:3px;background:rgba(138,131,112,0.3);position:relative;overflow:hidden"><span data-a="why-seg" style="position:absolute;inset:0;background:#1A1712;transform-origin:0 50%;transform:scaleX(0)"></span></span><span style="flex:1;height:3px;background:rgba(138,131,112,0.3);position:relative;overflow:hidden"><span data-a="why-seg" style="position:absolute;inset:0;background:#1A1712;transform-origin:0 50%;transform:scaleX(0)"></span></span></div>
+        </div>
+      </div>
+      <div data-a="why-acts" style="position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:clamp(40px,6vh,60px) clamp(20px,4vw,40px) clamp(60px,10vh,90px);display:flex;flex-direction:column;gap:70px">
+        <sc-for list="{{ why }}" as="w" hint-placeholder-count="4">
+          <div data-a="why-act" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(30px,5vw,80px);align-items:center;align-content:center">
+            <div style="display:flex;justify-content:center;perspective:1000px">
+              <div data-a="why-note" data-r="{{ w.r }}" style="position:relative;width:clamp(200px,24vw,320px);aspect-ratio:1 / 1;background:{{ w.bg }};box-shadow:0 24px 50px rgba(26,23,18,0.18);transform:rotate({{ w.r }}deg);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,2vw,26px);box-sizing:border-box">
+                <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#4A4640">Reason</div>
+                <div style="font-weight:700;font-size:clamp(90px,11vw,150px);line-height:0.85;letter-spacing:-0.05em;color:#1A1712">{{ w.n }}</div>
+                <span style="position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 22px 22px;border-color:transparent transparent {{ w.fold }} transparent"></span>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:20px">
+              <h3 style="margin:0;font-weight:700;font-size:clamp(34px,4.6vw,64px);line-height:1.05;letter-spacing:-0.025em;display:flex;flex-wrap:wrap;column-gap:0.25em">
+                <sc-for list="{{ w.words }}" as="wd" hint-placeholder-count="3"><span style="display:inline-block;overflow:hidden;padding-bottom:0.08em"><span data-a="why-wd" style="display:inline-block">{{ wd.x }}</span></span></sc-for>
+              </h3>
+              <p data-a="why-sub" style="margin:0;max-width:460px;font-size:clamp(16px,1.4vw,19px);line-height:1.7;color:#4A4640;text-wrap:pretty">{{ w.s }}</p>
+              <div data-a="why-ul" style="width:80px;height:4px;background:#FFD400;transform-origin:0 50%"></div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div data-a="why-blinds" aria-hidden="true" style="display:none;position:absolute;inset:0;z-index:6;pointer-events:none"><span data-a="why-bl" style="flex:1;height:100%;background:#1A1712;transform:scaleY(0)"></span><span data-a="why-bl" style="flex:1;height:100%;background:#1A1712;transform:scaleY(0)"></span><span data-a="why-bl" style="flex:1;height:100%;background:#1A1712;transform:scaleY(0)"></span><span data-a="why-bl" style="flex:1;height:100%;background:#1A1712;transform:scaleY(0)"></span><span data-a="why-bl" style="flex:1;height:100%;background:#1A1712;transform:scaleY(0)"></span><span data-a="why-bl" style="flex:1;height:100%;background:#1A1712;transform:scaleY(0)"></span></div>
+    </div>
+    <div style="max-width:1180px;margin:0 auto;padding:clamp(40px,8vh,90px) clamp(20px,4vw,40px) clamp(90px,14vh,140px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(40px,6vw,80px);align-items:center">
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <h3 style="margin:0;font-weight:700;font-size:clamp(26px,3.4vw,40px);line-height:1.15">
+          <span style="display:block;overflow:hidden;padding-bottom:0.06em"><span data-a="rise" style="display:block">Marketing that creates growth,</span></span>
+          <span style="display:block;overflow:hidden;padding-bottom:0.06em"><span data-a="rise" style="display:block">not just noise.</span></span>
+        </h3>
+        <p data-reveal="1" style="margin:0;font-size:16px;line-height:1.8;color:#4A4640;text-wrap:pretty">Our AI-powered approach lets us understand market trends, analyse customer behaviour, and optimise campaign performance without compromising creativity. Every campaign is planned so your brand communicates consistently across every platform.</p>
+        <p data-reveal="1" style="margin:0;font-size:16px;line-height:1.8;color:#4A4640;text-wrap:pretty">We offer complete integrated marketing solutions under one roof — reducing the need to juggle multiple agencies. Our team is built on creativity, innovation, speed, transparency, and measurable performance.</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:18px;margin-top:10px">
+          <div data-reveal="1" style="border-top:3px solid #FFD400;padding-top:12px"><div style="font-weight:700;font-size:15px">ONE TEAM</div><div style="font-size:13.5px;color:#6B6455;margin-top:5px;line-height:1.45">One plan, complete brand solutions</div></div>
+          <div data-reveal="1" style="border-top:3px solid #FFD400;padding-top:12px"><div style="font-weight:700;font-size:15px">DATA-DRIVEN</div><div style="font-size:13.5px;color:#6B6455;margin-top:5px;line-height:1.45">Strategy backed by real insight</div></div>
+          <div data-reveal="1" style="border-top:3px solid #FFD400;padding-top:12px"><div style="font-weight:700;font-size:15px">LONG-TERM</div><div style="font-size:13.5px;color:#6B6455;margin-top:5px;line-height:1.45">A strategic partner, not a vendor</div></div>
+        </div>
+      </div>
+      <div data-reveal="1" style="perspective:1000px">
+        <div data-tilt="1" style="background:#FFFFFF;border-radius:12px;padding:clamp(26px,3vw,40px);box-shadow:0 10px 24px rgba(0,0,0,0.06);transform:rotate(-1.5deg)">
+          <div style="font-family:'Caveat',cursive;font-size:26px;color:#C9A900;margin-bottom:10px">pinned up in the studio —</div>
+          <p style="margin:0;font-size:clamp(18px,1.8vw,22px);line-height:1.6;color:#1A1712;font-weight:500;text-wrap:pretty">"Every successful brand starts with an idea. We built Sticky Idea to combine human creativity with artificial intelligence — so marketing is smarter, faster, and genuinely effective."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section id="story" data-bgfrom="#F2F0E8" data-bgto="#1A1712" data-screen-label="07 Story" style="position:relative;background:#1A1712;color:#F2F0E8;padding:clamp(90px,14vh,150px) 0 0;overflow:hidden">
+    <div style="max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px)">
+      <div style="display:flex;flex-direction:column;gap:18px;margin-bottom:clamp(50px,8vh,80px)">
+        <div data-reveal="1" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8A8370">Our story</div>
+        <h2 style="margin:0;font-weight:700;font-size:clamp(34px,5vw,62px);line-height:1.1;letter-spacing:-0.015em">
+          <span style="display:block;overflow:hidden;padding-bottom:0.06em"><span data-a="rise" style="display:block">From one idea</span></span>
+          <span style="display:block;overflow:hidden;padding-bottom:0.06em"><span data-a="rise" style="display:block;color:#FFD400">to an integrated team.</span></span>
+        </h2>
+      </div>
+      <div data-a="tl" style="position:relative;padding-left:clamp(44px,8vw,110px)">
+        <div style="position:absolute;left:clamp(14px,3vw,40px);top:6px;bottom:6px;width:2px;background:rgba(242,240,232,0.12)">
+          <div data-a="tl-fill" style="position:absolute;inset:0;background:#FFD400;transform-origin:50% 0;transform:scaleY(0)"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:clamp(60px,10vh,110px)">
+          <sc-for list="{{ story }}" as="s" hint-placeholder-count="4">
+            <div data-a="tl-item" style="position:relative;perspective:1000px">
+              <div data-a="tl-dot" style="position:absolute;left:calc(-1 * clamp(44px,8vw,110px) + clamp(14px,3vw,40px) - 8px);top:10px;width:18px;height:18px;border-radius:2px;background:#4A4640;transform:rotate(20deg)"></div>
+              <div data-a="tl-card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 40px;max-width:980px">
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <span style="font-weight:700;font-size:clamp(48px,6vw,80px);line-height:0.9;letter-spacing:-0.04em;color:#FFD400">{{ s.n }}</span>
+                  <span style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#D8D4C6">{{ s.t }}</span>
+                </div>
+                <p style="margin:0;font-size:clamp(17px,1.7vw,21px);line-height:1.7;color:#F2F0E8;grid-column:span 2;text-wrap:pretty">{{ s.s }}</p>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="margin-top:clamp(110px,16vh,170px);display:flex;flex-direction:column;gap:18px">
+        <div data-reveal="1" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8A8370">Vision &amp; mission</div>
+        <h2 style="margin:0;font-weight:700;font-size:clamp(30px,4.4vw,54px);line-height:1.1">
+          <span style="display:block;overflow:hidden;padding-bottom:0.06em"><span data-a="rise" style="display:block">The long game, <span style="background:#FFD400;color:#1A1712;padding:0 0.14em">played well.</span></span></span>
+        </h2>
+      </div>
+      <div style="margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px;perspective:1400px">
+        <div data-a="vm" data-r="-1" style="background:#FFFFFF;color:#1A1712;border-radius:12px;padding:clamp(26px,3.4vw,40px);box-shadow:0 18px 40px rgba(0,0,0,0.3);transform:rotate(-1deg)">
+          <div style="font-family:'Caveat',cursive;font-size:26px;color:#C9A900;margin-bottom:12px">our vision</div>
+          <p style="margin:0;font-size:17px;line-height:1.75;color:#3d3a34;text-wrap:pretty">To become one of the world's leading AI-powered integrated marketing agencies, empowering businesses to build iconic brands through creativity, innovation, and intelligent technology.</p>
+        </div>
+        <div data-a="vm" data-r="1" style="background:#FFD400;color:#1A1712;border-radius:12px;padding:clamp(26px,3.4vw,40px);box-shadow:0 18px 40px rgba(0,0,0,0.3);transform:rotate(1deg)">
+          <div style="font-family:'Caveat',cursive;font-size:26px;color:#1A1712;margin-bottom:12px">our mission</div>
+          <p style="margin:0;font-size:17px;line-height:1.75;color:#1A1712;text-wrap:pretty">To combine human creativity with artificial intelligence to deliver integrated marketing solutions that strengthen brands, create meaningful customer connections, and drive measurable business growth — for businesses of every size.</p>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:clamp(90px,14vh,150px);padding:clamp(30px,5vh,50px) 0;border-top:1px solid rgba(242,240,232,0.1);border-bottom:1px solid rgba(242,240,232,0.1);overflow:hidden">
+      <div data-a="marquee" style="white-space:nowrap;font-weight:700;font-size:clamp(56px,10vw,150px);line-height:1;letter-spacing:-0.03em;display:flex;gap:0.5em;width:max-content">
+        <span>AI-Powered.</span><span style="color:#FFD400">Creativity-Led.</span><span>Results-Driven.</span><span style="color:#FFD400">AI-Powered.</span>
+      </div>
+    </div>
+    <div style="height:clamp(80px,12vh,130px)"></div>
+  </section>
+
+  <!-- CLOSING -->
+  <section data-a="closing" data-screen-label="08 Closing" style="position:relative;height:100vh;min-height:600px;overflow:hidden;background:#FFD400;color:#1A1712;display:flex;align-items:center">
+    <div data-a="close-note" style="position:absolute;left:6%;top:16%;width:clamp(60px,8vw,100px);height:clamp(60px,8vw,100px);background:#1A1712;transform:rotate(-7deg);box-shadow:0 12px 26px rgba(0,0,0,0.2)"></div>
+    <div data-a="close-note" style="position:absolute;right:7%;bottom:14%;width:clamp(80px,10vw,130px);height:clamp(80px,10vw,130px);background:#FFFFFF;transform:rotate(6deg);box-shadow:0 12px 26px rgba(0,0,0,0.14)"></div>
+    <div data-a="close-note" style="position:absolute;right:14%;top:22%;width:clamp(40px,4vw,60px);height:clamp(40px,4vw,60px);background:#1A1712;transform:rotate(-8deg);box-shadow:0 12px 26px rgba(0,0,0,0.2)"></div>
+    <div style="position:relative;width:100%;max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);display:flex;flex-direction:column;gap:clamp(16px,3vh,28px)">
+      <div data-a="close-l" style="font-family:'Caveat',cursive;font-size:clamp(26px,3vw,36px)">— we have more designs to showcase.</div>
+      <div data-a="close-l" style="font-weight:700;font-size:clamp(30px,4.4vw,58px);line-height:1.15;max-width:900px;letter-spacing:-0.015em">But every great brand starts with a story.</div>
+      <div data-a="close-big" style="align-self:flex-start;background:#1A1712;color:#FFD400;font-weight:700;font-size:clamp(44px,8.4vw,128px);line-height:1;letter-spacing:-0.03em;padding:0.12em 0.22em 0.16em;box-shadow:0 24px 50px rgba(0,0,0,0.25);transform-origin:20% 50%">Let's create yours.</div>
+      <div data-a="close-end" style="display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:10px">
+        <p style="margin:0;max-width:420px;font-size:16px;line-height:1.7;color:#1A1712">Get in touch and we'll walk you through a fuller look at our recent work.</p>
+        <x-import component-from-global-scope="StickyIdeaDesignSystem_6d5598.Button" variant="dark" href="#contact" hint-size="160px,50px">Start a project</x-import>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" data-bgfrom="#FFD400" data-bgto="#1A1712" data-screen-label="09 Contact" style="position:relative;background:#1A1712;color:#F2F0E8;padding:clamp(100px,16vh,170px) 0 0;overflow:hidden">
+    <sc-if value="{{ glow }}" hint-placeholder-val="{{ true }}">
+      <div data-speed="-0.3" style="position:absolute;left:50%;top:0;width:90vmax;height:90vmax;margin-left:-45vmax;border-radius:50%;background:radial-gradient(circle, rgba(255,212,0,0.11) 0%, rgba(255,212,0,0) 55%);pointer-events:none"></div>
+    </sc-if>
+    <div style="position:relative;max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px)">
+      <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px">
+        <div data-reveal="1" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8A8370">Let's build your brand</div>
+        <h2 style="margin:0;font-weight:700;font-size:clamp(40px,7.4vw,108px);line-height:1;letter-spacing:-0.03em">
+          <span style="display:block;overflow:hidden;padding-bottom:0.08em"><span data-a="rise" style="display:block">Let's build a brand</span></span>
+          <span style="display:block;overflow:hidden;padding-bottom:0.08em"><span data-a="rise" style="display:block;color:#FFD400">that sticks.</span></span>
+        </h2>
+        <p data-reveal="1" style="margin:0;max-width:480px;font-size:16px;line-height:1.7;color:#D8D4C6">Whether you're a startup, a growing company, or an established enterprise — we're ready to be your strategic marketing partner.</p>
+        <div data-a="cta-wrap" style="padding:30px">
+          <a data-magnet="1" href="#form" style="display:flex;align-items:center;justify-content:center;width:clamp(150px,16vw,190px);height:clamp(150px,16vw,190px);border-radius:50%;background:#FFD400;color:#1A1712;font-weight:700;font-size:17px;text-align:center;line-height:1.2;box-shadow:0 20px 50px rgba(255,212,0,0.18)" style-hover="color:#1A1712"><span data-magnet-inner="1">Start a<br>project</span></a>
+        </div>
+      </div>
+
+      <div id="form" style="margin-top:clamp(60px,10vh,100px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(30px,4vw,50px);align-items:start">
+        <div data-reveal="1" style="background:#FFFFFF;color:#1A1712;border-radius:12px;padding:clamp(24px,3vw,36px);box-shadow:0 6px 16px rgba(0,0,0,0.06)">
+          <div style="font-weight:700;font-size:clamp(24px,2.6vw,32px);margin-bottom:6px">Tell us about your idea.</div>
+          <p style="margin:0 0 24px;font-size:15px;line-height:1.7;color:#4A4640">Share a few details and our team will get back to you to plan your brand's next chapter.</p>
+          <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+            <form onSubmit="{{ onSubmit }}" style="display:flex;flex-direction:column;gap:16px">
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:500">Your name<input type="text" placeholder="Full name" style="font:inherit;font-size:15px;font-weight:400;padding:13px 14px;border:1px solid rgba(26,23,18,0.15);border-radius:6px;background:#FFFFFF;color:#1A1712" style-focus="outline:2px solid #FFD400;border-color:#1A1712"></label>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:500">Company<input type="text" placeholder="Business or brand name" style="font:inherit;font-size:15px;font-weight:400;padding:13px 14px;border:1px solid rgba(26,23,18,0.15);border-radius:6px;background:#FFFFFF;color:#1A1712" style-focus="outline:2px solid #FFD400;border-color:#1A1712"></label>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:500">Email<input type="email" required="required" placeholder="name@company.com" style="font:inherit;font-size:15px;font-weight:400;padding:13px 14px;border:1px solid rgba(26,23,18,0.15);border-radius:6px;background:#FFFFFF;color:#1A1712" style-focus="outline:2px solid #FFD400;border-color:#1A1712"></label>
+              <label style="display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:500">What are you looking to build?<textarea rows="4" placeholder="Tell us a little about your brand and goals" style="font:inherit;font-size:15px;font-weight:400;padding:13px 14px;border:1px solid rgba(26,23,18,0.15);border-radius:6px;background:#FFFFFF;color:#1A1712;resize:vertical" style-focus="outline:2px solid #FFD400;border-color:#1A1712"></textarea></label>
+              <button type="submit" style="align-self:flex-start;background:#1A1712;color:#FFD400;border:none;border-radius:4px;padding:15px 30px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;min-height:48px" style-hover="opacity:0.85">Send message</button>
+            </form>
+          </sc-if>
+          <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+            <div style="background:#FFD400;padding:26px 24px;transform:rotate(-1.5deg);box-shadow:0 8px 16px rgba(0,0,0,0.14)">
+              <div style="font-weight:700;font-size:22px">Pinned to the board.</div>
+              <div style="font-family:'Caveat',cursive;font-size:22px;margin-top:6px">— we'll be in touch soon.</div>
+            </div>
+          </sc-if>
+        </div>
+
+        <div style="display:flex;flex-direction:column">
+          <sc-for list="{{ info }}" as="r" hint-placeholder-count="5">
+            <div data-reveal="1" style="display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid rgba(242,240,232,0.12)">
+              <div style="width:38px;height:38px;flex-shrink:0;border-radius:8px;background:#FFD400;color:#1A1712;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px">{{ r.k }}</div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <span style="font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:0.08em;text-transform:uppercase;color:#8A8370">{{ r.l }}</span>
+                <span style="font-weight:700;font-size:17px;color:#F2F0E8">{{ r.v }}</span>
+                <span style="font-size:13px;color:#8A8370">{{ r.note }}</span>
+              </div>
+            </div>
+          </sc-for>
+          <div data-reveal="1" style="margin-top:30px;border:1px solid rgba(242,240,232,0.12);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:12px;align-items:flex-start">
+            <div style="font-weight:700;font-size:20px;color:#FFD400">Not sure where to start?</div>
+            <p style="margin:0;font-size:15px;line-height:1.7;color:#D8D4C6">Tell us about your brand — we'll map out which services will move the needle first.</p>
+            <a href="#form" style="font-weight:700;font-size:15px;color:#F2F0E8;border-bottom:2px solid #FFD400;padding-bottom:3px" style-hover="color:#FFD400">Book a consultation</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer style="position:relative;margin-top:clamp(110px,16vh,170px);border-top:1px solid rgba(242,240,232,0.1)">
+      <div style="max-width:1180px;margin:0 auto;padding:clamp(50px,8vh,80px) clamp(20px,4vw,40px) 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px">
+        <div style="display:flex;flex-direction:column;gap:12px;max-width:480px">
+          <div data-reveal="1" style="font-weight:700;font-size:clamp(26px,3vw,36px);color:#FFD400">Ready to write your story?</div>
+          <p data-reveal="1" style="margin:0;font-size:15px;line-height:1.7;color:#D8D4C6">Let's talk about where your brand is today, and where an integrated, AI-powered strategy can take it.</p>
+        </div>
+        <div data-reveal="1">
+          <x-import component-from-global-scope="StickyIdeaDesignSystem_6d5598.Button" variant="accent" href="#form" hint-size="140px,50px">Get in touch</x-import>
+        </div>
+      </div>
+      <div data-a="footword" style="overflow:hidden;padding:clamp(30px,6vh,60px) clamp(12px,2vw,24px) 0;text-align:center">
+        <div style="font-weight:700;font-size:clamp(64px,17.5vw,280px);line-height:0.86;letter-spacing:-0.05em;white-space:nowrap;display:flex;justify-content:center">
+          <span data-a="foot-l" style="display:inline-block">S</span><span data-a="foot-l" style="display:inline-block">t</span><span data-a="foot-l" style="display:inline-block">i</span><span data-a="foot-l" style="display:inline-block">c</span><span data-a="foot-l" style="display:inline-block">k</span><span data-a="foot-l" style="display:inline-block">y</span><span data-a="foot-l" style="display:inline-block;width:0.25em"></span><span data-a="foot-l" style="display:inline-block;color:#FFD400">I</span><span data-a="foot-l" style="display:inline-block;color:#FFD400">d</span><span data-a="foot-l" style="display:inline-block;color:#FFD400">e</span><span data-a="foot-l" style="display:inline-block;color:#FFD400">a</span>
+        </div>
+      </div>
+      <div style="max-width:1180px;margin:0 auto;padding:30px clamp(20px,4vw,40px) 40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid rgba(242,240,232,0.1)">
+        <a href="#top" style="display:flex;align-items:center;gap:8px;color:#F2F0E8;font-weight:700;font-size:18px">
+          <img src="assets/logo-mark.svg" alt="" style="height:26px;width:auto;display:block">
+          <span>Sticky Idea</span>
+        </a>
+        <nav style="display:flex;flex-wrap:wrap;gap:24px;font-size:14px">
+          <a href="#services" style="color:#D8D4C6" style-hover="color:#FFD400">Services</a>
+          <a href="#work" style="color:#D8D4C6" style-hover="color:#FFD400">Portfolio</a>
+          <a href="#about" style="color:#D8D4C6" style-hover="color:#FFD400">About</a>
+          <a href="#contact" style="color:#D8D4C6" style-hover="color:#FFD400">Contact</a>
+        </nav>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#8A8370;width:100%">Making Brands Unforgettable. AI-Powered. Creativity-Led. Results-Driven. — www.stickyidea.com</div>
+      </div>
+    </footer>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;smoothScroll&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;glow&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Look&quot;}}">
+class Component extends DCLogic {
+  root = React.createRef();
+  state = { menu: false, sent: false, w: typeof window !== 'undefined' ? window.innerWidth : 1200 };
+
+  componentDidMount() {
+    this._alive = true;
+    this._onResize = () => this.setState({ w: window.innerWidth });
+    window.addEventListener('resize', this._onResize);
+    const go = () => {
+      if (!this._alive) return;
+      if (window.gsap && window.ScrollTrigger && window.Lenis && this.root.current) { try { this.init(); } catch (err) { console.error('anim init failed', err); } }
+      else setTimeout(go, 60);
+    };
+    go();
+  }
+  componentWillUnmount() {
+    this._alive = false;
+    window.removeEventListener('resize', this._onResize);
+    if (this.cleanup) this.cleanup();
+  }
+
+  init() {
+    const gsap = window.gsap, ST = window.ScrollTrigger;
+    gsap.registerPlugin(ST);
+    const root = this.root.current;
+    const $ = s => Array.from(root.querySelectorAll(s));
+    const $1 = s => root.querySelector(s);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const smooth = (this.props.smoothScroll ?? true) && !reduce;
+
+    let lenis = null, tick = null;
+    if (smooth) {
+      lenis = new window.Lenis({ duration: 1.2, smoothWheel: true, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)) });
+      lenis.on('scroll', ST.update);
+      tick = t => lenis.raf(t * 1000);
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+    }
+    this.lenis = lenis;
+    const listeners = [];
+    const on = (el, ev, fn) => { el.addEventListener(ev, fn); listeners.push([el, ev, fn]); };
+
+    const ctx = gsap.context(() => {
+      // progress + header
+      gsap.to($1('[data-a="progress"]'), { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: 0.3 } });
+      const header = $1('[data-a="header"]'); let hidden = false;
+      ST.create({ start: 0, end: 'max', onUpdate: s => {
+        const h = s.direction === 1 && s.scroll() > 240 && !this.state.menu;
+        if (h !== hidden) { hidden = h; gsap.to(header, { yPercent: h ? -140 : 0, duration: 0.5, ease: 'power3.out' }); }
+      } });
+
+      // hero intro
+      const notes = $('[data-a="note"]');
+      const intro = gsap.timeline({ delay: 0.15 });
+      intro.from(notes, { y: () => -window.innerHeight * 0.9, rotation: i => [-28, 22, -18, 26][i], opacity: 0, duration: 1.3, ease: 'expo.out', stagger: 0.13 })
+        .from('[data-a="hero-fade"]', { y: 34, opacity: 0, duration: 1, ease: 'power3.out', stagger: 0.09 }, 0.35)
+        .from('[data-a="scroll-ind"]', { opacity: 0, y: 20, duration: 0.8 }, 1.1);
+      if ($1('[data-a="glow"]')) intro.from('[data-a="glow"]', { opacity: 0, scale: 0.5, duration: 2.2, ease: 'power2.out' }, 0);
+      setTimeout(() => { if (gsap.ticker.frame < 5) intro.progress(1); }, 1200);
+      gsap.fromTo('[data-a="scroll-line"]', { yPercent: -100 }, { yPercent: 100, duration: 1.6, ease: 'power2.inOut', repeat: -1 });
+
+      // hero scroll — notes scatter in 3D, a note zooms to fill the screen
+      const htl = gsap.timeline({ scrollTrigger: { trigger: '[data-a="hero"]', start: 'top top', end: '+=170%', pin: true, scrub: 1 } });
+      htl.to('[data-a="note-o"]', {
+        x: i => [-0.32, -0.08, 0.22, 0.34][i] * window.innerWidth,
+        y: i => [-0.38, -0.5, -0.32, 0.42][i] * window.innerHeight,
+        z: i => [320, 520, 240, 640][i], rotationX: i => [35, -28, 42, -22][i], rotation: i => [-30, 20, -16, 26][i],
+        opacity: 0, ease: 'power2.in', duration: 1
+      }, 0)
+        .to('[data-a="hero-copy"]', { y: -90, opacity: 0, duration: 0.55, ease: 'power2.in' }, 0)
+        .to('[data-a="scroll-ind"]', { opacity: 0, duration: 0.2 }, 0)
+        .fromTo('[data-a="zoom"]', { scale: 0.15, opacity: 0, rotation: -16 }, { scale: 1, opacity: 1, rotation: -4, duration: 0.45, ease: 'power2.out' }, 0.55)
+        .to('[data-a="zoom"]', { scale: 15, rotation: 0, duration: 0.8, ease: 'power3.in' }, 1.0);
+      if ($1('[data-a="glow"]')) htl.to('[data-a="glow"]', { scale: 1.8, opacity: 0.3, duration: 1 }, 0);
+
+      // manifesto — three-act pinned sequence
+      const mCount = $1('[data-a="m-count"]');
+      const mtl = gsap.timeline({ scrollTrigger: { trigger: '[data-a="manifesto"]', start: 'top top', end: '+=300%', pin: true, scrub: 1,
+        onUpdate: s => { if (mCount) mCount.textContent = s.progress < 0.36 ? '01' : s.progress < 0.7 ? '02' : '03'; } } });
+      mtl.from('[data-a="m-top"]', { y: 20, opacity: 0, duration: 0.3 }, 0)
+        .fromTo('[data-a="m-rule"]', { scaleX: 0 }, { scaleX: 1, duration: 6, ease: 'none' }, 0)
+        .fromTo('[data-a="m-ghost"]', { xPercent: 0 }, { xPercent: -60, duration: 6, ease: 'none' }, 0)
+        .to('[data-a="m-sq"]', { y: i => [-260, 200, 140][i], x: i => [0, 60, -80][i], rotation: i => [60, -50, 90][i], duration: 6, ease: 'none' }, 0)
+        // act 1
+        .from('[data-a="m-line"]', { yPercent: 115, rotation: 3, stagger: 0.25, duration: 0.6, ease: 'power3.out' }, 0.1)
+        .fromTo('[data-a="m-stick"]', { scale: 2.2, rotation: -14, opacity: 0, y: -80 }, { scale: 1, rotation: -2, opacity: 1, y: 0, duration: 0.6, ease: 'power3.in' }, 0.8)
+        .from('[data-a="m-hand"]', { x: -40, opacity: 0, duration: 0.4 }, 1.3)
+        .to('[data-a="m-act1"]', { z: 500, opacity: 0, duration: 0.7, ease: 'power2.in' }, 2.0)
+        // act 2
+        .set('[data-a="m-act2"]', { visibility: 'visible' }, 2.3)
+        .from('[data-a="m-h3"]', { y: 50, opacity: 0, duration: 0.5, ease: 'power3.out' }, 2.35)
+        .fromTo('[data-a="m-card"]', { y: () => window.innerHeight * 0.8, rotation: i => [-18, 14, -10][i], rotationX: 40, opacity: 0 },
+          { y: 0, rotation: (i, el) => +el.dataset.r, rotationX: 0, opacity: 1, stagger: 0.25, duration: 0.8, ease: 'power3.out' }, 2.45)
+        .to('[data-a="m-card"]', { y: i => [-40, -70, -40][i], duration: 0.6, ease: 'none' }, 3.6)
+        .to('[data-a="m-act2"]', { yPercent: -30, opacity: 0, duration: 0.6, ease: 'power2.in' }, 4.0)
+        // act 3
+        .set('[data-a="m-act3"]', { visibility: 'visible' }, 4.3)
+        .fromTo('[data-a="m-big"]', { scale: 0.6, opacity: 0, transformOrigin: '0% 50%' }, { scale: 1, opacity: 1, duration: 0.6, ease: 'power3.out' }, 4.35)
+        .fromTo('[data-a="m-body"]', { y: 180, rotation: 10, opacity: 0 }, { y: 0, rotation: 1.5, opacity: 1, duration: 0.7, ease: 'power3.out' }, 4.6)
+        .to({}, { duration: 0.6 });
+
+      // background morphs between sections
+      $('[data-bgfrom]').forEach(s => gsap.fromTo(s, { backgroundColor: s.dataset.bgfrom }, { backgroundColor: s.dataset.bgto, ease: 'none',
+        scrollTrigger: { trigger: s, start: 'top bottom', end: 'top 45%', scrub: true } }));
+
+      // scroll-scrubbed headline rises + reveals (motion follows the scroll in both directions)
+      $('[data-a="rise"]').forEach((el, i) => {
+        gsap.fromTo(el, { yPercent: 120, rotation: 4, skewY: 4 }, { yPercent: 0, rotation: 0, skewY: 0, ease: 'none',
+          scrollTrigger: { trigger: el.parentElement, start: 'top 96%', end: 'top 62%', scrub: 1 } });
+        gsap.to(el.parentElement, { y: -70, ease: 'none',
+          scrollTrigger: { trigger: el.parentElement, start: 'top 45%', end: 'top -25%', scrub: true } });
+      });
+      $('[data-reveal]').forEach(el => gsap.fromTo(el, { y: 90, opacity: 0, rotationX: -28, transformPerspective: 900, transformOrigin: '50% 0%' },
+        { y: 0, opacity: 1, rotationX: 0, ease: 'none', scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 70%', scrub: 1 } }));
+
+      const band = $1('[data-a="sv-band"]');
+      if (band) gsap.fromTo(band, { clipPath: 'inset(0% 42% 0% 42% round 16px)', scale: 0.85 }, { clipPath: 'inset(0% 0% 0% 0% round 16px)', scale: 1, ease: 'none',
+        scrollTrigger: { trigger: band, start: 'top 98%', end: 'top 55%', scrub: 1 } });
+
+      // work header — rule draws, line rises, "helped stick." slams on as a note, ghost year drifts
+      const wkH = $1('[data-a="wk-head"]');
+      if (wkH) {
+        gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: wkH, start: 'top 85%', end: 'top 15%', scrub: 1 } })
+          .fromTo('[data-a="wk-rule"]', { scaleX: 0 }, { scaleX: 1, duration: 0.3 }, 0)
+          .fromTo('[data-a="wk-eye"]', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3 }, 0.05)
+          .fromTo('[data-a="wk-l"]', { yPercent: 115, rotation: 3 }, { yPercent: 0, rotation: 0, duration: 0.45, ease: 'power3.out' }, 0.15)
+          .fromTo('[data-a="wk-stick"]', { scale: 2.2, rotation: -14, opacity: 0, y: -60 }, { scale: 1, rotation: -1.5, opacity: 1, y: 0, duration: 0.45, ease: 'power3.in' }, 0.4)
+          .fromTo('[data-a="wk-p"]', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35 }, 0.75)
+          .fromTo('[data-a="wk-hand"]', { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35 }, 0.85);
+        gsap.fromTo('[data-a="wk-ghost"]', { xPercent: 15 }, { xPercent: -15, ease: 'none', scrollTrigger: { trigger: wkH, start: 'top bottom', end: 'bottom top', scrub: true } });
+      }
+
+      // contact CTA spins up from nothing
+      const cw = $1('[data-a="cta-wrap"]');
+      if (cw) gsap.fromTo(cw, { scale: 0, rotation: -120 }, { scale: 1, rotation: 0, ease: 'none', scrollTrigger: { trigger: cw, start: 'top 100%', end: 'top 55%', scrub: 1 } });
+
+      // parallax
+      $('[data-speed]').forEach(el => gsap.to(el, { y: () => -parseFloat(el.dataset.speed) * window.innerHeight * 0.35, ease: 'none',
+        scrollTrigger: { trigger: el.closest('section'), start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true } }));
+
+      // image reveal
+      $('[data-a="img-reveal"]').forEach(w => {
+        const img = w.querySelector('img');
+        gsap.fromTo(w, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: w, start: 'top 92%', end: 'top 35%', scrub: true } });
+        gsap.fromTo(img, { scale: 1.4, yPercent: -8 }, { scale: 1, yPercent: 8, ease: 'none', scrollTrigger: { trigger: w, start: 'top bottom', end: 'bottom top', scrub: true } });
+      });
+
+      // about — three chapters, pinned; chapters turn like pages in 3D
+      const abStage = $1('[data-a="ab-stage"]');
+      const abActs = $('[data-a="ab-act"]');
+      const abPhotos = $('[data-a="ab-photo"]');
+      const abNums = $('[data-num]');
+      const abSegs = $('[data-a="ab-seg"]');
+      const countTo = (tl, at, dur) => abNums.forEach(el => { const o = { v: 0 }, n = +el.dataset.num;
+        tl.fromTo(o, { v: 0 }, { v: n, duration: dur, ease: 'power1.out', onUpdate: () => { el.textContent = String(Math.round(o.v)).padStart(2, '0'); } }, at); });
+      const abMM = gsap.matchMedia();
+      abMM.add('(min-width: 900px) and (min-height: 520px)', () => {
+        gsap.set(abStage, { height: '100vh' });
+        gsap.set('[data-a="ab-bar"]', { position: 'absolute', left: 0, right: 0, top: 0 });
+        gsap.set('[data-a="ab-acts"]', { position: 'absolute', inset: 0 });
+        gsap.set(abActs, { position: 'absolute', inset: 0, padding: 'clamp(92px,17vh,120px) 0 20px' });
+        gsap.set('[data-a="ab-wipe"]', { display: 'block', x: 0, y: 0, rotation: -6, xPercent: 110 });
+        gsap.fromTo(abStage, { clipPath: 'inset(7% 5% 0% 5% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none',
+          scrollTrigger: { trigger: abStage.parentElement, start: 'top bottom', end: 'top top', scrub: true } });
+        gsap.fromTo('[data-a="ab-acts"]', { scale: 0.86, y: 60 }, { scale: 1, y: 0, ease: 'none',
+          scrollTrigger: { trigger: abStage.parentElement, start: 'top bottom', end: 'top top', scrub: true } });
+        const abMove = e => { const nx = e.clientX / window.innerWidth - 0.5, ny = e.clientY / window.innerHeight - 0.5;
+          gsap.to('[data-a="ab-frame"]', { rotationY: nx * 16, rotationX: -ny * 12, transformPerspective: 1000, duration: 0.8, ease: 'power3.out' });
+          gsap.to('[data-a="ab-ghost"]', { y: ny * -30, duration: 1.2, ease: 'power3.out' }); };
+        abStage.addEventListener('mousemove', abMove);
+        gsap.set('[data-a="ab-grid2"]', { gridTemplateColumns: 'minmax(0,1.1fr) minmax(0,0.9fr)', gap: 'clamp(28px,4vw,70px)' });
+        const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: abStage, start: 'top top', end: '+=460%', pin: true, scrub: 1, anticipatePin: 1 } });
+        const turnOut = (el, at) => tl.to(el, { rotationY: -75, xPercent: -30, z: -300, opacity: 0, transformOrigin: '0% 50%', duration: 0.7, ease: 'power2.in' }, at);
+        const turnIn = (el, at) => tl.fromTo(el, { rotationY: 70, xPercent: 35, z: -300, opacity: 0, transformOrigin: '100% 50%' }, { rotationY: 0, xPercent: 0, z: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, at);
+        tl.set(abActs.slice(1), { opacity: 0 }, 0)
+          .fromTo('[data-a="ab-let"]', { yPercent: 110 }, { yPercent: 0, stagger: 0.04, duration: 0.3, ease: 'power3.out' }, 0)
+          .fromTo('[data-a="ab-segs"]', { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.4, ease: 'power3.out' }, 0.05)
+          .fromTo('[data-a="ab-meta"]', { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 0.15)
+          .fromTo(abSegs[0], { scaleX: 0 }, { scaleX: 1, duration: 2.2 }, 0)
+          .fromTo(abSegs[1], { scaleX: 0 }, { scaleX: 1, duration: 2.4 }, 2.3)
+          .fromTo(abSegs[2], { scaleX: 0 }, { scaleX: 1, duration: 2.7 }, 4.9)
+          .fromTo(['[data-a="ab-roll"]', '[data-a="ab-roll2"]'], { yPercent: 0 }, { yPercent: -100 / 3, duration: 0.5, ease: 'power3.inOut', stagger: 0.06 }, 2.2)
+          .to(['[data-a="ab-roll"]', '[data-a="ab-roll2"]'], { yPercent: -200 / 3, duration: 0.5, ease: 'power3.inOut', stagger: 0.06 }, 4.8)
+          .fromTo('[data-a="ab-ghost"]', { xPercent: 0 }, { xPercent: -55, duration: 7.6 }, 0)
+          .to('[data-a="ab-sq"]', { y: (i) => [-220, 160][i], x: (i) => [-60, 90][i], rotation: (i) => [120, -90][i], duration: 7.6 }, 0)
+          // chapter 1
+          .fromTo('[data-a="ab-line"]', { yPercent: 120, rotationX: -85, transformPerspective: 800, transformOrigin: '50% 100%' }, { yPercent: 0, rotationX: 0, stagger: 0.22, duration: 0.8, ease: 'power3.out' }, 0)
+          .fromTo('[data-a="ab-hlbg"]', { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: 'power2.inOut' }, 0.7)
+          .fromTo('[data-a="ab-w1"]', { opacity: 0.1, y: 10 }, { opacity: 1, y: 0, stagger: 0.05, duration: 0.3 }, 0.9)
+          // turn to chapter 2
+          .to(abActs[0], { scale: 1.22, y: -30, duration: 0.6, ease: 'power2.in' }, 1.9)
+          .to('[data-a="ab-lb"]', { height: '9vh', duration: 0.4, ease: 'power3.out' }, 1.8)
+          .to('[data-a="ab-lb"]', { height: '0vh', duration: 0.4, ease: 'power3.inOut' }, 3.0)
+          .fromTo('[data-a="ab-wipe"]', { xPercent: 110, yPercent: 0, x: 0, y: 0, rotation: -6 }, { xPercent: 0, duration: 0.5, ease: 'power3.in' }, 2.0)
+          .fromTo('[data-a="ab-wnum"]', { scale: 0.6, rotation: -10 }, { scale: 1, rotation: 0, duration: 0.6, ease: 'power3.out' }, 2.2)
+          .to(abActs[0], { opacity: 0, scale: 0.9, duration: 0.01 }, 2.5)
+          .fromTo(abActs[1], { opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1, duration: 0.9, ease: 'power3.out' }, 2.5)
+          .to('[data-a="ab-wipe"]', { xPercent: -110, duration: 0.55, ease: 'power3.inOut' }, 2.65);
+        tl.fromTo('[data-a="ab-hand"]', { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4 }, 2.8)
+          .fromTo('[data-a="ab-w2"]', { opacity: 0.1 }, { opacity: 1, stagger: 0.035, duration: 0.25 }, 2.9)
+          .fromTo(abPhotos, { x: (i) => [380, -420, 460][i], y: (i) => [-460, 420, 380][i], rotation: (i) => [-40, 34, -26][i], scale: 1.3, opacity: 0 },
+            { x: 0, y: 0, rotation: (i, el) => +el.dataset.r, scale: 1, opacity: 1, stagger: 0.35, duration: 0.7, ease: 'power3.out' }, 2.8)
+          .fromTo('[data-a="ab-tag"]', { scale: 0, rotation: -40 }, { scale: 1, rotation: 4, duration: 0.4, ease: 'back.out(2.2)' }, 3.9)
+          .to(abPhotos, { x: (i) => [-30, 36, 0][i], rotation: (i, el) => +el.dataset.r * 1.5, duration: 0.6 }, 4.1)
+          .to('[data-a="ab-lb"]', { height: '9vh', duration: 0.4, ease: 'power3.out' }, 4.4)
+          .to(abActs[1], { scale: 4.5, opacity: 0, duration: 0.8, ease: 'power3.in',
+            transformOrigin: () => { const a = abActs[1].getBoundingClientRect(), r = $1('[data-a="ab-frame"]').getBoundingClientRect();
+              return ((r.left + r.width / 2 - a.left) / a.width * 100) + '% ' + ((r.top + r.height / 2 - a.top) / a.height * 100) + '%'; } }, 4.55)
+          .fromTo(abActs[2], { scale: 0.55, opacity: 0, rotationX: 25 }, { scale: 1, opacity: 1, rotationX: 0, duration: 0.8, ease: 'power3.out' }, 5.05)
+          .to('[data-a="ab-lb"]', { height: '0vh', duration: 0.4, ease: 'power3.inOut' }, 5.3);
+        tl.fromTo('[data-a="ab-line3"]', { yPercent: 120 }, { yPercent: 0, duration: 0.5, ease: 'power3.out' }, 5.2)
+          .fromTo('[data-a="ab-hand3"]', { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4 }, 5.4)
+          .fromTo('[data-a="ab-stat"]', { y: (i) => [220, 300, 260, 340][i], rotationX: -95, rotation: (i) => (i % 2 ? 14 : -14), opacity: 0, transformPerspective: 900, transformOrigin: '50% 0%' },
+            { y: 0, rotationX: 0, rotation: (i, el) => +el.dataset.r, opacity: 1, stagger: 0.15, duration: 0.8, ease: 'power3.out' }, 5.3);
+        countTo(tl, 5.5, 1.1);
+        tl.fromTo('[data-a="ab-pill"]', { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.15, duration: 0.4, ease: 'power2.out' }, 6.4)
+          .to(abActs[2], { scale: 0.92, opacity: 0.6, duration: 0.6, ease: 'power2.in' }, 7.2)
+          .to('[data-a="ab-lb"]', { height: '50.5%', duration: 0.6, ease: 'power3.in' }, 7.25)
+          .to({}, { duration: 0.15 }, 7.85);
+        return () => abStage.removeEventListener('mousemove', abMove);
+      });
+      abMM.add('(max-width: 899px), (max-height: 519px)', () => {
+        gsap.set(abSegs, { scaleX: 0 });
+        gsap.fromTo('[data-a="ab-let"]', { yPercent: 110 }, { yPercent: 0, stagger: 0.04, ease: 'none', scrollTrigger: { trigger: abStage, start: 'top 90%', end: 'top 60%', scrub: 1 } });
+        abActs.forEach((act, i) => {
+          gsap.fromTo(abSegs[i], { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: act, start: 'top 70%', end: 'bottom 70%', scrub: true } });
+          ST.create({ trigger: act, start: 'top 60%', end: 'bottom 60%', onToggle: s => { if (s.isActive) gsap.to(['[data-a="ab-roll"]', '[data-a="ab-roll2"]'], { yPercent: -100 / 3 * i, duration: 0.6, ease: 'power3.inOut', stagger: 0.06 }); } });
+        });
+        const sc = (trigger, s, e) => ({ trigger, start: s || 'top 95%', end: e || 'top 55%', scrub: 1 });
+        abActs.forEach((act, i) => gsap.fromTo(act, { rotationY: i % 2 ? -20 : 20, opacity: 0.2, transformOrigin: i % 2 ? '0% 50%' : '100% 50%' }, { rotationY: 0, opacity: 1, ease: 'none', scrollTrigger: sc(act, 'top 100%', 'top 50%') }));
+        gsap.fromTo('[data-a="ab-line"]', { yPercent: 120 }, { yPercent: 0, stagger: 0.15, ease: 'none', scrollTrigger: sc(abActs[0]) });
+        gsap.fromTo('[data-a="ab-hlbg"]', { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: sc(abActs[0], 'top 70%', 'top 40%') });
+        gsap.fromTo('[data-a="ab-w1"]', { opacity: 0.1 }, { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: sc($1('[data-a="ab-w1"]'), 'top 85%', 'top 40%') });
+        gsap.fromTo('[data-a="ab-w2"]', { opacity: 0.1 }, { opacity: 1, stagger: 0.04, ease: 'none', scrollTrigger: sc($1('[data-a="ab-w2"]'), 'top 85%', 'top 25%') });
+        gsap.fromTo(abPhotos, { y: (i) => [120, 200, 280][i], rotation: (i) => [-20, 18, -14][i], opacity: 0 }, { y: 0, rotation: (i, el) => +el.dataset.r, opacity: 1, stagger: 0.12, ease: 'none', scrollTrigger: sc($1('[data-a="ab-frame"]'), 'top 100%', 'top 40%') });
+        gsap.fromTo('[data-a="ab-stat"]', { y: (i) => [160, 260, 200, 300][i], rotation: (i) => (i % 2 ? 16 : -16), opacity: 0 }, { y: 0, rotation: (i, el) => +el.dataset.r, opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: sc($1('[data-a="ab-stat"]'), 'top 105%', 'top 55%') });
+        const ctl = gsap.timeline({ paused: true }); countTo(ctl, 0, 1.6);
+        ST.create({ trigger: abNums[0], start: 'top 90%', once: true, onEnter: () => ctl.play() });
+      });
+      $('[data-a="ab-stat"]').forEach(el => {
+        on(el, 'mouseenter', () => gsap.to(el, { y: -10, rotation: 0, scale: 1.04, duration: 0.4, ease: 'power3.out' }));
+        on(el, 'mouseleave', () => gsap.to(el, { y: 0, rotation: +el.dataset.r, scale: 1, duration: 0.6, ease: 'power3.out' }));
+      });
+
+      // counters
+      $('[data-count]').forEach(el => {
+        const n = +el.dataset.count, o = { v: 0 };
+        el.textContent = '00';
+        ST.create({ trigger: el, start: 'top 92%', once: true, onEnter: () => gsap.to(o, { v: n, duration: 2, ease: 'power2.out',
+          onUpdate: () => { el.textContent = String(Math.round(o.v)).padStart(2, '0'); } }) });
+      });
+
+      // services — decode headline, split it apart, crane down onto the board, pins orbit in
+      const board = $1('[data-a="board"]'), svStage = $1('[data-a="sv-stage"]');
+      const pinsData = $('[data-a="pin"]').map(p => ({ t: (p.querySelector('[data-lift] > div:nth-child(2)') || {}).textContent || '' }));
+      const svPins = $('[data-a="pin"]');
+      const scrEls = $('[data-a="sv-scr"]'), scrText = scrEls.map(el => el.textContent);
+      const glyphs = 'STICKYIDEA#%&*/+=<>';
+      const scramble = p => scrEls.forEach((el, k) => {
+        const t = scrText[k], local = Math.min(1, Math.max(0, p * 2 - k * 0.6)), n = Math.floor(local * t.length);
+        let out = t.slice(0, n);
+        for (let i = n; i < t.length; i++) out += t[i] === ' ' ? ' ' : (i < n + 4 && local > 0 ? glyphs[(i * 7 + Math.floor(p * 60)) % glyphs.length] : '\u00A0');
+        el.textContent = out;
+      });
+      const restoreText = () => scrEls.forEach((el, k) => { el.textContent = scrText[k]; });
+      const svMM = gsap.matchMedia();
+      svMM.add('(min-width: 900px) and (min-height: 560px)', () => {
+        gsap.set(svStage, { height: '100vh', justifyContent: 'center' });
+        gsap.set('[data-a="sv-intro"]', { position: 'absolute', left: 0, right: 0, top: '50%', yPercent: -50, margin: '0 auto', textAlign: 'center', alignItems: 'center', zIndex: 6 });
+        gsap.set('[data-a="sv-boardwrap"]', { display: 'none' });
+        gsap.set('[data-a="sv-deck"]', { display: 'block', autoAlpha: 0 });
+        // four chapters with a HUD (like About), chapters change through a yellow venetian-blind shutter
+        const chs = $('[data-a="sh-ch"]'), segs = $('[data-a="sh-seg"]'), strips = $('[data-a="sh-strip"]'), C = chs.length;
+        const q = (el, s) => Array.from(el.querySelectorAll('[data-a="' + s + '"]'));
+        const rolls = ['[data-a="sh-roll"]', '[data-a="sh-roll2"]'];
+        const pr = { p: 0 };
+        const CH = 2.4, T0 = 2.3;
+        const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: svStage, start: 'top top', end: '+=' + (200 + C * 120) + '%', pin: true, scrub: 1, anticipatePin: 1 } });
+        tl.fromTo('[data-a="sv-eye"]', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, 0)
+          .fromTo('[data-a="sv-eyerule"]', { scaleX: 0 }, { scaleX: 1, duration: 0.5 }, 0.1)
+          .fromTo(pr, { p: 0 }, { p: 1, duration: 1.2, onUpdate: () => scramble(pr.p) }, 0)
+          .fromTo('[data-a="sv-lead"]', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power2.out' }, 0.9)
+          .to('[data-a="sv-l1"]', { x: () => -window.innerWidth, rotation: -6, opacity: 0, duration: 0.8, ease: 'power3.in' }, 1.6)
+          .to('[data-a="sv-l2"]', { x: () => window.innerWidth, rotation: 6, opacity: 0, duration: 0.8, ease: 'power3.in' }, 1.65)
+          .to(['[data-a="sv-lead"]', '[data-a="sv-eye"]'], { opacity: 0, y: -30, duration: 0.4 }, 1.6)
+          .to('[data-a="sv-deck"]', { autoAlpha: 1, duration: 0.3 }, 2.0)
+          .fromTo('[data-a="sh-let"]', { yPercent: 110 }, { yPercent: 0, stagger: 0.04, duration: 0.3, ease: 'power3.out' }, 2.05)
+          .fromTo('[data-a="sh-segs"]', { scaleX: 0, transformOrigin: '0% 50%' }, { scaleX: 1, duration: 0.4, ease: 'power3.out' }, 2.1)
+          .fromTo('[data-a="sh-meta"]', { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, 2.2);
+        chs.forEach((ch, c) => {
+          const t = T0 + c * CH;
+          if (c > 0) {
+            tl.set(strips, { backgroundColor: c === 1 ? '#1A1712' : '#FFD400' }, t - 0.5)
+              .fromTo(strips, { scaleY: 0, transformOrigin: '50% 0%' }, { scaleY: 1, stagger: 0.03, duration: 0.25, ease: 'power3.in', immediateRender: false }, t - 0.5)
+              .set(chs[c - 1], { visibility: 'hidden' }, t + 0.02)
+              .to(rolls, { yPercent: -100 / C * c, stagger: 0.05, duration: 0.4, ease: 'power3.inOut' }, t - 0.3);
+          }
+          tl.set(ch, { visibility: 'visible' }, c ? t + 0.02 : t);
+          if (c > 0) tl.fromTo(strips, { scaleY: 1, transformOrigin: '50% 100%' }, { scaleY: 0, stagger: { each: 0.04, from: 'end' }, duration: 0.35, ease: 'power3.out', immediateRender: false }, t + 0.05);
+          const notes = q(ch, 'sh-note');
+          tl.fromTo(q(ch, 'sh-num'), { scale: 1.8, opacity: 0, transformOrigin: '0% 100%' }, { scale: 1, opacity: 1, duration: 0.6, ease: 'power3.out' }, t + 0.1)
+            .fromTo(q(ch, 'sh-title'), { yPercent: 115, rotation: 3 }, { yPercent: 0, rotation: 0, duration: 0.5, ease: 'power3.out' }, t + 0.25)
+            .fromTo(q(ch, 'sh-hand'), { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4 }, t + 0.45)
+            .fromTo(q(ch, 'sh-count'), { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4 }, t + 0.55)
+            .fromTo(q(ch, 'sh-ghost'), { scale: 1.35, xPercent: 12, opacity: 0, transformOrigin: '100% 100%' }, { scale: 1, xPercent: -6, opacity: 1, duration: CH, ease: 'power1.out' }, t)
+            .fromTo(notes, { y: 120, rotationX: -80, opacity: 0, transformOrigin: '50% 100%' },
+              { y: 0, rotationX: 0, rotation: (i, el) => +el.dataset.r, opacity: 1, stagger: 0.09, duration: 0.55, ease: 'power3.out' }, t + 0.3)
+            .fromTo(q(ch, 'sh-in'), { x: 40 }, { x: -40, duration: CH, ease: 'none' }, t)
+            .fromTo(segs[c], { scaleX: 0 }, { scaleX: 1, duration: CH }, t);
+        });
+        const tE = T0 + C * CH;
+        const last = chs[C - 1];
+        tl.to(q(last, 'sh-note'), { y: () => window.innerHeight * 0.7, rotation: (i) => (i % 2 ? 22 : -22), opacity: 0, stagger: 0.05, duration: 0.6, ease: 'power2.in' }, tE - 0.3)
+          .to([q(last, 'sh-num'), q(last, 'sh-title'), q(last, 'sh-hand')].flat(), { yPercent: -60, opacity: 0, stagger: 0.05, duration: 0.5, ease: 'power2.in' }, tE - 0.2)
+          .to('[data-a="sh-meta"]', { opacity: 0, duration: 0.3 }, tE)
+          .to({}, { duration: 0.3 }, tE + 0.4);
+        return restoreText;
+      });
+      svMM.add('(max-width: 899px), (max-height: 559px)', () => {
+        const pr = { p: 0 };
+        gsap.fromTo(pr, { p: 0 }, { p: 1, ease: 'none', onUpdate: () => scramble(pr.p), scrollTrigger: { trigger: '[data-a="sv-intro"]', start: 'top 90%', end: 'top 40%', scrub: 1 } });
+        gsap.fromTo(['[data-a="sv-eye"]', '[data-a="sv-lead"]'], { y: 30, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.2, ease: 'none', scrollTrigger: { trigger: '[data-a="sv-intro"]', start: 'top 90%', end: 'top 50%', scrub: 1 } });
+        gsap.fromTo(board, { rotationX: 55, scale: 0.8, y: 140, opacity: 0.3 }, { rotationX: 0, scale: 1, y: 0, opacity: 1, ease: 'none',
+          scrollTrigger: { trigger: board, start: 'top bottom', end: 'top 35%', scrub: 1 } });
+        gsap.fromTo(svPins, { y: (i) => (i % 2 ? -1 : 1) * 180, rotation: (i) => (i % 2 ? -1 : 1) * 34, opacity: 0 }, { y: 0, rotation: 0, opacity: 1, stagger: 0.05, ease: 'none',
+          scrollTrigger: { trigger: board, start: 'top 90%', end: 'top 30%', scrub: 1 } });
+        return restoreText;
+      });
+
+      // service groups — pinned accordion: each panel expands in turn as you scroll
+      const gpStage = $1('[data-a="gp-stage"]'), gps = $('[data-a="gp"]');
+      const gpMM = gsap.matchMedia();
+      gpMM.add('(min-width: 900px) and (min-height: 560px)', () => {
+        // converge: the four groups fly in as giant words, collapse into one sticky note, the note becomes the whole screen
+        const cvEl = $1('[data-a="cv"]'), note = $1('[data-a="cv-note"]');
+        const band = $1('[data-a="sv-band"]');
+        gsap.set(gpStage, { position: 'relative', height: '100vh', justifyContent: 'center', marginTop: 0, paddingTop: 40 });
+        gsap.set('[data-a="gp-row"]', { display: 'none' });
+        if (band) gsap.set(band, { display: 'none' });
+        gsap.set(cvEl, { display: 'block' });
+
+        gsap.set(note, { xPercent: -50, yPercent: -50 });
+        const cover = () => { const r = note.getBoundingClientRect(); return Math.max(window.innerWidth / (note.offsetWidth || 1), window.innerHeight / (note.offsetHeight || 1)) * 1.25; };
+        const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: gpStage, start: 'top top', end: '+=340%', pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true } });
+        tl.fromTo('[data-a="gp-h"]', { yPercent: 120, rotation: 3 }, { yPercent: 0, rotation: 0, stagger: 0.15, duration: 0.5, ease: 'power3.out' }, 0)
+          .fromTo('[data-a="gp-p"]', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, 0.2)
+          .to(['[data-a="gp-h"]', '[data-a="gp-p"]'], { yPercent: -60, opacity: 0, stagger: 0.06, duration: 0.5, ease: 'power2.in' }, 1.0)
+          .set(note, { visibility: 'visible' }, 1.4)
+          // the note tumbles down through the air and lands, a pin presses it to the board
+          .fromTo(note, { y: () => -window.innerHeight * 1.1, rotationX: 75, rotationY: -25, rotation: -32, scale: 1.2 },
+            { y: 0, rotationX: 0, rotationY: 0, rotation: -3, scale: 1, duration: 0.9, ease: 'power3.out' }, 1.4)
+          .fromTo('[data-a="cv-front"]', { boxShadow: '0 120px 120px rgba(0,0,0,0.15)' }, { boxShadow: '0 30px 60px rgba(0,0,0,0.45)', duration: 0.9, ease: 'power3.out' }, 1.4)
+          .fromTo('[data-a="cv-mq"]', { xPercent: 0, opacity: 0 }, { xPercent: -35, opacity: 1, duration: 3.4 }, 1.3)
+          .to('[data-a="cv-mq"]', { opacity: 0, duration: 0.3 }, 4.6)
+          .fromTo('[data-a="cv-persp"]', { scale: 1.1 }, { scale: 1, duration: 2.2, ease: 'power1.out' }, 1.4)
+          // the four group notes fly in from the corners and stick onto the big note
+          .fromTo('[data-a="cv-mini"]', { x: (i) => [-1, 1, -1, 1][i] * window.innerWidth * 0.6, y: (i) => [-1, -1, 1, 1][i] * window.innerHeight * 0.6, rotation: (i) => [-60, 50, -40, 70][i], scale: 2.2, opacity: 0 },
+            { x: 0, y: 0, rotation: (i, el) => +el.dataset.r, scale: 1, opacity: 1, stagger: 0.14, duration: 0.6, ease: 'power3.out' }, 2.5)
+          .to('[data-a="cv-mini"]', { scale: 1.08, duration: 0.07, yoyo: true, repeat: 1, stagger: 0.14 }, 3.1)
+          .fromTo('[data-a="cv-pin"]', { scale: 0, y: -40 }, { scale: 1, y: 0, duration: 0.3, ease: 'back.out(3)' }, 2.25)
+          .to(note, { scale: 0.97, duration: 0.08, yoyo: true, repeat: 1 }, 2.35)
+          .fromTo('[data-a="cv-nk"]', { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 }, 2.4)
+          .fromTo('[data-a="cv-nl"]', { yPercent: 115 }, { yPercent: 0, stagger: 0.15, duration: 0.45, ease: 'power3.out' }, 2.9)
+          .to('[data-a="cv-nh"]', { clipPath: 'inset(0 0% 0 0)', duration: 0.5, ease: 'power1.inOut' }, 3.2)
+          // pin pops off, the note flips over in 3D
+          .to('[data-a="cv-pin"]', { y: -60, rotation: 40, opacity: 0, duration: 0.3, ease: 'power2.in' }, 3.6)
+          .to(note, { rotationY: 180, rotation: 0, scale: 1.15, duration: 0.9, ease: 'power2.inOut' }, 3.7)
+          .fromTo('[data-a="cv-bk"]', { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'power3.out' }, 4.2)
+          // dive through the back of the note — it becomes the whole screen
+          .to('[data-a="cv-bk"]', { scale: 2.4, opacity: 0, duration: 0.5, ease: 'power2.in' }, 4.85)
+          .to(note, { scale: cover, duration: 0.8, ease: 'power3.inOut' }, 4.9)
+          .set('[data-a="cv-final"]', { visibility: 'visible' }, 5.6)
+          .fromTo('[data-a="cv-fghost"]', { xPercent: 20, opacity: 0 }, { xPercent: -8, opacity: 1, duration: 1.4 }, 5.55)
+          .fromTo('[data-a="cv-fk"]', { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 5.6)
+          .fromTo('[data-a="cv-fl"]', { yPercent: 115, rotation: 3 }, { yPercent: 0, rotation: 0, duration: 0.5, ease: 'power3.out' }, 5.65)
+          .fromTo('[data-a="cv-fstick"]', { scale: 2, rotation: -12, opacity: 0, y: -60 }, { scale: 1, rotation: -1.5, opacity: 1, y: 0, duration: 0.5, ease: 'power3.in' }, 5.9)
+          .fromTo('[data-a="cv-b"]', { y: 160, rotationX: -80, rotation: (i) => (i % 2 ? 14 : -14), opacity: 0, transformOrigin: '50% 100%' },
+            { y: 0, rotationX: 0, rotation: (i, el) => +el.dataset.r, opacity: 1, stagger: 0.1, duration: 0.55, ease: 'power3.out' }, 6.25)
+          .to({}, { duration: 0.6 }, 7.0);
+      });
+      gpMM.add('(max-width: 899px), (max-height: 559px)', () => {
+        gsap.fromTo('[data-a="gp-h"]', { yPercent: 120 }, { yPercent: 0, stagger: 0.15, ease: 'none', scrollTrigger: { trigger: gpStage, start: 'top 90%', end: 'top 55%', scrub: 1 } });
+        gps.forEach((p, i) => gsap.fromTo(p, { x: (i % 2 ? 1 : -1) * 120, rotationY: (i % 2 ? -1 : 1) * 20, transformPerspective: 1200, opacity: 0 },
+          { x: 0, rotationY: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: p, start: 'top 98%', end: 'top 60%', scrub: 1 } }));
+      });
+
+      // case study — a pinned projector: each piece is projected full-size, then files itself into the filmstrip below
+      const hwrap = $1('[data-a="hwrap"]');
+      const csEye = $1('[data-a="cs-eye"]'), csText = csEye ? csEye.textContent : '';
+      const csGlyph = 'STICKY#%&*/+=<>01';
+      const csScr = { p: 0 };
+      gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: hwrap, start: 'top 85%', end: 'top 5%', scrub: 1 } })
+        .fromTo('[data-a="cs-rule"]', { scaleX: 0 }, { scaleX: 1, duration: 0.3 }, 0)
+        .fromTo(csScr, { p: 0 }, { p: 1, duration: 0.6, onUpdate: () => { const n = Math.floor(csScr.p * csText.length); let o = csText.slice(0, n);
+          for (let i = n; i < csText.length; i++) o += csText[i] === ' ' ? ' ' : (i < n + 3 ? csGlyph[(i * 7 + Math.floor(csScr.p * 40)) % csGlyph.length] : '\u00A0'); csEye.textContent = o; } }, 0.05)
+        .fromTo('[data-a="cs-chip"]', { scale: 0, rotation: -12 }, { scale: 1, rotation: 0, duration: 0.3, ease: 'back.out(2.4)' }, 0.5)
+        .fromTo('[data-a="cs-num"]', { scale: 1.6, x: -60, rotation: -6, opacity: 0, transformOrigin: '0% 100%' }, { scale: 1, x: 0, rotation: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, 0.2)
+        .fromTo('[data-a="cs-fill"]', { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 0.6, ease: 'power2.inOut' }, 0.6)
+        .fromTo('[data-a="cs-t"]', { yPercent: 115, rotation: 3 }, { yPercent: 0, rotation: 0, stagger: 0.12, duration: 0.5, ease: 'power3.out' }, 0.55)
+        .fromTo('[data-a="cs-p"]', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4 }, 0.8);
+      // case study — 3D coverflow: pieces sweep past on a curved rail, the active one faces you
+      const cf = $1('[data-a="cf"]'), cfStage = $1('[data-a="cf-stage"]'), cfItems = $('[data-a="cf-item"]'), cfShades = $('[data-a="cf-shade"]'), cfSegs = $('[data-a="cf-seg"]');
+      const CF = cfItems.length;
+      gsap.set(cfItems, { xPercent: -50, yPercent: -50 });
+      const cfState = { p: -2.5 };
+      const cfRender = () => {
+        const W = cfStage.offsetWidth, p = cfState.p;
+        cfItems.forEach((el, i) => { const d = i - p, ad = Math.abs(d);
+          gsap.set(el, { x: d * W * 0.36, z: -Math.min(ad, 4) * 260, rotationY: gsap.utils.clamp(-62, 62, -d * 38), scale: ad < 1 ? 1 + (1 - ad) * 0.06 : 1, zIndex: 100 - Math.round(ad * 10), autoAlpha: ad > 3.2 ? 0 : 1 });
+          cfShades[i].style.opacity = Math.min(0.75, ad * 0.35).toFixed(3); });
+        const k = gsap.utils.clamp(0, CF - 1, p);
+        ['[data-a="cf-rn"]', '[data-a="cf-rt"]', '[data-a="cf-rc"]', '[data-a="cf-gn"]'].forEach(sel => gsap.set(sel, { yPercent: -100 / CF * k }));
+        cfSegs.forEach((sg, i) => { sg.style.transform = 'scaleX(' + gsap.utils.clamp(0, 1, p - i + 1).toFixed(3) + ')'; });
+      };
+      const csTl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: hwrap, start: 'top top', end: '+=' + (120 + CF * 70) + '%', pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true, onRefresh: cfRender } });
+      csTl.to('[data-a="cs-intro"]', { scale: 0.85, opacity: 0, filter: 'blur(6px)', duration: 0.6, ease: 'power2.in' }, 0.3)
+        .set(cf, { visibility: 'visible' }, 0.5)
+        .fromTo('[data-a="cf-txt"]', { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: 'power3.out' }, 0.6)
+        .fromTo(cfState, { p: -2.5 }, { p: 0, duration: 0.8, ease: 'power3.out', onUpdate: cfRender }, 0.5);
+      const shines = $('[data-a="cf-shine"]');
+      csTl.fromTo(shines[0], { xPercent: -200 }, { xPercent: 600, duration: 0.5, ease: 'power2.inOut' }, 1.0);
+      for (let i = 1; i < CF; i++) {
+        const t = 1.5 + (i - 1) * 0.95;
+        csTl.to(cfState, { p: i, duration: 0.8, ease: 'power2.inOut', onUpdate: cfRender }, t)
+          .fromTo('[data-a="cf-glow"]', { scale: 0.8, opacity: 0.5 }, { scale: 1.1, opacity: 1, duration: 0.4, yoyo: true, repeat: 1 }, t + 0.2)
+          .fromTo(shines[i], { xPercent: -200 }, { xPercent: 600, duration: 0.45, ease: 'power2.inOut' }, t + 0.6);
+      }
+      const cfRig = $1('[data-a="cf-rig"]');
+      on(cfStage, 'mousemove', e => { const r = cfStage.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+        gsap.to(cfRig, { rotationY: nx * 10, rotationX: -ny * 8, duration: 0.8, ease: 'power3.out' }); });
+      on(cfStage, 'mouseleave', () => gsap.to(cfRig, { rotationY: 0, rotationX: 0, duration: 1, ease: 'power3.out' }));
+      csTl.to({}, { duration: 0.5 });
+      cfRender();
+      ST.addEventListener('refresh', cfRender);
+
+      // clients — pinned roll call: each logo is spotlit centre-stage with its name in giant outline, then dealt into the row
+      const clStage = $1('[data-a="cl-stage"]'), clCards = $('[data-a="client"]'), CL = clCards.length;
+      const clMM = gsap.matchMedia();
+      clMM.add('(min-width: 900px) and (min-height: 560px)', () => {
+        // logos on a 3D rail (like the case study), no boxes — the active logo faces you, name rolls in giant outline behind
+        gsap.set(clStage, { height: '100vh', display: 'grid', gridTemplateColumns: 'minmax(0,0.72fr) minmax(0,1.5fr)', alignItems: 'center', columnGap: 'clamp(30px,4vw,60px)', paddingTop: 'clamp(84px,12vh,110px)', paddingBottom: 'clamp(24px,5vh,50px)' });
+        gsap.set('[data-a="cl-head"]', { flexDirection: 'column', alignItems: 'flex-start', marginBottom: 0, gap: 28 });
+        gsap.set('[data-a="cl-grid"]', { display: 'none' });
+        gsap.set('[data-a="cl-cf"]', { display: 'block' });
+        const nmEl = $1('[data-a="cl-names"]'), nmHome = nmEl.parentNode, nmNext = nmEl.nextSibling;
+        $1('[data-a="cl-cf"]').appendChild(nmEl);
+        gsap.set(nmEl, { display: 'block', left: '50%', right: 'auto', xPercent: -50, top: 'calc(46% - min(25vh, 210px) - 0.55em)', bottom: 'auto', marginTop: 0, rotation: -2.5, z: 1, zIndex: 300,
+          background: '#FFD400', color: '#1A1712', padding: '0.22em 0.7em 0.26em', height: 'auto', overflow: 'visible', boxSizing: 'border-box', boxShadow: '0 14px 28px rgba(0,0,0,0.4)', fontSize: 'clamp(22px, min(2.6vw, 4.2vh), 38px)', transformPerspective: 600, transformOrigin: '50% 0%' });
+        const nmRoll = nmEl.querySelector('[data-a="cl-roll"]'), nmList = [...nmRoll.children].map(s => s.textContent);
+        nmRoll.style.display = 'none';
+        const nmTxt = document.createElement('span'); nmTxt.style.cssText = 'display:block;line-height:1.1';
+        const nmFold = document.createElement('span'); nmFold.style.cssText = 'position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 14px 14px;border-color:transparent transparent #C9A900 transparent';
+        nmEl.append(nmTxt, nmFold);
+        let nmIdx = -1;
+        const its = $('[data-a="cl-it"]'), imgs = $('[data-a="cl-img"]'), ring = $1('[data-a="cl-ring"]'), segs = $('[data-a="cl-seg"]'), cfEl = $1('[data-a="cl-cf"]'), rig = $1('[data-a="cl-rig"]');
+        gsap.set([...its, ring], { xPercent: -50, yPercent: -50 });
+        const st = { p: -2.5 };
+        const render = () => { const W = cfEl.offsetWidth, p = st.p;
+          // iris lens: each logo badge irises open over the last, its mark spinning into focus; the ring's yellow knob ticks round
+          its.forEach((el, i) => { const d = i - p, im = imgs[i];
+            if (d <= 0) { const q = Math.min(1, -d);
+              gsap.set(el, { clipPath: 'circle(75% at 50% 50%)', scale: 1 - q * 0.3, rotation: -q * 25, autoAlpha: 1 - q, zIndex: 10 + i, filter: 'brightness(' + (1 - q * 0.6).toFixed(3) + ')' });
+              gsap.set(im, { scale: 1, rotation: 0 }); }
+            else { const t = Math.max(0, 1 - d);
+              gsap.set(el, { clipPath: 'circle(' + (t * 75).toFixed(2) + '% at 50% 50%)', scale: 1, rotation: 0, autoAlpha: t > 0 ? 1 : 0, zIndex: 10 + i, filter: 'none' });
+              gsap.set(im, { scale: 1.6 - t * 0.6, rotation: -30 * (1 - t) }); } });
+          gsap.set(ring, { rotation: Math.max(0, p) * 360 / CL, scale: 1 + Math.sin(Math.PI * (p - Math.floor(p))) * 0.04 });
+          gsap.set(rig, { rotationZ: 0 });
+          const k = gsap.utils.clamp(0, CL - 1, p);
+          gsap.set(['[data-a="cl-roll"]', '[data-a="cl-cnt"]'], { yPercent: -100 / CL * k });
+          const ni = Math.round(k);
+          if (ni !== nmIdx) { nmIdx = ni; nmTxt.textContent = nmList[ni];
+            gsap.fromTo(nmEl, { rotationX: -95, opacity: 0 }, { rotationX: 0, opacity: 1, duration: 0.55, ease: 'back.out(1.8)', overwrite: 'auto' }); }
+          segs.forEach((sg, i) => { sg.style.transform = 'scaleX(' + gsap.utils.clamp(0, 1, p - i + 1).toFixed(3) + ')'; }); };
+        const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: clStage, start: 'top top', end: '+=' + (80 + CL * 60) + '%', pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true, onRefresh: render } });
+        tl.fromTo('[data-a="cl-eye"]', { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 0)
+          .fromTo('[data-a="cl-t"]', { yPercent: 115, rotation: 3 }, { yPercent: 0, rotation: 0, stagger: 0.12, duration: 0.35, ease: 'power3.out' }, 0.05)
+          .fromTo('[data-a="cl-hand"]', { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 0.2)
+          .fromTo('[data-a="cl-names"]', { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.3)
+          .fromTo(st, { p: -2.5 }, { p: 0, duration: 0.7, ease: 'power3.out', onUpdate: render }, 0.2);
+        for (let i = 1; i < CL; i++) tl.to(st, { p: i, duration: 0.7, ease: 'power2.inOut', onUpdate: render }, 1.1 + (i - 1) * 0.85)
+          .fromTo('[data-a="cl-glow"]', { scale: 0.8, opacity: 0.5 }, { scale: 1.1, opacity: 1, duration: 0.35, yoyo: true, repeat: 1 }, 1.25 + (i - 1) * 0.85);
+        tl.to({}, { duration: 0.4 });
+        render();
+        const mv = e => { const r = cfEl.getBoundingClientRect(), nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+          gsap.to(rig, { rotationY: nx * 10, rotationX: -ny * 8, duration: 0.8, ease: 'power3.out' }); };
+        const lv = () => gsap.to(rig, { rotationY: 0, rotationX: 0, duration: 1, ease: 'power3.out' });
+        cfEl.addEventListener('mousemove', mv); cfEl.addEventListener('mouseleave', lv);
+        return () => { nmTxt.remove(); nmFold.remove(); nmRoll.style.display = ''; nmHome.insertBefore(nmEl, nmNext); cfEl.removeEventListener('mousemove', mv); cfEl.removeEventListener('mouseleave', lv); };
+      });
+      clMM.add('(max-width: 899px), (max-height: 559px)', () => {
+        gsap.fromTo('[data-a="cl-t"]', { yPercent: 115 }, { yPercent: 0, stagger: 0.12, ease: 'none', scrollTrigger: { trigger: '[data-a="cl-head"]', start: 'top 90%', end: 'top 60%', scrub: 1 } });
+        clCards.forEach((el, i) => gsap.fromTo(el, { y: [140, 300, 200][i % 3], rotation: (i % 2 ? 1 : -1) * 18, opacity: 0 },
+          { y: 0, rotation: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top 105%', end: 'top 45%', scrub: 1.2 } }));
+      });
+
+      // why — four reasons as pinned chapters: ink blinds drop and lift between them, the sticky note is slapped on, title words flip up
+      const whyEl = $1('[data-a="why"]'), wActs = $('[data-a="why-act"]'), WN = wActs.length, wBl = $('[data-a="why-bl"]'), wSegs = $('[data-a="why-seg"]');
+      const wPart = (act) => ({ note: act.querySelector('[data-a="why-note"]'), wds: act.querySelectorAll('[data-a="why-wd"]'), sub: act.querySelector('[data-a="why-sub"]'), ul: act.querySelector('[data-a="why-ul"]') });
+      const wIn = (tl, act, at) => { const p = wPart(act), r = +p.note.dataset.r;
+        tl.fromTo(p.note, { y: 160, rotation: r - 24, rotationY: -60, scale: 0.6, opacity: 0 }, { y: 0, rotation: r, rotationY: 0, scale: 1, opacity: 1, duration: 0.6, ease: 'back.out(1.4)' }, at)
+          .fromTo(p.wds, { yPercent: 115, rotationX: -80, transformPerspective: 700, transformOrigin: '50% 100%' }, { yPercent: 0, rotationX: 0, stagger: 0.07, duration: 0.45, ease: 'power3.out' }, at + 0.1)
+          .fromTo(p.sub, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, at + 0.3)
+          .fromTo(p.ul, { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: 'power3.out' }, at + 0.4); };
+      const wMM = gsap.matchMedia();
+      wMM.add('(min-width: 900px) and (min-height: 560px)', () => {
+        // zoom-through: each reason rushes up out of the distance, holds, then flies through the camera; the room changes colour behind it
+        gsap.set(whyEl, { height: '100vh' });
+        gsap.set('[data-a="why-acts"]', { position: 'absolute', left: 0, right: 0, top: 'clamp(190px,28vh,260px)', bottom: 0, padding: 0, display: 'block' });
+        gsap.set(wActs, { position: 'absolute', left: 'clamp(20px,4vw,40px)', right: 'clamp(20px,4vw,40px)', top: 0, bottom: 'clamp(30px,6vh,60px)', transformOrigin: '50% 50%' });
+        const P = 1.6, rooms = [['#F2F0E8', '#1A1712', '#4A4640'], ['#1A1712', '#F2F0E8', '#D8D4C6']];
+        const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: whyEl, start: 'top top', end: '+=' + (WN * 100) + '%', pin: true, scrub: 1, anticipatePin: 1 } });
+        tl.fromTo('[data-a="why-rule"]', { scaleX: 0 }, { scaleX: 1, duration: 0.3 }, 0)
+          .fromTo('[data-a="why-hl"]', { yPercent: 110 }, { yPercent: 0, stagger: 0.1, duration: 0.4, ease: 'power3.out' }, 0)
+          .fromTo('[data-a="why-prog"]', { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3 }, 0.1)
+          .fromTo('[data-a="why-ghost"]', { xPercent: 5 }, { xPercent: -45, duration: WN * P }, 0);
+        wActs.forEach((act, i) => {
+          const s = i * P;
+          tl.fromTo(act, { scale: 0.12, opacity: 0, filter: 'blur(14px)' }, { scale: 1, opacity: 1, filter: 'blur(0px)', duration: 0.6, ease: 'power3.out' }, s);
+          wIn(tl, act, s + 0.15);
+          // camera keeps moving through the hold: slow dolly + roll, note and copy drift on opposite parallax planes
+          const dir = i % 2 ? -1 : 1, nt = act.querySelector('[data-a="why-note"]'), col = act.children[1];
+          tl.fromTo(act, { x: -70 * dir, rotation: 2.5 * dir }, { x: 70 * dir, rotation: -2.5 * dir, duration: 1.7 }, s)
+            .fromTo(nt, { x: -50 * dir }, { x: 50 * dir, duration: 1.7 }, s)
+            .fromTo(col, { x: 40 * dir, y: 20 }, { x: -40 * dir, y: -20, duration: 1.7 }, s);
+          tl.fromTo(wSegs[i], { scaleX: 0 }, { scaleX: 1, duration: i < WN - 1 ? 1.4 : 1.0 }, s);
+          if (i === WN - 1) return;
+          const nr = rooms[(i + 1) % 2];
+          tl.to(act, { scale: 5, opacity: 0, filter: 'blur(18px)', duration: 0.6, ease: 'power3.in' }, s + 1.1)
+            .to(whyEl, { backgroundColor: nr[0], color: nr[1], duration: 0.35 }, s + 1.35)
+            .to('[data-a="why-sub"]', { color: nr[2], duration: 0.35 }, s + 1.35)
+            .to(['[data-a="why-seg"]', '[data-a="why-rule"]'], { backgroundColor: nr[1], duration: 0.35 }, s + 1.35)
+            .to('[data-a="why-cnt"]', { yPercent: -25 * (i + 1), duration: 0.3, ease: 'power3.inOut' }, s + 1.4);
+        });
+        tl.to({}, { duration: 0.4 });
+        // atmosphere: floating sticky squares on depth planes, a counter-drifting ghost line, warp streaks on each fly-through
+        const fx = document.createElement('div'); fx.setAttribute('aria-hidden', 'true');
+        fx.style.cssText = 'position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden';
+        const g2 = $1('[data-a="why-ghost"]').cloneNode(true); g2.removeAttribute('data-a'); g2.style.top = '18%'; fx.appendChild(g2);
+        const rnd = gsap.utils.random, sqs = [];
+        for (let k = 0; k < 16; k++) { const sz = rnd(6, 22, 1), q = document.createElement('span');
+          q.style.cssText = 'position:absolute;left:' + rnd(2, 96) + '%;top:' + rnd(5, 95) + '%;width:' + sz + 'px;height:' + sz + 'px;background:' + (k % 3 ? '#FFD400' : '#8A8370') + ';box-shadow:0 4px 10px rgba(0,0,0,0.15);opacity:' + (0.35 + sz / 40).toFixed(2);
+          q.dataset.sz = sz; fx.appendChild(q); sqs.push(q); }
+        const streaks = [];
+        for (let k = 0; k < 28; k++) { const l = document.createElement('span');
+          l.style.cssText = 'position:absolute;left:50%;top:50%;width:2px;height:60vmax;background:#FFD400;margin-left:-1px';
+          fx.appendChild(l); streaks.push(l); gsap.set(l, { rotation: k * (360 / 28) + rnd(-4, 4), transformOrigin: '50% 0%', scaleY: 0, opacity: 0 }); }
+        whyEl.insertBefore(fx, whyEl.firstChild.nextSibling);
+        const TT = WN * P;
+        tl.fromTo(g2, { xPercent: -45 }, { xPercent: 5, duration: TT }, 0);
+        sqs.forEach(q => { const d = +q.dataset.sz / 22;
+          tl.fromTo(q, { y: 300 * d, rotation: rnd(-40, 40), x: 0 }, { y: -500 * d, x: rnd(-80, 80), rotation: rnd(120, 300) * (Math.random() < 0.5 ? -1 : 1), duration: TT }, 0); });
+        for (let i = 0; i < WN - 1; i++) { const t = i * P + 1.15;
+          tl.fromTo(streaks, { scaleY: 0, opacity: 0 }, { scaleY: () => rnd(0.4, 1), opacity: 0.45, stagger: { each: 0.004, from: 'random' }, duration: 0.3, ease: 'power3.in', immediateRender: i === 0 }, t)
+            .to(streaks, { opacity: 0, scaleY: 1.2, duration: 0.3, ease: 'power2.out' }, t + 0.35)
+            .to(sqs, { scale: 2.2, duration: 0.3, ease: 'power3.in', yoyo: true, repeat: 1 }, t); }
+        // depth numerals: a giant outlined number per reason on its own plane, lagging the act so the scene has real depth
+        wActs.forEach((act, i) => { const s = i * P, big = document.createElement('div');
+          big.textContent = String(i + 1).padStart(2, '0');
+          big.style.cssText = "position:absolute;left:50%;top:56%;font-weight:700;font-size:min(62vh,46vw);line-height:1;letter-spacing:-0.06em;color:transparent;-webkit-text-stroke:2px rgba(255,212,0,0.55);white-space:nowrap";
+          fx.appendChild(big);
+          tl.fromTo(big, { xPercent: -50, yPercent: -50, scale: 0.2, opacity: 0, rotation: i % 2 ? 8 : -8 }, { scale: 0.9, opacity: 0.8, rotation: 0, duration: 0.8, ease: 'power3.out', immediateRender: true }, s)
+            .to(big, { scale: 1.05, x: i % 2 ? 60 : -60, duration: 0.6 }, s + 0.8);
+          if (i < WN - 1) tl.to(big, { scale: 3.5, opacity: 0, duration: 0.7, ease: 'power3.in' }, s + 1.2); });
+        // copy lights up word by word while you hold on each reason
+        const subOrig = [];
+        wActs.forEach((act, i) => { const sub = act.querySelector('[data-a="why-sub"]'); subOrig.push([sub, sub.innerHTML]);
+          sub.innerHTML = sub.textContent.split(' ').map(w => '<span style="display:inline-block;margin-right:0.25em">' + w + '</span>').join('');
+          tl.fromTo(sub.children, { opacity: 0.12, y: 6 }, { opacity: 1, y: 0, stagger: 0.035, duration: 0.15, immediateRender: i > 0 }, i * P + 0.5); });
+        const tiltEls = wActs.map(a => a.children[0]);
+        const wMove = e => { const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
+          gsap.to(tiltEls, { rotationY: nx * 22, rotationX: -ny * 16, duration: 0.8, ease: 'power3.out' });
+          gsap.to('[data-a="why-ghost"]', { y: ny * -40, duration: 1.2, ease: 'power3.out' }); };
+        whyEl.addEventListener('mousemove', wMove);
+        return () => { subOrig.forEach(([el, h]) => { el.innerHTML = h; }); fx.remove(); whyEl.removeEventListener('mousemove', wMove); };
+      });
+      wMM.add('(max-width: 899px), (max-height: 559px)', () => {
+        wActs.forEach(act => { const tl = gsap.timeline({ scrollTrigger: { trigger: act, start: 'top 85%', end: 'top 40%', scrub: 1 } }); wIn(tl, act, 0); });
+      });
+
+      // timeline
+      gsap.fromTo('[data-a="tl-fill"]', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '[data-a="tl"]', start: 'top 60%', end: 'bottom 60%', scrub: true } });
+      $('[data-a="tl-item"]').forEach(it => {
+        gsap.fromTo(it.querySelector('[data-a="tl-card"]'), { opacity: 0, x: 120, rotationY: -30, transformPerspective: 1000, transformOrigin: '0% 50%' }, { opacity: 1, x: 0, rotationY: 0, ease: 'none',
+          scrollTrigger: { trigger: it, start: 'top 92%', end: 'top 55%', scrub: 1 } });
+        gsap.fromTo(it.querySelector('[data-a="tl-dot"]'), { scale: 0.5, backgroundColor: '#4A4640' }, { scale: 1.2, backgroundColor: '#FFD400', ease: 'none',
+          scrollTrigger: { trigger: it, start: 'top 64%', end: 'top 54%', scrub: true } });
+      });
+
+      // vision / mission flip in
+      $('[data-a="vm"]').forEach((c, i) => gsap.fromTo(c, { rotationY: i ? -70 : 70, opacity: 0, z: -240 }, { rotationY: 0, opacity: 1, z: 0, rotation: +c.dataset.r, ease: 'none',
+        scrollTrigger: { trigger: c, start: 'top 98%', end: 'top 50%', scrub: 1 } }));
+
+      // marquee strapline
+      gsap.fromTo('[data-a="marquee"]', { xPercent: 5 }, { xPercent: -40, ease: 'none', scrollTrigger: { trigger: '[data-a="marquee"]', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+      // closing — pinned zoom
+      gsap.timeline({ scrollTrigger: { trigger: '[data-a="closing"]', start: 'top top', end: '+=150%', pin: true, scrub: 1 } })
+        .from('[data-a="close-l"]', { y: 90, opacity: 0, stagger: 0.3, duration: 0.6, ease: 'power2.out' })
+        .fromTo('[data-a="close-big"]', { scale: 0.35, opacity: 0, rotation: -8 }, { scale: 1, opacity: 1, rotation: -2, duration: 1, ease: 'power3.out' })
+        .from('[data-a="close-end"]', { y: 40, opacity: 0, duration: 0.5 })
+        .to('[data-a="close-note"]', { y: i => [-160, 120, -220][i], rotation: i => [-30, 24, 18][i], duration: 2.4, ease: 'none' }, 0)
+        .to({}, { duration: 0.3 });
+
+      // footer wordmark
+      gsap.from('[data-a="foot-l"]', { yPercent: 110, opacity: 0, stagger: 0.05, ease: 'none',
+        scrollTrigger: { trigger: '[data-a="footword"]', start: 'top bottom', end: 'top 55%', scrub: 1 } });
+    }, root);
+    ST.sort();
+    ST.refresh();
+
+    // hover: lift pins
+    $('[data-lift]').forEach(el => {
+      on(el, 'mouseenter', () => gsap.to(el, { y: -10, scale: 1.05, rotation: 0, boxShadow: '0 18px 30px rgba(0,0,0,0.18)', duration: 0.4, ease: 'power3.out' }));
+      on(el, 'mouseleave', () => gsap.to(el, { y: 0, scale: 1, rotation: +el.dataset.r, boxShadow: '0 4px 10px rgba(0,0,0,0.08)', duration: 0.6, ease: 'power3.out' }));
+    });
+    // hover: 3D tilt
+    $('[data-tilt]').forEach(el => {
+      on(el, 'mousemove', e => {
+        const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - 0.5, py = (e.clientY - r.top) / r.height - 0.5;
+        gsap.to(el, { rotationY: px * 20, rotationX: -py * 20, scale: 1.04, duration: 0.5, ease: 'power2.out' });
+      });
+      on(el, 'mouseleave', () => gsap.to(el, { rotationY: 0, rotationX: 0, scale: 1, duration: 0.8, ease: 'power3.out' }));
+    });
+    // magnetic CTA
+    $('[data-magnet]').forEach(el => {
+      const inner = el.querySelector('[data-magnet-inner]');
+      on(el, 'mousemove', e => {
+        const r = el.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        gsap.to(el, { x: dx * 0.35, y: dy * 0.35, scale: 1.06, duration: 0.5, ease: 'power3.out' });
+        gsap.to(inner, { x: dx * 0.15, y: dy * 0.15, duration: 0.5, ease: 'power3.out' });
+      });
+      on(el, 'mouseleave', () => { gsap.to([el, inner], { x: 0, y: 0, scale: 1, duration: 0.9, ease: 'elastic.out(1,0.4)' }); });
+    });
+
+    // anchor navigation
+    on(root, 'click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const id = a.getAttribute('href');
+      if (!id || id.length < 2) return;
+      const t = root.querySelector(id);
+      if (!t) return;
+      e.preventDefault();
+      if (this.state.menu) this.setState({ menu: false });
+      if (lenis) lenis.scrollTo(t, { duration: 1.8 });
+      else window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY, behavior: 'smooth' });
+    });
+
+    const refresh = () => ST.refresh();
+    let rt; const debounced = () => { clearTimeout(rt); rt = setTimeout(refresh, 150); };
+    $('img').forEach(img => { if (!img.complete) on(img, 'load', debounced); });
+    window.addEventListener('load', refresh);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(debounced);
+
+    this.cleanup = () => {
+      listeners.forEach(([el, ev, fn]) => el.removeEventListener(ev, fn));
+      window.removeEventListener('load', refresh);
+      ctx.revert();
+      if (lenis) { gsap.ticker.remove(tick); lenis.destroy(); }
+    };
+  }
+
+  renderVals() {
+    const wide = this.state.w >= 900;
+    const pinsRaw = [
+      ['Brand & identity', 'Strategy, logo design, guidelines'],
+      ['Content & production', 'Photography, video, reels, podcasts'],
+      ['Digital marketing', 'Social, SEO, Google & Meta ads'],
+      ['Influencer & PR', 'Collaborations, public relations'],
+      ['Performance marketing', 'Lead generation, campaign optimisation'],
+      ['Media planning', 'Digital, print, TV, radio, cinema, outdoor'],
+      ['Event promotions', 'Launches, activations, sponsorships'],
+      ['AI-powered insight', 'Trend analysis, data-driven strategy']
+    ];
+    const rots = [-1.5, 1.3, -1, 1.8, -1.6, 0.8, -0.9, 1.2];
+    const imgs = ['assets/pd-logos.jpg', 'assets/pd-standee.jpg', 'assets/pd-card-back.jpg', 'assets/pd-tabletop-veg.jpg', 'assets/pd-menu-nveg.jpg', 'assets/pd-menu-veg.jpg', 'assets/pd-tabletop-nveg.jpg', 'assets/pd-logos.jpg'];
+    const hands = ['— identities that stick', '— stories worth watching', '— found, followed, remembered', '— voices that carry', '— growth you can measure', '— every channel, one plan', '— moments people talk about', '— insight before instinct'];
+    const yellow = [1, 3, 6];
+    const pins = pinsRaw.map((p, i) => ({ n: String(i + 1).padStart(2, '0'), t: p[0], s: p[1], r: rots[i], bg: yellow.includes(i) ? '#FFD400' : '#FFFFFF', sbg: ['#FFD400', '#F2F0E8', '#FFFFFF'][i % 3], img: imgs[i], hand: hands[i] }));
+    const groups = [
+      { t: 'Brand & creative', items: [['Brand strategy & identity', 'Positioning, guidelines, naming'], ['Logo development', 'Distinct, ownable marks'], ['Content creation', 'Copy, design, campaigns']] },
+      { t: 'Production', items: [['Instagram reels', 'Short-form video production'], ['Photography & videography', 'Product, brand, event coverage'], ['Podcast production', 'Recording, editing, distribution']] },
+      { t: 'Digital & performance', items: [['Social media management', 'Planning, posting, community'], ['Performance marketing', 'Lead generation, conversion'], ['SEO', 'Search visibility & ranking'], ['Google Ads', 'Search & display campaigns'], ['Meta Ads', 'Facebook & Instagram campaigns'], ['Influencer marketing', 'Creator & celebrity collaborations']] },
+      { t: 'PR & traditional media', items: [['Public relations', 'Media relations, reputation'], ['Event promotions', 'Launches & activations'], ['Media planning', 'Digital, print, TV, radio, cinema, outdoor']] }
+    ].map((g, i) => ({ n: String(i + 1).padStart(2, '0'), t: g.t, cols: g.items.length > 3 ? 2 : 1,
+      bg: ['#1A1712', '#FFD400', '#F2F0E8', '#1A1712'][i], fg: ['#F2F0E8', '#1A1712', '#1A1712', '#F2F0E8'][i], num: ['#FFD400', '#1A1712', '#1A1712', '#FFD400'][i],
+      handc: ['#FFD400', '#1A1712', '#C9A900', '#FFD400'][i], ghost: ['rgba(242,240,232,0.09)', 'rgba(26,23,18,0.16)', 'rgba(26,23,18,0.1)', 'rgba(242,240,232,0.09)'][i],
+      countc: ['#8A8370', '#1A1712', '#6B6455', '#8A8370'][i], rule: ['#FFD400', '#1A1712', '#FFD400', '#FFD400'][i], count: String(g.items.length).padStart(2, '0') + ' services', hand: ['— identities that stick', '— stories worth watching', '— growth you can measure', '— voices that carry'][i],
+      items: g.items.map((x, j) => { const y = i !== 1 && (i + j) % 3 === 1, one = g.items.length <= 3;
+        return { t: x[0], s: x[1], k: String(i + 1).padStart(2, '0') + '.' + (j + 1), bg: y ? '#FFD400' : (i === 1 && j % 2 ? '#F2F0E8' : '#FFFFFF'), fold: y ? '#C9A900' : '#CFCBBC', pin: y ? '#FFFFFF' : '#FFD400',
+          r: one ? [-1.6, 1.4, -0.9][j] : [-1.4, 1.2, -0.8, 1.6, -1.1, 0.9][j % 6], mw: one ? '84%' : '100%', js: one ? ['start', 'end', 'center'][j] : 'stretch' }; }) }));
+    const clientsRaw = [
+      ['Balle Balle Punjabi Dhaba', 'balle-balle', '#F2F0E8'],
+      ['Chinese Toss', 'chinese-toss', '#F2F0E8'],
+      ['Magizhchi Events', 'magizhchi', '#FFFFFF'],
+      ['Prathap Palace', 'prathap-palace', '#1A1712'],
+      ["Shanthi Ma's Pharmacy", 'shanthi-mas', '#FFFFFF'],
+      ['Urban Foodtopia', 'urban-foodtopia', '#F2F0E8'],
+      ['VEP', 'vep', '#FFFFFF']
+    ];
+    const crot = [-1.4, 1.1, -0.8, 1.5, -1.2, 0.9, -1];
+    const clients = clientsRaw.map((c, i) => ({ name: c[0], src: 'assets/clients/' + c[1] + '.png', bg: c[2], r: crot[i], n: String(i + 1).padStart(2, '0') }));
+    const menus = [
+      { src: 'assets/pd-tabletop-veg.jpg', cap: 'Table top — Veg' },
+      { src: 'assets/pd-tabletop-nveg.jpg', cap: 'Table top — Non-Veg' },
+      { src: 'assets/pd-menu-veg.jpg', cap: 'Chinese Toss — Veg' },
+      { src: 'assets/pd-menu-nveg.jpg', cap: 'Chinese Toss — Non-Veg' }
+    ];
+    const why = [
+      ['One integrated team', 'Reduce the need to coordinate between multiple agencies.', '#FFFFFF', -2],
+      ['AI-powered approach', 'Understand trends, analyse behaviour, and optimise campaigns without losing creativity.', '#FFD400', 1.6],
+      ['Consistent across every platform', 'Every campaign is planned so your brand speaks with one voice.', '#FFFFFF', -1],
+      ['A long-term partner', 'We measure success by your growth, not just deliverables.', '#FFD400', 2.2]
+    ].map((w, i) => ({ n: String(i + 1).padStart(2, '0'), t: w[0], s: w[1], bg: w[2], r: w[3], fold: w[2] === '#FFD400' ? '#C9A900' : '#CFCBBC', words: w[0].split(' ').map(x => ({ x })) }));
+    const story = [
+      ['Where it starts', 'Every successful brand starts with an idea. Sticky Idea was founded with a simple vision — to help businesses communicate their story in a way that inspires, connects, and drives results.'],
+      ['What we saw', 'We recognised that modern businesses need more than creative designs or social media posts. They need an integrated marketing partner that understands branding, technology, consumer behaviour, and business strategy.'],
+      ['What we built', "That's why we built an agency that combines human creativity with the power of artificial intelligence to deliver smarter, faster, and more effective marketing solutions."],
+      ['Today', 'Today, we work with businesses across industries, helping them build stronger brands, create engaging content, and grow through innovative marketing strategies. Our commitment is simple: create work that not only looks exceptional but also delivers measurable business growth.']
+    ].map((s, i) => ({ n: String(i + 1).padStart(2, '0'), t: s[0], s: s[1] }));
+    const info = [
+      { k: 'P', l: 'Phone', v: '[ add phone number ]', note: '' },
+      { k: 'E', l: 'Email', v: '[ add email address ]', note: '' },
+      { k: 'W', l: 'Website', v: 'www.stickyidea.com', note: '' },
+      { k: 'L', l: 'Location', v: 'Chennai, Tamil Nadu — worldwide', note: '' },
+      { k: 'IG', l: 'Instagram', v: '[ add Instagram handle ]', note: 'QR code placeholder — swap in your Instagram QR image here' }
+    ];
+    return {
+      root: this.root,
+      cfCols: this.state.w >= 900 ? 'minmax(0,0.8fr) minmax(0,1.2fr)' : '1fr', cfH: this.state.w >= 900 ? 'min(60vh,540px)' : 'min(40vh,340px)',
+      wide, narrow: !wide, statCols: this.state.w >= 700 ? 4 : 2, menuOpen: !wide && this.state.menu,
+      toggleMenu: () => this.setState(s => ({ menu: !s.menu })),
+      glow: this.props.glow ?? true,
+      pins, groups, clients, menus, why, story, info,
+      sent: this.state.sent, notSent: !this.state.sent,
+      onSubmit: e => { e.preventDefault(); this.setState({ sent: true }, () => window.ScrollTrigger && window.ScrollTrigger.refresh()); }
+    };
+  }
+}
+</script>
+</body>
+</html>

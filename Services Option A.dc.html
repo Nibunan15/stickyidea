@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/sticky-idea-design-system-6d559871-eba1-440a-8bb6-c9e1b1783ed8/tokens/fonts.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <style>
+    html.lenis,html.lenis body{height:auto}
+    body{margin:0;background:#1A1712;color:#F2F0E8;overflow-x:hidden;font-family:'Space Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
+    *{box-sizing:border-box}
+    a{color:#FFD400}
+    a:hover{color:#C9A900}
+  </style>
+</helmet>
+<div ref="{{ root }}" style="background:#1A1712;color:#F2F0E8">
+  <section style="min-height:85vh;display:flex;flex-direction:column;justify-content:center;gap:20px;max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px)">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#FFD400">Option A — notes gather, then zoom open</div>
+    <h2 style="margin:0;font-weight:700;font-size:clamp(40px,6vw,84px);line-height:1.05;letter-spacing:-0.02em">Everything a brand needs,<br><span style="color:#FFD400">under one roof.</span></h2>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8A8370">Scroll</div>
+  </section>
+
+  <section data-a="stage" style="position:relative;height:100vh;overflow:hidden">
+    <div data-a="board" style="position:absolute;left:50%;top:50%;width:min(1100px,92vw);height:min(74vh,620px);margin-left:calc(min(1100px,92vw) / -2);margin-top:calc(min(74vh,620px) / -2);background:#E4E0D2;border-radius:12px;padding:clamp(16px,2.4vw,30px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(12px,1.8vw,22px)">
+      <sc-for list="{{ items }}" as="p" hint-placeholder-count="8">
+        <div data-a="note" data-r="{{ p.r }}" style="background:{{ p.bg }};color:#1A1712;border-radius:2px;padding:clamp(14px,1.6vw,22px);box-shadow:0 8px 16px rgba(0,0,0,0.14);transform:rotate({{ p.r }}deg);display:flex;flex-direction:column;justify-content:space-between;min-width:0">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6B6455">{{ p.n }}</span>
+          <div>
+            <div style="font-weight:700;font-size:clamp(15px,1.6vw,22px);line-height:1.15">{{ p.t }}</div>
+            <div style="font-size:13px;color:#4A4640;margin-top:6px;line-height:1.4">{{ p.s }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <sc-for list="{{ items }}" as="p" hint-placeholder-count="8">
+      <div data-a="detail" style="position:absolute;inset:0;z-index:10;visibility:hidden;background:{{ p.bg }};color:#1A1712;overflow:hidden">
+        <div data-a="d-num" aria-hidden="true" style="position:absolute;right:-1vw;bottom:-0.1em;font-weight:700;font-size:clamp(200px,min(48vh,38vw),520px);line-height:0.8;letter-spacing:-0.07em;color:rgba(26,23,18,0.1)">{{ p.n }}</div>
+        <div style="position:relative;height:100%;max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,3vh,26px)">
+          <div data-a="d-kick" style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase">Capability {{ p.n }} / 08</div>
+          <div style="overflow:hidden;padding-bottom:0.1em"><div data-a="d-title" style="font-weight:700;font-size:clamp(48px,min(8vw,14vh),140px);line-height:0.95;letter-spacing:-0.035em">{{ p.t }}</div></div>
+          <div data-a="d-sub" style="font-size:clamp(17px,1.6vw,22px);line-height:1.5;color:#4A4640;max-width:560px">{{ p.s }}</div>
+          <div data-a="d-hand" style="font-family:'Caveat',cursive;font-size:clamp(24px,2.4vw,32px)">{{ p.h }}</div>
+        </div>
+      </div>
+    </sc-for>
+  </section>
+
+  <section style="min-height:70vh;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8A8370">End of option A</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  root = React.createRef();
+  componentDidMount() {
+    this._alive = true;
+    const go = () => { if (!this._alive) return; if (window.gsap && window.ScrollTrigger && window.Lenis && this.root.current) { try { this.init(); } catch (e) { console.error(e); } } else setTimeout(go, 60); };
+    go();
+  }
+  componentWillUnmount() { this._alive = false; if (this.cleanup) this.cleanup(); }
+  init() {
+    const gsap = window.gsap, ST = window.ScrollTrigger; gsap.registerPlugin(ST);
+    const lenis = new window.Lenis({ duration: 1.2 }); lenis.on('scroll', ST.update);
+    const tick = t => lenis.raf(t * 1000); gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0);
+    const root = this.root.current, $ = s => Array.from(root.querySelectorAll(s));
+    const ctx = gsap.context(() => {
+      const stage = root.querySelector('[data-a="stage"]'), board = root.querySelector('[data-a="board"]');
+      const notes = $('[data-a="note"]'), dets = $('[data-a="detail"]'), N = notes.length;
+      const q = (el, s) => el.querySelector('[data-a="' + s + '"]');
+      const clipFor = i => () => { const W = stage.offsetWidth, H = stage.offsetHeight, n = notes[i];
+        const l = (W - board.offsetWidth) / 2 + n.offsetLeft, t = (H - board.offsetHeight) / 2 + n.offsetTop;
+        return 'inset(' + t + 'px ' + (W - l - n.offsetWidth) + 'px ' + (H - t - n.offsetHeight) + 'px ' + l + 'px round 2px)'; };
+      const full = 'inset(0px 0px 0px 0px round 0px)';
+      const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: stage, start: 'top top', end: '+=' + (150 + N * 110) + '%', pin: true, scrub: 1, invalidateOnRefresh: true } });
+      tl.fromTo(board, { scale: 0.7, rotationX: 40, transformPerspective: 1200, opacity: 0 }, { scale: 1, rotationX: 0, opacity: 1, duration: 0.8, ease: 'power3.out' }, 0)
+        .fromTo(notes, { x: () => gsap.utils.random(-0.6, 0.6) * window.innerWidth, y: () => gsap.utils.random(-0.6, 0.6) * window.innerHeight, rotation: () => gsap.utils.random(-90, 90), scale: 1.6, opacity: 0 },
+          { x: 0, y: 0, rotation: (i, el) => +el.dataset.r, scale: 1, opacity: 1, stagger: { each: 0.06, from: 'random' }, duration: 0.9, ease: 'power3.out' }, 0.1);
+      dets.forEach((d, i) => {
+        const t = 1.4 + i * 1.3;
+        tl.set(d, { visibility: 'visible' }, t)
+          .fromTo(d, { clipPath: clipFor(i) }, { clipPath: full, duration: 0.55, ease: 'power3.inOut' }, t)
+          .fromTo(q(d, 'd-num'), { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'power3.out' }, t + 0.3)
+          .fromTo(q(d, 'd-kick'), { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 }, t + 0.32)
+          .fromTo(q(d, 'd-title'), { yPercent: 110, rotation: 3 }, { yPercent: 0, rotation: 0, duration: 0.45, ease: 'power3.out' }, t + 0.36)
+          .fromTo([q(d, 'd-sub'), q(d, 'd-hand')], { y: 24, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, duration: 0.35 }, t + 0.45)
+          .to([q(d, 'd-num'), q(d, 'd-kick'), q(d, 'd-title'), q(d, 'd-sub'), q(d, 'd-hand')], { opacity: 0, duration: 0.15 }, t + 0.95)
+          .to(d, { clipPath: clipFor(i), duration: 0.4, ease: 'power3.inOut' }, t + 1.0)
+          .set(d, { visibility: 'hidden' }, t + 1.41)
+          .to(notes[i], { backgroundColor: '#1A1712', color: '#FFD400', duration: 0.2 }, t + 1.3);
+      });
+      tl.to(board, { scale: 0.92, duration: 0.5 }, 1.4 + N * 1.3).to({}, { duration: 0.3 });
+    }, root);
+    this.cleanup = () => { ctx.revert(); gsap.ticker.remove(tick); lenis.destroy(); };
+  }
+  renderVals() {
+    const raw = [['Brand & identity', 'Strategy, logo design, guidelines'], ['Content & production', 'Photography, video, reels, podcasts'], ['Digital marketing', 'Social, SEO, Google & Meta ads'], ['Influencer & PR', 'Collaborations, public relations'], ['Performance marketing', 'Lead generation, campaign optimisation'], ['Media planning', 'Digital, print, TV, radio, cinema, outdoor'], ['Event promotions', 'Launches, activations, sponsorships'], ['AI-powered insight', 'Trend analysis, data-driven strategy']];
+    const hands = ['— identities that stick', '— stories worth watching', '— found, followed, remembered', '— voices that carry', '— growth you can measure', '— every channel, one plan', '— moments people talk about', '— insight before instinct'];
+    const rots = [-1.5, 1.3, -1, 1.8, -1.6, 0.8, -0.9, 1.2];
+    return { root: this.root, items: raw.map((p, i) => ({ n: String(i + 1).padStart(2, '0'), t: p[0], s: p[1], h: hands[i], r: rots[i], bg: [1, 3, 6].includes(i) ? '#FFD400' : '#FFFFFF' })) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+:root{
+  --radius-note:2px;    /* pinned paper — barely rounded */
+  --radius-btn:4px;
+  --radius-input:6px;
+  --radius-icon:8px;
+  --radius-card:12px;
+  --radius-band:16px;
+
+  --shadow-note:0 8px 16px rgba(0,0,0,0.14);
+  --shadow-note-white:0 8px 16px rgba(0,0,0,0.10);
+  --shadow-pin:0 4px 10px rgba(0,0,0,0.08);
+  --shadow-card:0 6px 16px rgba(0,0,0,0.06);
+  --shadow-frame:0 10px 24px rgba(0,0,0,0.06);
+  --shadow-dot:0 2px 4px rgba(0,0,0,0.15);
+
+  /* Tilt system — nothing sits perfectly square */
+  --tilt-xs:0.8deg; /* @kind other */
+  --tilt-sm:1deg; /* @kind other */
+  --tilt-md:2deg; /* @kind other */
+  --tilt-lg:4deg; /* @kind other */
+
+  --blur-header:6px;
+  --hover-opacity:0.85; /* @kind other */
+}

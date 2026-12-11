@@ -1,0 +1,45 @@
+:root{
+  --font-sans:'Space Grotesk', sans-serif;   /* everything structural */
+  --font-hand:'Caveat', cursive;             /* handwritten margin notes */
+  --font-mono:'JetBrains Mono', monospace;   /* eyebrows, chips, fine print */
+
+  --weight-regular:400;
+  --weight-medium:500;
+  --weight-semibold:600;
+  --weight-bold:700;
+
+  /* Fluid display sizes, exactly as authored on the site */
+  --text-note:clamp(28px,6vw,46px);      /* hero sticky-note words */
+  --text-note-2:clamp(24px,5vw,36px);    /* second hero note row */
+  --text-h1:clamp(32px,5vw,50px);
+  --text-h2:clamp(26px,4vw,38px);
+  --text-h2-sub:clamp(24px,4vw,32px);    /* h2 on inner pages */
+  --text-h2-closing:clamp(24px,4.5vw,36px);
+
+  /* Fixed sizes */
+  --text-hand-lg:26px;   /* tagline / closing script */
+  --text-hand-md:24px;
+  --text-hand-sm:22px;
+  --text-note-inline:22px;
+  --text-logo:20px;
+  --text-h4:18px;
+  --text-lead:17px;
+  --text-md:16px;
+  --text-base:15px;
+  --text-sm:14px;
+  --text-sm-2:13.5px;
+  --text-xs:13px;
+  --text-eyebrow:12px;
+  --text-chip:11.5px;
+
+  --leading-note:1;
+  --leading-h1:1.15;
+  --leading-h2:1.2;
+  --leading-h2-loose:1.3;
+  --leading-tight:1.6;
+  --leading-body:1.7;
+  --leading-body-loose:1.75;
+  --leading-story:1.8;
+
+  --tracking-eyebrow:.1em;
+}

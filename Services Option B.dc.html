@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/sticky-idea-design-system-6d559871-eba1-440a-8bb6-c9e1b1783ed8/tokens/fonts.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <style>
+    html.lenis,html.lenis body{height:auto}
+    body{margin:0;background:#1A1712;color:#F2F0E8;overflow-x:hidden;font-family:'Space Grotesk',sans-serif;-webkit-font-smoothing:antialiased}
+    *{box-sizing:border-box}
+    a{color:#FFD400}
+    a:hover{color:#C9A900}
+  </style>
+</helmet>
+<div ref="{{ root }}" style="background:#1A1712;color:#F2F0E8">
+  <section style="min-height:85vh;display:flex;flex-direction:column;justify-content:center;gap:20px;max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px)">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#FFD400">Option B — horizontal film strip with image reveals</div>
+    <h2 style="margin:0;font-weight:700;font-size:clamp(40px,6vw,84px);line-height:1.05;letter-spacing:-0.02em">Everything a brand needs,<br><span style="color:#FFD400">under one roof.</span></h2>
+    <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8A8370">Scroll</div>
+  </section>
+
+  <section data-a="wrap" style="position:relative;height:100vh;overflow:hidden">
+    <div data-a="track" style="display:flex;height:100%;width:max-content;align-items:center;gap:clamp(16px,2vw,28px);padding:0 6vw">
+      <div style="flex-shrink:0;width:clamp(280px,34vw,520px);display:flex;flex-direction:column;gap:18px">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8A8370">What we do — 08 capabilities</div>
+        <div style="font-weight:700;font-size:clamp(40px,5vw,76px);line-height:1;letter-spacing:-0.03em">One team.<br><span style="color:#FFD400">Every channel.</span></div>
+        <div style="font-family:'Caveat',cursive;font-size:28px;color:#FFD400">keep scrolling —</div>
+      </div>
+      <sc-for list="{{ items }}" as="p" hint-placeholder-count="8">
+        <article data-a="panel" style="flex-shrink:0;width:clamp(420px,58vw,880px);height:min(82vh,720px);border-radius:16px;overflow:hidden;background:{{ p.bg }};color:#1A1712;padding:clamp(20px,2.6vw,36px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(14px,2.4vh,24px)">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase"><span>{{ p.n }} / 08</span><span>{{ p.h }}</span></div>
+          <div data-a="pimg" style="position:relative;border-radius:10px;overflow:hidden;background:#1A1712;min-height:0">
+            <img data-src="{{ p.img }}" alt="{{ p.t }} sample work" style="position:absolute;top:0;bottom:0;left:-12%;width:124%;height:100%;object-fit:cover;display:block">
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px">
+            <div style="overflow:hidden;padding-bottom:0.08em;min-width:0"><div data-a="ptitle" style="font-weight:700;font-size:clamp(32px,min(4.6vw,8vh),76px);line-height:1;letter-spacing:-0.03em;white-space:nowrap">{{ p.t }}</div></div>
+            <div style="font-size:clamp(14px,1.2vw,16px);line-height:1.5;color:#4A4640;max-width:260px;text-align:right">{{ p.s }}</div>
+          </div>
+        </article>
+      </sc-for>
+      <div style="flex-shrink:0;width:10vw"></div>
+    </div>
+    <div style="position:absolute;left:6vw;right:6vw;bottom:22px;height:2px;background:rgba(242,240,232,0.15)"><div data-a="prog" style="position:absolute;inset:0;background:#FFD400;transform-origin:0 50%;transform:scaleX(0)"></div></div>
+  </section>
+
+  <section style="min-height:70vh;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#8A8370">End of option B</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  root = React.createRef();
+  componentDidMount() {
+    this._alive = true;
+    const go = () => { if (!this._alive) return; if (window.gsap && window.ScrollTrigger && window.Lenis && this.root.current) { try { this.init(); } catch (e) { console.error(e); } } else setTimeout(go, 60); };
+    go();
+  }
+  componentWillUnmount() { this._alive = false; if (this.cleanup) this.cleanup(); }
+  init() {
+    const gsap = window.gsap, ST = window.ScrollTrigger; gsap.registerPlugin(ST);
+    const lenis = new window.Lenis({ duration: 1.2 }); lenis.on('scroll', ST.update);
+    const tick = t => lenis.raf(t * 1000); gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0);
+    const root = this.root.current, $ = s => Array.from(root.querySelectorAll(s));
+    $('img[data-src]').forEach(img => { img.src = img.dataset.src; img.addEventListener('load', () => ST.refresh(), { once: true }); });
+    const ctx = gsap.context(() => {
+      const wrap = root.querySelector('[data-a="wrap"]'), track = root.querySelector('[data-a="track"]');
+      const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
+      const skewTo = gsap.quickTo(track, 'skewX', { duration: 0.5, ease: 'power3.out' });
+      const hTween = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: wrap, start: 'top top', end: () => '+=' + dist() * 1.1, pin: true, scrub: 1, invalidateOnRefresh: true,
+        onUpdate: s => { gsap.set(root.querySelector('[data-a="prog"]'), { scaleX: s.progress }); skewTo(gsap.utils.clamp(-7, 7, s.getVelocity() / -400)); } } });
+      ST.create({ trigger: wrap, start: 'top top', end: () => '+=' + dist() * 1.1, onLeave: () => skewTo(0), onLeaveBack: () => skewTo(0) });
+      $('[data-a="panel"]').forEach(p => {
+        const box = p.querySelector('[data-a="pimg"]'), img = box.querySelector('img'), title = p.querySelector('[data-a="ptitle"]');
+        gsap.fromTo(p, { rotationY: -18, scale: 0.86, transformPerspective: 1400, transformOrigin: '0% 50%' }, { rotationY: 0, scale: 1, ease: 'none',
+          scrollTrigger: { trigger: p, containerAnimation: hTween, start: 'left right', end: 'left 35%', scrub: true } });
+        gsap.fromTo(box, { clipPath: 'inset(0% 100% 0% 0% round 10px)' }, { clipPath: 'inset(0% 0% 0% 0% round 10px)', ease: 'none',
+          scrollTrigger: { trigger: p, containerAnimation: hTween, start: 'left 85%', end: 'left 30%', scrub: true } });
+        gsap.fromTo(img, { xPercent: 8, scale: 1.3 }, { xPercent: -8, scale: 1, ease: 'none',
+          scrollTrigger: { trigger: p, containerAnimation: hTween, start: 'left right', end: 'right left', scrub: true } });
+        gsap.fromTo(title, { xPercent: 40 }, { xPercent: -10, ease: 'none',
+          scrollTrigger: { trigger: p, containerAnimation: hTween, start: 'left right', end: 'right left', scrub: true } });
+      });
+    }, root);
+    this.cleanup = () => { ctx.revert(); gsap.ticker.remove(tick); lenis.destroy(); };
+  }
+  renderVals() {
+    const raw = [['Brand & identity', 'Strategy, logo design, guidelines'], ['Content & production', 'Photography, video, reels, podcasts'], ['Digital marketing', 'Social, SEO, Google & Meta ads'], ['Influencer & PR', 'Collaborations, public relations'], ['Performance marketing', 'Lead generation, campaign optimisation'], ['Media planning', 'Digital, print, TV, radio, cinema, outdoor'], ['Event promotions', 'Launches, activations, sponsorships'], ['AI-powered insight', 'Trend analysis, data-driven strategy']];
+    const hands = ['identities that stick', 'stories worth watching', 'found, followed, remembered', 'voices that carry', 'growth you can measure', 'every channel, one plan', 'moments people talk about', 'insight before instinct'];
+    const imgs = ['assets/pd-logos.jpg', 'assets/pd-standee.jpg', 'assets/pd-card-back.jpg', 'assets/pd-tabletop-veg.jpg', 'assets/pd-menu-nveg.jpg', 'assets/pd-menu-veg.jpg', 'assets/pd-tabletop-nveg.jpg', 'assets/pd-logos.jpg'];
+    return { root: this.root, items: raw.map((p, i) => ({ n: String(i + 1).padStart(2, '0'), t: p[0], s: p[1], h: hands[i], img: imgs[i], bg: ['#FFD400', '#F2F0E8', '#FFFFFF'][i % 3] })) };
+  }
+}
+</script>
+</body>
+</html>

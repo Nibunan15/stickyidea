@@ -1,0 +1,43 @@
+:root{
+  /* Base palette — lifted verbatim from the Sticky Idea site */
+  --si-bg:#F2F0E8;            /* warm paper background */
+  --si-ink:#1A1712;           /* near-black brown */
+  --si-yellow:#FFD400;        /* sticky-note yellow */
+  --si-yellow-dark:#C9A900;   /* note fold / hover / handwriting */
+  --si-board:#E4E0D2;         /* cork-board panel */
+  --si-paper:#FFFFFF;         /* pinned white note / card */
+  --si-muted:#6B6455;
+  --si-muted-2:#8A8370;
+  --si-body:#4A4640;          /* long-form body copy */
+  --si-body-strong:#3D3A34;   /* denser body copy inside cards */
+  --si-asset-ink:#4D4A40;     /* mono chips */
+  --si-fold-white:#CFCBBC;    /* fold triangle on white notes */
+  --si-on-ink:#D8D4C6;        /* body copy on the ink CTA band */
+
+  /* Semantic aliases */
+  --surface-page:var(--si-bg);
+  --surface-card:var(--si-paper);
+  --surface-board:var(--si-board);
+  --surface-invert:var(--si-ink);
+  --surface-note:var(--si-yellow);
+  --surface-input:var(--si-bg);
+  --surface-chip:var(--si-board);
+  --header-scrim:rgba(242,240,232,0.92);
+
+  --text-primary:var(--si-ink);
+  --text-body:var(--si-body);
+  --text-body-dense:var(--si-body-strong);
+  --text-muted:var(--si-muted);
+  --text-subtle:var(--si-muted-2);
+  --text-on-invert:var(--si-on-ink);
+  --text-accent:var(--si-yellow-dark);
+  --text-on-accent:var(--si-ink);
+
+  --accent:var(--si-yellow);
+  --accent-deep:var(--si-yellow-dark);
+
+  --border-hairline:rgba(26,23,18,0.1);
+  --border-header:rgba(26,23,18,0.08);
+  --border-input:rgba(26,23,18,0.15);
+  --border-strong:var(--si-ink);
+}

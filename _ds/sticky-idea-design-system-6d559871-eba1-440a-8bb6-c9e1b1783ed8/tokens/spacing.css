@@ -1,0 +1,20 @@
+:root{
+  --space-2:2px;  --space-4:4px;  --space-6:6px;  --space-8:8px;
+  --space-10:10px; --space-12:12px; --space-14:14px; --space-16:16px;
+  --space-18:18px; --space-20:20px; --space-22:22px; --space-24:24px;
+  --space-26:26px; --space-28:28px; --space-30:30px; --space-32:32px;
+  --space-34:34px; --space-40:40px; --space-44:44px; --space-50:50px;
+  --space-56:56px; --space-60:60px; --space-70:70px; --space-74:74px;
+
+  --container-max:1180px;
+  --container-pad:40px;
+  --container-pad-mobile:20px;
+  --measure-copy:720px;     /* long-form text column */
+  --measure-lead:600px;     /* hero paragraph */
+  --measure-cta:480px;      /* copy inside the ink band */
+
+  --section-y:60px;
+  --grid-gap:24px;
+  --pin-gap:18px;
+  --nav-gap:34px;
+}
