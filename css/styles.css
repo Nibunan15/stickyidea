@@ -71,3 +71,72 @@ input::placeholder, textarea::placeholder { color: #8A8370; }
 
 /* Keyboard focus that the mouse-only design didn't specify */
 a:focus-visible, button:focus-visible { outline: 2px solid #FFD400; outline-offset: 3px; }
+
+/* ------------------------------------------------------------------------
+   Phones and tablets in portrait: the same pinned, cinematic scenes as on
+   desktop, re-laid out to fit a narrow screen. (!important is needed to win
+   over the inline styles and the layout GSAP sets inline.)
+   ------------------------------------------------------------------------ */
+@media (max-width: 899px) and (min-height: 500px) {
+  /* pinned scenes fill the visible screen, browser toolbars included */
+  [data-a="hero"], [data-a="manifesto"], [data-a="hwrap"], [data-a="closing"],
+  [data-a="ab-stage"], [data-a="sv-stage"], [data-a="gp-stage"], [data-a="cl-stage"], [data-a="why"] {
+    height: 100svh !important;
+  }
+
+  /* Manifesto, act 2: three principle cards stacked */
+  [data-a="m-act2"] > div { padding-top: 104px !important; gap: 16px !important; }
+  [data-a="m-act2"] > div > div:nth-child(2) { grid-template-columns: 1fr !important; gap: 10px !important; }
+  [data-a="m-card"] { min-height: 0 !important; padding: 12px 16px !important; gap: 2px !important; }
+  [data-a="m-card"] > div:nth-child(2) { font-size: 19px !important; }
+  [data-a="m-card"] > div:nth-child(3) { margin-top: 0 !important; font-size: 20px !important; }
+  [data-a="m-card"] > div:nth-child(4) { font-size: 12.5px !important; line-height: 1.45 !important; }
+
+  /* About, chapter 2: story text above, pinned photos below */
+  [data-a="ab-grid2"] { grid-template-columns: 1fr !important; gap: 14px !important; }
+  [data-a="ab-grid2"] > div:first-child { gap: 8px !important; }
+  [data-a="ab-grid2"] p { font-size: 15.5px !important; line-height: 1.5 !important; }
+  [data-a="ab-hand"] { font-size: 22px !important; }
+  [data-a="ab-frame"] { max-width: min(200px, 26svh) !important; padding: 8px 4px !important; }
+  [data-a="ab-tag"] { top: auto !important; bottom: 4px !important; right: -96px !important; font-size: 17px !important; padding: 8px 12px !important; }
+  [data-a="ab-pill"] > div:last-child { font-size: 12px !important; }
+
+  /* Services deck: compact progress bar, chapters stacked */
+  [data-a="sv-deck"] > div:first-child > div > div > span:first-child,
+  [data-a="sh-meta"] > span:nth-child(2) { display: none !important; }
+  [data-a="sh-segs"] { max-width: none !important; }
+  [data-a="sh-meta"] { flex-shrink: 0; white-space: nowrap; }
+  [data-a="sh-ch"] { align-items: flex-start !important; padding: 150px 0 16px !important; }
+  [data-a="sh-in"] { grid-template-columns: 1fr !important; gap: 16px !important; }
+  [data-a="sh-in"] > div:first-child { display: grid !important; grid-template-columns: auto minmax(0, 1fr); align-items: end; column-gap: 14px; row-gap: 4px !important; }
+  [data-a="sh-num"] { font-size: 64px !important; grid-row: span 1; }
+  [data-a="sh-title"] { font-size: 26px !important; }
+  [data-a="sh-hand"] { grid-column: 1 / -1; font-size: 20px !important; }
+  [data-a="sh-count"] { display: none !important; }
+  [data-a="sh-in"] > div:nth-child(2) { gap: 14px 10px !important; }
+  [data-a="sh-note"] { display: block !important; padding: 10px 12px !important; }
+  [data-a="sh-note"] > div:nth-of-type(1) { font-size: 10.5px !important; margin-bottom: 2px; }
+  [data-a="sh-note"] > div:nth-of-type(2) > div:first-child { font-size: 15px !important; }
+  [data-a="sh-note"] > div:nth-of-type(2) > div:last-child { font-size: 12px !important; line-height: 1.35 !important; }
+
+  /* "One team. One plan." note: bigger note, 2 x 2 closing cards */
+  [data-a="cv-note"] { width: 86vw !important; }
+  [data-a="cv-mini"] > span:last-child { font-size: 10.5px !important; }
+  [data-a="cv-final"] > div:nth-child(2) > div:nth-child(3) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+
+  /* Case study coverflow: every piece fits the screen width */
+  [data-a="cf"] { padding-top: 92px !important; padding-bottom: 24px !important; gap: 10px !important; align-content: center; }
+  [data-a="cf-stage"] { height: 44svh !important; }
+  .cf-item { height: auto !important; }
+  .cf-item > img { width: auto !important; height: auto !important; max-width: 76vw !important; max-height: 36svh !important; }
+
+  /* Clients: heading on top, logo spotlight below */
+  [data-a="cl-stage"] { grid-template-columns: 1fr !important; grid-template-rows: auto minmax(0, 1fr); align-items: stretch !important; padding-top: 96px !important; row-gap: 8px; }
+  [data-a="cl-head"] { gap: 8px !important; }
+  [data-a="cl-head"] h3 { font-size: 30px !important; }
+  [data-a="cl-hand"] { font-size: 21px !important; }
+  [data-a="cl-cf"] { height: auto !important; min-height: 0; }
+  [data-a="cl-it"] { width: min(64vw, 30svh) !important; height: min(64vw, 30svh) !important; top: 50% !important; }
+  [data-a="cl-ring"] { width: calc(min(64vw, 30svh) + 36px) !important; height: calc(min(64vw, 30svh) + 36px) !important; top: 50% !important; }
+  [data-a="cl-names"] { top: calc(50% - min(32vw, 15svh) - 1.2em) !important; font-size: 19px !important; max-width: 92vw; white-space: nowrap; }
+}

@@ -38,10 +38,16 @@
   function initMotion() {
     const gsap = window.gsap, ST = window.ScrollTrigger;
     gsap.registerPlugin(ST);
+    // Phones: don't recalculate every pin when the browser toolbar shows/hides.
+    ST.config({ ignoreMobileResize: true });
     const root = document.getElementById('root');
     const $ = s => Array.from(root.querySelectorAll(s));
     const $1 = s => root.querySelector(s);
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Full cinematic scenes on every screen tall enough to pin them (phones in portrait
+    // included); simple scroll-in reveals only on very short screens (phones in landscape).
+    const CINE = '(min-height: 500px)', FLAT = '(max-height: 499px)';
+    const isPhone = () => window.innerWidth < 900;
     const smooth = SMOOTH_SCROLL && !reduce;
 
     let lenis = null, tick = null;
@@ -169,7 +175,7 @@
       const countTo = (tl, at, dur) => abNums.forEach(el => { const o = { v: 0 }, n = +el.dataset.num;
         tl.fromTo(o, { v: 0 }, { v: n, duration: dur, ease: 'power1.out', onUpdate: () => { el.textContent = String(Math.round(o.v)).padStart(2, '0'); } }, at); });
       const abMM = gsap.matchMedia();
-      abMM.add('(min-width: 900px) and (min-height: 520px)', () => {
+      abMM.add(CINE, () => {
         gsap.set(abStage, { height: '100vh' });
         gsap.set('[data-a="ab-bar"]', { position: 'absolute', left: 0, right: 0, top: 0 });
         gsap.set('[data-a="ab-acts"]', { position: 'absolute', inset: 0 });
@@ -234,7 +240,7 @@
           .to({}, { duration: 0.15 }, 7.85);
         return () => abStage.removeEventListener('mousemove', abMove);
       });
-      abMM.add('(max-width: 899px), (max-height: 519px)', () => {
+      abMM.add(FLAT, () => {
         gsap.set(abSegs, { scaleX: 0 });
         gsap.fromTo('[data-a="ab-let"]', { yPercent: 110 }, { yPercent: 0, stagger: 0.04, ease: 'none', scrollTrigger: { trigger: abStage, start: 'top 90%', end: 'top 60%', scrub: 1 } });
         abActs.forEach((act, i) => {
@@ -279,7 +285,7 @@
       });
       const restoreText = () => scrEls.forEach((el, k) => { el.textContent = scrText[k]; });
       const svMM = gsap.matchMedia();
-      svMM.add('(min-width: 900px) and (min-height: 560px)', () => {
+      svMM.add(CINE, () => {
         gsap.set(svStage, { height: '100vh', justifyContent: 'center' });
         gsap.set('[data-a="sv-intro"]', { position: 'absolute', left: 0, right: 0, top: '50%', yPercent: -50, margin: '0 auto', textAlign: 'center', alignItems: 'center', zIndex: 6 });
         gsap.set('[data-a="sv-boardwrap"]', { display: 'none' });
@@ -320,7 +326,7 @@
             .fromTo(q(ch, 'sh-ghost'), { scale: 1.35, xPercent: 12, opacity: 0, transformOrigin: '100% 100%' }, { scale: 1, xPercent: -6, opacity: 1, duration: CH, ease: 'power1.out' }, t)
             .fromTo(notes, { y: 120, rotationX: -80, opacity: 0, transformOrigin: '50% 100%' },
               { y: 0, rotationX: 0, rotation: (i, el) => +el.dataset.r, opacity: 1, stagger: 0.09, duration: 0.55, ease: 'power3.out' }, t + 0.3)
-            .fromTo(q(ch, 'sh-in'), { x: 40 }, { x: -40, duration: CH, ease: 'none' }, t)
+            .fromTo(q(ch, 'sh-in'), { x: () => (isPhone() ? 8 : 40) }, { x: () => (isPhone() ? -8 : -40), duration: CH, ease: 'none' }, t)
             .fromTo(segs[c], { scaleX: 0 }, { scaleX: 1, duration: CH }, t);
         });
         const tE = T0 + C * CH;
@@ -331,7 +337,7 @@
           .to({}, { duration: 0.3 }, tE + 0.4);
         return restoreText;
       });
-      svMM.add('(max-width: 899px), (max-height: 559px)', () => {
+      svMM.add(FLAT, () => {
         const pr = { p: 0 };
         gsap.fromTo(pr, { p: 0 }, { p: 1, ease: 'none', onUpdate: () => scramble(pr.p), scrollTrigger: { trigger: '[data-a="sv-intro"]', start: 'top 90%', end: 'top 40%', scrub: 1 } });
         gsap.fromTo(['[data-a="sv-eye"]', '[data-a="sv-lead"]'], { y: 30, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.2, ease: 'none', scrollTrigger: { trigger: '[data-a="sv-intro"]', start: 'top 90%', end: 'top 50%', scrub: 1 } });
@@ -345,7 +351,7 @@
       // service groups — pinned accordion: each panel expands in turn as you scroll
       const gpStage = $1('[data-a="gp-stage"]'), gps = $('[data-a="gp"]');
       const gpMM = gsap.matchMedia();
-      gpMM.add('(min-width: 900px) and (min-height: 560px)', () => {
+      gpMM.add(CINE, () => {
         // converge: the four groups fly in as giant words, collapse into one sticky note, the note becomes the whole screen
         const cvEl = $1('[data-a="cv"]'), note = $1('[data-a="cv-note"]');
         const band = $1('[data-a="sv-band"]');
@@ -393,7 +399,7 @@
             { y: 0, rotationX: 0, rotation: (i, el) => +el.dataset.r, opacity: 1, stagger: 0.1, duration: 0.55, ease: 'power3.out' }, 6.25)
           .to({}, { duration: 0.6 }, 7.0);
       });
-      gpMM.add('(max-width: 899px), (max-height: 559px)', () => {
+      gpMM.add(FLAT, () => {
         gsap.fromTo('[data-a="gp-h"]', { yPercent: 120 }, { yPercent: 0, stagger: 0.15, ease: 'none', scrollTrigger: { trigger: gpStage, start: 'top 90%', end: 'top 55%', scrub: 1 } });
         gps.forEach((p, i) => gsap.fromTo(p, { x: (i % 2 ? 1 : -1) * 120, rotationY: (i % 2 ? -1 : 1) * 20, transformPerspective: 1200, opacity: 0 },
           { x: 0, rotationY: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: p, start: 'top 98%', end: 'top 60%', scrub: 1 } }));
@@ -451,7 +457,7 @@
       // clients — pinned roll call: each logo is spotlit centre-stage with its name in giant outline, then dealt into the row
       const clStage = $1('[data-a="cl-stage"]'), clCards = $('[data-a="client"]'), CL = clCards.length;
       const clMM = gsap.matchMedia();
-      clMM.add('(min-width: 900px) and (min-height: 560px)', () => {
+      clMM.add(CINE, () => {
         // logos on a 3D rail (like the case study), no boxes — the active logo faces you, name rolls in giant outline behind
         gsap.set(clStage, { height: '100vh', display: 'grid', gridTemplateColumns: 'minmax(0,0.72fr) minmax(0,1.5fr)', alignItems: 'center', columnGap: 'clamp(30px,4vw,60px)', paddingTop: 'clamp(84px,12vh,110px)', paddingBottom: 'clamp(24px,5vh,50px)' });
         gsap.set('[data-a="cl-head"]', { flexDirection: 'column', alignItems: 'flex-start', marginBottom: 0, gap: 28 });
@@ -503,7 +509,7 @@
         cfEl.addEventListener('mousemove', mv); cfEl.addEventListener('mouseleave', lv);
         return () => { nmTxt.remove(); nmFold.remove(); nmRoll.style.display = ''; nmHome.insertBefore(nmEl, nmNext); cfEl.removeEventListener('mousemove', mv); cfEl.removeEventListener('mouseleave', lv); };
       });
-      clMM.add('(max-width: 899px), (max-height: 559px)', () => {
+      clMM.add(FLAT, () => {
         gsap.fromTo('[data-a="cl-t"]', { yPercent: 115 }, { yPercent: 0, stagger: 0.12, ease: 'none', scrollTrigger: { trigger: '[data-a="cl-head"]', start: 'top 90%', end: 'top 60%', scrub: 1 } });
         clCards.forEach((el, i) => gsap.fromTo(el, { y: [140, 300, 200][i % 3], rotation: (i % 2 ? 1 : -1) * 18, opacity: 0 },
           { y: 0, rotation: 0, opacity: 1, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top 105%', end: 'top 45%', scrub: 1.2 } }));
@@ -518,7 +524,7 @@
           .fromTo(p.sub, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: 'power3.out' }, at + 0.3)
           .fromTo(p.ul, { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: 'power3.out' }, at + 0.4); };
       const wMM = gsap.matchMedia();
-      wMM.add('(min-width: 900px) and (min-height: 560px)', () => {
+      wMM.add(CINE, () => {
         // zoom-through: each reason rushes up out of the distance, holds, then flies through the camera; the room changes colour behind it
         gsap.set(whyEl, { height: '100vh' });
         gsap.set('[data-a="why-acts"]', { position: 'absolute', left: 0, right: 0, top: 'clamp(190px,28vh,260px)', bottom: 0, padding: 0, display: 'block' });
@@ -534,7 +540,8 @@
           tl.fromTo(act, { scale: 0.12, opacity: 0, filter: 'blur(14px)' }, { scale: 1, opacity: 1, filter: 'blur(0px)', duration: 0.6, ease: 'power3.out' }, s);
           wIn(tl, act, s + 0.15);
           // camera keeps moving through the hold: slow dolly + roll, note and copy drift on opposite parallax planes
-          const dir = i % 2 ? -1 : 1, nt = act.querySelector('[data-a="why-note"]'), col = act.children[1];
+          // (drift is scaled down on phones so the copy never slides off-screen)
+          const dir = (i % 2 ? -1 : 1) * (isPhone() ? 0.2 : 1), nt = act.querySelector('[data-a="why-note"]'), col = act.children[1];
           tl.fromTo(act, { x: -70 * dir, rotation: 2.5 * dir }, { x: 70 * dir, rotation: -2.5 * dir, duration: 1.7 }, s)
             .fromTo(nt, { x: -50 * dir }, { x: 50 * dir, duration: 1.7 }, s)
             .fromTo(col, { x: 40 * dir, y: 20 }, { x: -40 * dir, y: -20, duration: 1.7 }, s);
@@ -589,7 +596,7 @@
         whyEl.addEventListener('mousemove', wMove);
         return () => { subOrig.forEach(([el, h]) => { el.innerHTML = h; }); fx.remove(); whyEl.removeEventListener('mousemove', wMove); };
       });
-      wMM.add('(max-width: 899px), (max-height: 559px)', () => {
+      wMM.add(FLAT, () => {
         wActs.forEach(act => { const tl = gsap.timeline({ scrollTrigger: { trigger: act, start: 'top 85%', end: 'top 40%', scrub: 1 } }); wIn(tl, act, 0); });
       });
 
