@@ -1,0 +1,73 @@
+/* Sticky Idea — cinematic portfolio
+   Tokens come from the Sticky Idea design system (css/tokens). Most layout and
+   colour values live inline in index.html, exactly as authored in the design;
+   this file holds the page-level rules, the responsive switches and hover states. */
+@import url("tokens/fonts.css");
+@import url("tokens/colors.css");
+@import url("tokens/typography.css");
+@import url("tokens/spacing.css");
+@import url("tokens/effects.css");
+@import url("tokens/base.css");
+@import url("hover.css");
+
+html { scroll-behavior: auto !important; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+body {
+  margin: 0;
+  background: #1A1712;
+  color: #F2F0E8;
+  overflow-x: hidden;
+  font-family: 'Space Grotesk', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+a { color: #FFD400; text-decoration: none; }
+a:hover { color: #C9A900; }
+::selection { background: #FFD400; color: #1A1712; }
+input::placeholder, textarea::placeholder { color: #8A8370; }
+[hidden] { display: none !important; }
+
+/* Design-system Button (components/core/Button.jsx), size md */
+.btn {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  border-radius: var(--radius-btn);
+  padding: 14px 28px;
+  font-size: var(--text-base);
+  border: none;
+}
+.btn:hover { opacity: var(--hover-opacity); }
+.btn-accent, .btn-accent:hover { background: var(--accent); color: var(--si-ink); }
+.btn-dark, .btn-dark:hover { background: var(--si-ink); color: var(--accent); }
+
+/* Header: full nav from 900px, menu button below */
+.nav-narrow { display: none !important; }
+@media (max-width: 899px) {
+  .nav-wide { display: none !important; }
+  .nav-narrow { display: inline-block !important; }
+}
+@media (min-width: 900px) {
+  #mobile-menu { display: none !important; }
+}
+
+/* Stat + pin grids: 4 columns from 700px, 2 below */
+.stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 700px) {
+  .stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Case-study coverflow */
+.cf-grid { grid-template-columns: 1fr; }
+.cf-item { height: min(40vh, 340px); }
+@media (min-width: 900px) {
+  .cf-grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+  .cf-item { height: min(60vh, 540px); }
+}
+
+/* Keyboard focus that the mouse-only design didn't specify */
+a:focus-visible, button:focus-visible { outline: 2px solid #FFD400; outline-offset: 3px; }

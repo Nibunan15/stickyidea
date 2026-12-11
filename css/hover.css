@@ -1,0 +1,7 @@
+/* Hover / focus states (generated from the design's style-hover / style-focus) */
+.h1:hover{color:#FFD400 !important}
+.h2:hover{opacity:0.85 !important;color:#1A1712 !important}
+.h3:hover{opacity:0.85 !important;color:#F2F0E8 !important}
+.h4:hover{color:#1A1712 !important}
+.f5:focus{outline:2px solid #FFD400 !important;border-color:#1A1712 !important}
+.h6:hover{opacity:0.85 !important}

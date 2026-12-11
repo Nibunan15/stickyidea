@@ -1,22 +1,25 @@
-# CODING AGENTS: READ THIS FIRST
+# Sticky Idea — cinematic portfolio
 
-This is a **handoff bundle** from Claude Design (claude.ai/design).
+A static, single-page site built from the Claude Design file `Sticky Idea Cinematic.dc.html`.
+It has no build step: serve the folder from any static host.
 
-A user mocked up designs in HTML/CSS/JS using an AI design tool, then exported this bundle so a coding agent can implement the designs for real.
+```
+python3 -m http.server 8000   # then open http://localhost:8000
+```
 
-## What you should do — IMPORTANT
+## Layout
 
-**Read `sticky-idea-cinematic-portfolio/project/Sticky Idea Cinematic.dc.html` in full.** The user had this file open when they triggered the handoff, so it's almost certainly the primary design they want built. Read it top to bottom — don't skim. Then **follow its imports**: open every file it pulls in (shared components, CSS, scripts) so you understand how the pieces fit together before you start implementing.
+- `index.html`: the page markup. Layout and colour values sit inline, exactly as authored in the design.
+- `css/styles.css`: page-level rules, responsive switches (menu at 900px, stat grid at 700px, case-study layout at 900px), and the design-system Button.
+- `css/hover.css`: hover and focus states.
+- `css/tokens/`: Sticky Idea design-system tokens. Fonts load from Google Fonts.
+- `js/main.js`: the menu, the contact form, and the scroll choreography (GSAP + ScrollTrigger + Lenis smooth scrolling). Under `prefers-reduced-motion`, smooth scrolling is off.
+- `js/vendor/`: GSAP 3.12.5, ScrollTrigger and Lenis 1.1.13, served locally (no CDN).
+- `assets/`: logo, case-study images, client logos.
 
-**If anything is ambiguous, ask the user to confirm before you start implementing.** It's much cheaper to clarify scope up front than to build the wrong thing.
+Pinned scroll scenes switch to simpler scroll-in reveals below 900px wide or 560px tall.
 
-## About the design files
+## Still to fill in
 
-The design medium is **HTML/CSS/JS** — these are prototypes, not production code. Your job is to **recreate them pixel-perfectly** in whatever technology makes sense for the target codebase (React, Vue, native, whatever fits). Match the visual output; don't copy the prototype's internal structure unless it happens to fit.
-
-**Don't render these files in a browser or take screenshots unless the user asks you to.** Everything you need — dimensions, colors, layout rules — is spelled out in the source. Read the HTML and CSS directly; a screenshot won't tell you anything they don't.
-
-## Bundle contents
-
-- `sticky-idea-cinematic-portfolio/README.md` — this file
-- `sticky-idea-cinematic-portfolio/project/` — the `Sticky Idea Cinematic Portfolio` project files (HTML prototypes, assets, components)
+- Contact details in the contact section: phone, email and Instagram are `[ add … ]` placeholders, plus an Instagram QR placeholder note.
+- The contact form only shows the "Pinned to the board." confirmation; it doesn't send anything yet. See the `TODO` in `js/main.js`.
